@@ -1,0 +1,58 @@
+---
+// Clients — their logos slide past a glass capsule that bends them
+// (one row; on phones the glass runs the full width of the screen).
+const logos = [
+  { file: 'wsm', name: 'Wsm Real Estate Development' },
+  { file: 'nshr', name: 'NSHR Real Estate' },
+  { file: 'hll', name: 'Hllal' },
+  { file: 'raseem', name: 'Raseem' },
+  { file: 'makasib', name: 'Makasib Al-Nokhba Real Estate' },
+  { file: 'connect', name: 'Connect' },
+  { file: 'deyaar', name: 'Deyaar One Real Estate' },
+  { file: 'wqw', name: 'Bard & Wook' },
+];
+---
+<section class="section logos" id="clients" aria-label="Clients">
+  <div class="wrap" data-reveal>
+    <span class="kicker" data-glass="pill">Clients</span>
+    <h2>Trusted by real estate<br />developers &amp; brands</h2>
+  </div>
+  <div class="belt" aria-hidden="true">
+    <div class="row"><div class="track">
+      {[...logos, ...logos, ...logos].map(l => <img src={`/images/logos/${l.file}.webp`} alt="" loading="lazy" decoding="async" />)}
+    </div></div>
+    <div class="capsule" data-glass="capsule"></div>
+  </div>
+  <ul class="visually-hidden">{logos.map(l => <li>{l.name}</li>)}</ul>
+</section>
+
+<style>
+  .logos .wrap { text-align: center; }
+  .logos h2 { margin-left: auto; margin-right: auto; }
+  .belt {
+    position: relative; margin-top: 44px; padding: 56px 0;
+    background:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 44px 44px;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .row { overflow: hidden; }
+  .track { display: flex; width: max-content; align-items: center; gap: clamp(56px, 7vw, 96px); padding-right: clamp(56px, 7vw, 96px); animation: slide 40s linear infinite; }
+  .track img { height: clamp(40px, 4.4vw, 58px); width: auto; flex: none; opacity: .92; }
+  @keyframes slide { to { transform: translateX(-33.333%); } }
+  .capsule {
+    position: absolute; left: 50%; top: 50%;
+    width: min(440px, 70vw); height: 136px;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    --lg-tint: rgba(255,255,255,.015);
+  }
+  @media (max-width: 640px) {
+    .belt { padding: 40px 0; mask-image: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+    .track img { height: 36px; }
+    /* phones: a wide glass pill, 90% of the screen */
+    .capsule { width: 90vw; height: 92px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

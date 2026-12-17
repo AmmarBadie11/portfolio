@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import '../styles/glass.css';
+const { title = 'Ammar Badie — UI/UX Designer & Front-End Developer', description = 'Portfolio of Ammar Badie, UI/UX designer and front-end developer designing and building websites and product interfaces since 2015.' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="claude:search" content="A dark one-page portfolio for a UI/UX designer and front-end developer, styled with iOS-like Liquid Glass. A fixed glass navbar and glass buttons bend whatever passes beneath them. Sections: a rolling 3D wall hero, a project carousel whose sides are magnified through a glass lens, an editorial about section with count-up numbers and a services list, client logos sliding under a glass capsule, and a contact panel." />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0d" />
+    <script is:inline>document.documentElement.classList.add('rv-on')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initLiquidGlass } from '../scripts/liquid-glass.js';
+      initLiquidGlass();
+      // sections: things marked data-reveal fade up softly the first time they come into view
+      const rv = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      document.querySelectorAll('[data-reveal]').forEach(el => rv.observe(el));
+    </script>
+  </body>
+</html>

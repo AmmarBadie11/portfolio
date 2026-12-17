@@ -1,0 +1,67 @@
+/* Liquid Glass surfaces — used by every element with [data-glass] */
+.lg {
+  position: relative;
+  isolation: isolate;
+  background: var(--lg-tint, rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),      /* light catching the top edge */
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    inset 0 -10px 24px -14px rgba(255, 255, 255, 0.12),
+    0 10px 30px -10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.35s cubic-bezier(.2, .9, .3, 1.25), background 0.25s ease, box-shadow 0.25s ease;
+}
+/* thin bright rim: strongest at top-left and bottom-right, like real glass */
+.lg::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.08) 30%, rgba(255,255,255,0) 50%, rgba(255,255,255,.06) 70%, rgba(255,255,255,.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* soft light that follows the pointer */
+.lg::after {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.lg:hover::after { opacity: 1; }
+
+/* browsers without refraction: frosted glass */
+.lg-frost {
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+}
+
+/* phones, below the fold: same look, no live backdrop filter */
+.lg-lite { background: var(--lg-tint-lite, rgba(255, 255, 255, 0.07)); }
+.light .lg-lite, .projects .lg-lite { --lg-tint-lite: rgba(255, 255, 255, 0.7); }
+.lg-lite.lg-light { --lg-tint-lite: #ffffff; }
+
+/* pressable glass (buttons): squish a little like iOS */
+a.lg:active, button.lg:active { transform: scale(0.96); }
+
+/* bright, prominent glass (main call to action) */
+.lg-light {
+  --lg-tint: #ffffff;
+  background: #ffffff;
+  color: #0b0b0d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.08),
+    0 10px 30px -10px rgba(255, 255, 255, 0.25),
+    0 6px 18px -8px rgba(0, 0, 0, 0.6);
+}
+.lg-light:hover { --lg-tint: #ffffff; background: #ffffff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lg { transition: none; }
+}

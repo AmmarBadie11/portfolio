@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0d;
+  --ink: #f4f4f5;
+  --mute: #8b8b94;
+  --line: rgba(255, 255, 255, 0.09);
+  --chip: rgba(255, 255, 255, 0.06);
+  --green: #22c55e;
+  --sans: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- shared section layout ---- */
+.section { position: relative; padding: clamp(90px, 12vw, 150px) clamp(18px, 4vw, 48px); overflow: hidden; isolation: isolate; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.section h2 {
+  margin: 0; font-weight: 400; letter-spacing: -0.035em; line-height: 1.12;
+  font-size: clamp(32px, 4.6vw, 56px);
+}
+.section .lead { margin: 18px 0 0; max-width: 60ch; color: #a1a1aa; font-size: 17px; line-height: 1.6; }
+.section .kicker { display: inline-block; margin-bottom: 18px; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #d4d4d8; }
+.sample-tag { margin: 14px 0 0; font-size: 12px; color: #5d5d66; }
+
+/* soft colour behind glass, so the glass has something to bend */
+.ambient { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px); opacity: .55;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.ambient i { position: absolute; border-radius: 50%; animation: drift 18s ease-in-out infinite alternate; }
+.ambient i:nth-child(1) { width: 38vw; height: 38vw; left: 8%; top: 18%; background: #4c2fd6; }
+.ambient i:nth-child(2) { width: 30vw; height: 30vw; right: 6%; top: 8%; background: #0e7490; animation-delay: -6s; }
+.ambient i:nth-child(3) { width: 26vw; height: 26vw; left: 42%; bottom: 4%; background: #9d174d; animation-delay: -12s; }
+@keyframes drift { to { transform: translate(6vw, -4vw) scale(1.12); } }
+/* phones: soft colour without the costly live blur or motion */
+@media (pointer: coarse) {
+  .ambient { filter: none; opacity: .5; }
+  .ambient i { animation: none; }
+  .ambient i:nth-child(1) { background: radial-gradient(closest-side, rgba(76,47,214,.9), transparent); }
+  .ambient i:nth-child(2) { background: radial-gradient(closest-side, rgba(14,116,144,.9), transparent); }
+  .ambient i:nth-child(3) { background: radial-gradient(closest-side, rgba(157,23,77,.9), transparent); }
+}
+
+.btn-glass {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 22px; border-radius: 999px; border: 0;
+  font: 500 15px/1 var(--sans); color: var(--ink); cursor: pointer;
+}
+.btn-glass:focus-visible { outline: 2px solid #8b7bff; outline-offset: 3px; }
+.btn-glass.lg-light { color: #0b0b0d; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* no blue flash when tapping buttons and links on phones */
+* { -webkit-tap-highlight-color: transparent; }
+a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+
+/* soft entrance for sections: only opacity + a small lift (both run on the GPU, no blur),
+   so scrolling stays smooth. The html class comes from a tiny script, so without JS nothing stays hidden. */
+.rv-on [data-reveal] {
+  opacity: 0; transform: translate3d(0, 18px, 0);
+  transition: opacity .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms);
+}
+.rv-on [data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv-on [data-reveal] { opacity: 1; transform: none; transition: none; } }

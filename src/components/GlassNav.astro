@@ -1,0 +1,283 @@
+---
+// Fixed Liquid Glass navbar. A glass lens slides over the link you point at
+// and magnifies it, like iOS tab bars.
+const links = [
+  { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Contact', href: '#contact' },
+];
+const cta = { label: "Let's talk", href: '#contact' };
+// top / topMobile: where the bar sits (some hero layouts tuck it under a strip of images)
+const { top = '16px', topMobile = '12px', width = '700px' } = Astro.props;
+---
+<header class="gnav-wrap" style={`--nav-top:${top};--nav-top-m:${topMobile};--nav-w:${width}`}>
+  <nav class="gnav" data-glass="nav" aria-label="Main">
+    <a class="brand" href="/">
+      <img class="mark" src="/images/ammar-bw-128.webp" alt="" width="34" height="34" />
+      <span class="who"><span>Ammar Badie</span><small>UI UX Designer</small></span>
+    </a>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="links">
+      {links.map(l => <a href={l.href}>{l.label}</a>)}
+      <span class="lens" data-glass="lens" aria-hidden="true"></span>
+    </div>
+    <a class="cta lg-light" data-glass="button" href={cta.href}>{cta.label}</a>
+    <button class="menu-btn" data-glass="button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="gnav-sheet">
+      <span class="bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </nav>
+  <!-- a soft blur behind the open menu, strongest in the middle, gone before the edges -->
+  <div class="veil" aria-hidden="true"></div>
+  <div class="sheet" id="gnav-sheet" data-glass="nav" data-glass-bezel="26" data-glass-depth="50" aria-hidden="true" inert>
+    {links.map((l, i) => <a href={l.href} style={`--i:${i}`}>{l.label}</a>)}
+    <a class="sheet-cta lg-light" data-glass="button" href={cta.href} style={`--i:${links.length}`}>{cta.label}</a>
+  </div>
+</header>
+
+<style>
+  .gnav-wrap {
+    position: fixed; top: var(--nav-top, 16px); left: 0; right: 0; z-index: 50;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+  .gnav {
+    pointer-events: auto;
+    width: min(var(--nav-w, 700px), 100%);
+    height: 64px;
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 8px 0 18px;
+    border-radius: 999px;
+    --lg-tint: rgba(12, 12, 16, 0.16);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.45);
+  }
+  .gnav .cta { text-shadow: none; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; }
+  .mark { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+  .who { display: grid; line-height: 1.15; text-align: left; }
+  .who small { font-size: 11.5px; font-weight: 300; letter-spacing: .01em; opacity: .72; }
+  .sep { width: 1px; height: 22px; background: rgba(255,255,255,.14); }
+
+  .links { position: relative; display: flex; align-items: center; gap: 2px; flex: 1; }
+  .links a {
+    position: relative; z-index: 1;
+    padding: 9px 12px; border-radius: 999px;
+    font-size: 15px; color: rgba(244,244,245,.82);
+    transition: color .2s ease;
+  }
+  .links a:hover, .links a:focus-visible { color: #fff; }
+  .links a:focus-visible { outline: 2px solid #8b7bff; outline-offset: 2px; }
+
+  /* the moving lens */
+  .lens {
+    position: absolute; top: 50%; left: 0; z-index: 2;
+    width: 80px; height: 44px; margin-top: -22px;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(var(--lx, 0px)) scale(var(--ls, 0.9));
+    transition: transform .85s cubic-bezier(.55, 0, .2, 1), width .85s cubic-bezier(.55, 0, .2, 1), opacity .4s ease;
+    --lg-tint: rgba(255,255,255,.03);
+  }
+  .links.on .lens { opacity: 1; --ls: 1; }
+
+  .cta {
+    margin-left: auto;
+    display: inline-flex; align-items: center;
+    height: 48px; padding: 0 22px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; white-space: nowrap;
+  }
+  .cta:focus-visible, .menu-btn:focus-visible { outline: 2px solid #8b7bff; outline-offset: 3px; }
+
+  .menu-btn {
+    display: none;
+    width: 42px; height: 42px; border-radius: 50%; border: 0;
+    color: #fff; cursor: pointer; place-items: center;
+    font: inherit; padding: 0;
+  }
+  .bars { position: relative; width: 18px; height: 12px; display: block; }
+  .bars i {
+    position: absolute; left: 0; right: 0; height: 2.2px; border-radius: 2px;
+    background: #fff;
+    transition: transform .5s cubic-bezier(.3, 1.4, .4, 1), top .3s ease;
+  }
+  .bars i:first-child { top: 1px; }
+  .bars i:last-child { top: 9px; }
+  .menu-btn[aria-expanded='true'] .bars i:first-child { top: 5px; transform: rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .bars i:last-child { top: 5px; transform: rotate(-45deg); }
+
+  /* mobile menu: the bar itself grows down to hold the links.
+     The open panel sits right behind the bar (same width, same top) and is
+     revealed by a clip that starts as the bar's own pill shape and stretches
+     down. Its glass is built once at load, so opening stays smooth. */
+  .gnav { z-index: 2; }
+  .sheet {
+    pointer-events: auto;
+    position: absolute; top: 0; left: 50%; z-index: 1;
+    width: min(420px, calc(100% - 32px));
+    margin-left: calc(min(420px, calc(100% - 32px)) / -2);
+    display: grid; gap: 0; padding: 66px 10px 10px; align-content: start;
+    border-radius: 31px;
+    --lg-tint: rgba(12, 12, 16, 0.16);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.45);
+    clip-path: inset(0 0 calc(100% - 62px) 0 round 31px);
+    transition: clip-path .3s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .3s;
+    will-change: clip-path;
+    visibility: hidden;
+  }
+  .sheet.open {
+    visibility: visible;
+    clip-path: inset(0 0 0 0 round 31px);
+    transition: clip-path .5s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  }
+  @media (min-width: 861px) { .sheet { display: none; } }
+  /* while open, the bar drops its own glass so the two read as one surface */
+  .gnav-wrap.menu-on .gnav {
+    background: transparent !important; box-shadow: none !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  .gnav-wrap.menu-on .gnav::before, .gnav-wrap.menu-on .gnav::after { opacity: 0; }
+  .sheet a {
+    padding: 15px 16px; border-radius: 0; font-size: 17px; color: #f4f4f5;
+    position: relative;
+    opacity: 0; transform: translateY(-8px);
+    transition: opacity .12s ease, transform .2s ease, background .2s ease;
+  }
+  /* links drop in one after another while the bar opens */
+  .sheet.open a {
+    opacity: 1; transform: none;
+    transition: opacity .3s ease calc(var(--i) * 45ms + 60ms), transform .45s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 45ms + 60ms), background .2s ease;
+  }
+  /* a small white dot at the start of each link */
+  .sheet a:not(.sheet-cta) { display: flex; align-items: center; gap: 12px; }
+  .sheet a:not(.sheet-cta)::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%; flex: none;
+    background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+  }
+  .veil {
+    position: absolute; top: 0; left: 50%; z-index: 0; pointer-events: none;
+    width: min(340px, calc(100% - 40px)); margin-left: calc(min(340px, calc(100% - 40px)) / -2);
+    height: var(--veil-h, 0px); border-radius: 31px;
+    -webkit-backdrop-filter: blur(3.5px); backdrop-filter: blur(3.5px);
+    -webkit-mask: radial-gradient(ellipse 58% 52% at 50% 52%, #000 30%, transparent 100%);
+            mask: radial-gradient(ellipse 58% 52% at 50% 52%, #000 30%, transparent 100%);
+    display: none; opacity: 0;
+  }
+  /* on only while the menu is open; closing removes it at once (a fading blur lingers on Android) */
+  .gnav-wrap.veil-on .veil { display: block; animation: veil-in .4s ease .1s forwards; }
+  @keyframes veil-in { to { opacity: 1; } }
+  @media (min-width: 861px) { .veil { display: none; } }
+  .sheet .sheet-cta { margin-top: 10px; }
+  .sheet a:hover { background: rgba(255,255,255,.06); }
+  .sheet .sheet-cta { margin-top: 10px; border-radius: 999px; text-align: center; font-weight: 600; color: #0b0b0d; text-shadow: none; }
+
+  /* Let's talk turns black on hover */
+  .cta { transition: background .3s ease, color .3s ease, transform .35s cubic-bezier(.2,.9,.3,1.25); }
+  .cta:hover, .sheet .sheet-cta:hover { --lg-tint: rgba(8, 8, 10, 0.92); background: rgba(8, 8, 10, 0.92); color: #fff; }
+
+  /* over a light section the glass turns light, like iOS */
+  .gnav { transition: color .35s ease, background .35s ease, transform .35s cubic-bezier(.2,.9,.3,1.25); }
+  .gnav-wrap.light .gnav {
+    --lg-tint: rgba(255, 255, 255, 0.28); color: #111114; text-shadow: none;
+    /* over white sections the drop shadow is much softer and lighter */
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+      inset 0 0 0 0.5px rgba(0, 0, 0, 0.06),
+      0 6px 22px -10px rgba(20, 20, 30, 0.16);
+  }
+  .gnav-wrap.light .menu-btn, .gnav-wrap.light .cta { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 14px -8px rgba(20, 20, 30, 0.18); }
+  .gnav-wrap.light .links a { color: rgba(17, 17, 20, 0.72); }
+  .gnav-wrap.light .links a:hover { color: #000; }
+  .gnav-wrap.light .sep { background: rgba(0, 0, 0, 0.15); }
+  .gnav-wrap.light .cta { --lg-tint: rgba(17, 17, 20, 0.9); background: rgba(17, 17, 20, 0.9); color: #fff; }
+  .gnav-wrap.light .menu-btn { color: #111114; }
+  .gnav-wrap.light .bars i { background: #111114; }
+
+  @media (max-width: 860px) {
+    .links, .sep { display: none; }
+    .gnav-wrap { top: var(--nav-top-m, 12px); padding: 0 20px; }
+    .gnav { width: min(340px, 100%); }
+    .sheet { width: min(340px, calc(100% - 40px)); margin-left: calc(min(340px, calc(100% - 40px)) / -2); }
+    .gnav { height: 62px; padding: 0 8px 0 14px; gap: 8px; }
+    .brand { font-size: 15px; gap: 8px; }
+    .mark { width: 34px; height: 34px; }
+    .cta { height: 44px; padding: 0 16px; font-size: 14px; }
+    .menu-btn { display: grid; width: 46px; height: 46px; }
+  }
+  @media (max-width: 400px) {
+    .cta { display: none; }
+    .menu-btn { margin-left: auto; }
+  }
+</style>
+
+<script>
+  const wrap = document.querySelector('.gnav-wrap')!;
+  const links = wrap.querySelector('.links') as HTMLElement;
+  const lens = wrap.querySelector('.lens') as HTMLElement;
+
+  // move the lens over the link under the pointer (or focused by keyboard)
+  const moveTo = (a: HTMLElement) => {
+    lens.style.width = a.offsetWidth + 8 + 'px';
+    lens.style.setProperty('--lx', a.offsetLeft - 4 + 'px');
+    links.classList.add('on');
+  };
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('pointerenter', () => moveTo(a));
+    a.addEventListener('focus', () => moveTo(a));
+  });
+  links.addEventListener('pointerleave', () => links.classList.remove('on'));
+  links.addEventListener('focusout', () => links.classList.remove('on'));
+
+  // switch to light glass while a light section sits under the bar
+  const lights = Array.from(document.querySelectorAll('[data-nav-light]')) as HTMLElement[];
+  const checkTheme = () => {
+    const y = 40;
+    const on = lights.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
+    wrap.classList.toggle('light', on && !wrap.classList.contains('menu-on'));
+  };
+  addEventListener('scroll', checkTheme, { passive: true });
+  addEventListener('resize', checkTheme);
+  checkTheme();
+
+  // mobile menu
+  const btn = wrap.querySelector('.menu-btn') as HTMLButtonElement;
+  const sheet = wrap.querySelector('.sheet') as HTMLElement;
+  // the curtain slides open (CSS does the motion; links follow one by one)
+  let isOpen = false, offTimer = 0;
+  const setOpen = (open: boolean) => {
+    if (open === isOpen) return;
+    isOpen = open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    sheet.toggleAttribute('inert', !open);
+    sheet.setAttribute('aria-hidden', String(!open));
+    document.documentElement.classList.toggle('menu-open', open);
+    clearTimeout(offTimer);
+    if (open) { wrap.classList.remove('light'); wrap.classList.add('menu-on'); }
+    // closing: the bar takes its glass back once the panel has folded up into it
+    else offTimer = window.setTimeout(() => { wrap.classList.remove('menu-on'); checkTheme(); }, 300);
+    if (open) (wrap.querySelector('.veil') as HTMLElement).style.setProperty('--veil-h', sheet.offsetHeight + 'px');
+    wrap.classList.toggle('veil-on', open);
+    sheet.classList.toggle('open', open);
+  };
+  // a light tap of vibration when the menu button is pressed.
+  // Android: the vibrate API. iPhone (iOS 18+): Safari gives a haptic tick when a
+  // switch-style checkbox is toggled, so a hidden one is flipped on each tap.
+  const tick = (() => {
+    const label = document.createElement('label');
+    label.setAttribute('aria-hidden', 'true');
+    label.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;left:-9px;top:0';
+    const sw = document.createElement('input');
+    sw.type = 'checkbox'; sw.setAttribute('switch', ''); sw.tabIndex = -1;
+    label.append(sw); document.body.append(label);
+    return () => {
+      if (navigator.vibrate) navigator.vibrate(10);
+      else label.click();
+    };
+  })();
+  btn.addEventListener('click', () => { tick(); setOpen(!isOpen); });
+  sheet.addEventListener('click', e => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+</script>

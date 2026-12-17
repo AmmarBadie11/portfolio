@@ -1,0 +1,199 @@
+---
+// About: an editorial sentence with little photos inside it (words light up as
+// you scroll), short story, numbers that count up, and the services as a list
+// whose picture follows the pointer. Dark, with film grain.
+const stats = [
+  { n: '8+', l: 'Years of experience' },
+  { n: '40+', l: 'Websites designed' },
+  { n: '90%+', l: 'Custom-designed projects' },
+];
+// the title, word by word; img = a little photo inside the sentence
+const head = [
+  ...'I’m Ammar. I design'.split(' ').map(t => ({ t })),
+  { img: '/images/b-sketch.webp' },
+  ...'interfaces people enjoy, then build'.split(' ').map(t => ({ t })),
+  { img: '/images/b-code.webp' },
+  ...'them myself, so what you approve is exactly what goes live.'.split(' ').map(t => ({ t })),
+];
+const services = [
+  { title: 'UI/UX Design', text: 'User flows, wireframes and polished screens you can click through before any code.', tags: ['Research', 'Wireframes', 'Prototypes'], img: '/images/b-sketch.webp' },
+  { title: 'Websites & Landing Pages', text: 'Custom-coded or WordPress, fast and responsive, built to turn visitors into clients.', tags: ['Front-end', 'WordPress', 'Landing pages'], img: '/images/b-web.webp' },
+  { title: 'Redesign & Care', text: 'A modern look for a dated site, then kept fast, secure and updated every month.', tags: ['Redesign', 'SEO', 'Support'], img: '/images/b-redesign.webp' },
+];
+---
+<section class="ab" id="about" aria-label="About">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="eyebrow" data-reveal><span></span>About me</p>
+
+    <h2 class="statement" data-reveal>
+      {head.map(w => [w.img
+        ? <span class="pill w" aria-hidden="true"><img src={w.img} alt="" decoding="async" /></span>
+        : <span class="w">{w.t}</span>, ' '])}
+    </h2>
+
+    <div class="row">
+      <div class="story" data-reveal>
+        <p>UI/UX designer and front-end developer from Taif, Saudi Arabia. For more than 8 years I’ve helped real estate developers, law firms and online stores turn ideas into websites that are clear, fast and easy to use.</p>
+        <p class="sign">— Ammar Badie</p>
+      </div>
+      <ul class="nums">
+        {stats.map((s, i) => <li data-reveal style={`--d:${i * 90}ms`}><b data-count={parseInt(s.n)} data-suffix={s.n.replace(/[0-9]/g, '')}>{s.n}</b><span>{s.l}</span></li>)}
+      </ul>
+    </div>
+
+    <div class="services" id="services">
+      <p class="eyebrow" data-reveal><span></span>What I do</p>
+      <ol class="list">
+        {services.map((s, i) => (
+          <li class="item" data-img={s.img} data-reveal style={`--d:${i * 90}ms`}>
+            <span class="no">{String(i + 1).padStart(2, '0')}</span>
+            <div class="txt">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+            <ul class="tags">{s.tags.map(t => <li>{t}</li>)}</ul>
+            <img class="thumb" src={s.img} alt="" decoding="async" />
+            <svg class="arr" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </li>
+        ))}
+      </ol>
+      <!-- the picture that follows the pointer over the list (computers) -->
+      <div class="float" aria-hidden="true"><img alt="" /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ab { position: relative; background: #0b0b0d; color: #f4f4f5; overflow: clip; isolation: isolate; }
+  .grain {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .inner { max-width: 1240px; margin: 0 auto; padding: clamp(96px, 11vw, 150px) clamp(22px, 5vw, 56px) clamp(80px, 9vw, 130px); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; font: 12.5px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a1a1aa; }
+  .eyebrow span { width: 28px; height: 1px; background: currentColor; }
+
+  /* ---- the sentence with little photos in it ---- */
+  .statement { margin: 0; font-size: clamp(34px, 5.4vw, 80px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; max-width: 1150px; }
+  .statement .w { color: rgba(244, 244, 245, .2); transition: color .35s ease; }
+  .statement .w.lit { color: #f4f4f5; }
+  .statement .pill { opacity: .35; transition: opacity .35s ease; }
+  .statement .pill.lit { opacity: 1; }
+  .pill {
+    display: inline-block; vertical-align: middle; position: relative; top: -0.06em;
+    width: 2.1em; height: .92em; border-radius: 999px; overflow: hidden; margin: 0 .08em;
+    background: #1b1b20;
+  }
+  .pill img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); animation: pill-drift 9s ease-in-out infinite alternate; }
+  .pill + .pill img, .statement .pill:nth-of-type(2) img { animation-delay: -4s; }
+  @keyframes pill-drift { from { transform: scale(1.15) translateX(-4%); } to { transform: scale(1.28) translateX(4%); } }
+
+  /* ---- story + numbers ---- */
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 7vw, 110px); margin-top: clamp(44px, 5vw, 72px); align-items: start; }
+  .story p { margin: 0; max-width: 460px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.75; color: #b4b4bc; }
+  .story .sign { margin-top: 24px; font: 13px/1.4 var(--mono); letter-spacing: .06em; color: #f4f4f5; }
+  .nums { list-style: none; margin: 0; padding: 0; }
+  .nums li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .nums li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .12); }
+  .nums b { font-size: clamp(48px, 6vw, 92px); font-weight: 300; letter-spacing: -0.05em; line-height: 1; }
+  .nums span { color: #a1a1aa; font-size: 15px; text-align: right; }
+
+  /* ---- services list ---- */
+  .services { position: relative; margin-top: clamp(72px, 8vw, 110px); }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .item {
+    position: relative; display: grid; grid-template-columns: 70px minmax(0, 1fr) auto 40px; align-items: center; gap: 24px;
+    padding: 26px 0; cursor: default;
+  }
+  .no { font: 13px/1 var(--mono); color: #71717a; }
+  .item h3 { margin: 0; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; transition: transform .5s cubic-bezier(.2, .8, .2, 1), color .3s; }
+  .item .txt p { margin: 10px 0 0; max-width: 520px; color: #8a8a93; font-size: 15px; line-height: 1.6; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: 320px; }
+  .tags li { font-size: 12.5px; color: #d4d4d8; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14); }
+  .thumb { display: none; }
+  .arr { color: #71717a; transition: transform .5s cubic-bezier(.2, .8, .2, 1), color .3s; }
+  .item:hover h3 { transform: translateX(14px); }
+  .item:hover .arr { transform: rotate(45deg); color: #f4f4f5; }
+
+  .float {
+    position: fixed; left: 0; top: 0; z-index: 5; width: 300px; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden;
+    pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.6);
+    transition: opacity .3s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
+  }
+  .float.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .float img { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 900px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .item { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 18px 0 22px; }
+    .tags { grid-column: 2; justify-content: flex-start; }
+    .arr, .float { display: none; }
+    .no { align-self: start; padding-top: 11px; }
+    .thumb { display: block; grid-column: 1 / -1; grid-row: 1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: 6px; }
+  }
+  @media (max-width: 640px) {
+    .inner { padding: 88px 22px 80px; }
+    .statement { font-size: clamp(30px, 8.6vw, 40px); line-height: 1.16; }
+    .nums span { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pill img { animation: none; } .statement .w { color: #f4f4f5; } }
+</style>
+
+<script>
+  // title: each word goes from faint to full white as it scrolls up the screen
+  const words = [...document.querySelectorAll<HTMLElement>('.ab .statement .w')];
+  const statement = document.querySelector('.ab .statement') as HTMLElement;
+  if (statement && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false, lastN = -1;
+    const paint = () => {
+      ticking = false;
+      const r = statement.getBoundingClientRect(), vh = innerHeight;
+      // starts when the title's top reaches 85% of the screen, done when its bottom reaches 45%
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.85 - vh * 0.45 + r.height)));
+      const n = Math.round(p * words.length);
+      if (n === lastN) return;
+      words.forEach((w, i) => { if (lastN < 0 || (i < n) !== (i < lastN)) w.classList.toggle('lit', i < n); });
+      lastN = n;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    addEventListener('resize', () => { lastN = -1; paint(); }); paint();
+  } else words.forEach(w => w.classList.add('lit'));
+
+  // numbers count up the first time they come into view
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target as HTMLElement, to = +el.dataset.count!, suf = el.dataset.suffix || '';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t0 = performance.now(), dur = 1600;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      el.textContent = v + suf; if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0' + suf; requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  document.querySelectorAll<HTMLElement>('.ab [data-count]').forEach(el => io.observe(el));
+
+  // computers: the service picture follows the pointer over the list
+  const fl = document.querySelector('.ab .float') as HTMLElement;
+  const flImg = fl?.querySelector('img') as HTMLImageElement;
+  if (fl && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.ab .item').forEach(it => { const im = new Image(); im.src = it.dataset.img!; im.decode?.().catch(() => {}); });
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => {
+      cx += (x - cx) * 0.16; cy += (y - cy) * 0.16;
+      fl.style.left = cx + 'px'; fl.style.top = cy + 'px';
+      raf = fl.classList.contains('on') || Math.abs(x - cx) > .5 ? requestAnimationFrame(loop) : 0;
+    };
+    document.querySelectorAll<HTMLElement>('.ab .item').forEach(it => {
+      it.addEventListener('pointerenter', e => {
+        flImg.src = it.dataset.img!; x = e.clientX + 170; y = e.clientY;
+        if (!fl.classList.contains('on')) { cx = x; cy = y; }
+        fl.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop);
+      });
+      it.addEventListener('pointermove', e => { x = e.clientX + 170; y = e.clientY; });
+      it.addEventListener('pointerleave', () => fl.classList.remove('on'));
+    });
+  }
+</script>
