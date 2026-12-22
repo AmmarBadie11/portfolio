@@ -33,7 +33,6 @@ const projects = defineCollection({
     hero: z.string().optional(),                           // 2240x1260: first picture on the project's own page
     cover_home: z.string().optional(),                     // 1160x2000: the tall card on the home page
     order: z.number().default(99),                         // smaller shows first
-    featured: z.boolean().default(true),                   // shown in the home page carousel
     draft: z.boolean().default(false),                     // hidden everywhere while true
     role: z.string().optional(), role_ar: ar,
     duration: z.string().optional(), duration_ar: ar,

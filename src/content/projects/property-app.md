@@ -6,6 +6,5 @@ summary_ar: تطبيق جوال للبحث عن العقارات والمقار�
 category: UI UX Design
 cover: /images/work/w5.webp
 order: 5
-featured: true
 gallery: [/images/work/w5.webp]
 ---

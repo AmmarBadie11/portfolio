@@ -32,6 +32,27 @@ collections:
         fields:
           - { name: cv, label: CV file (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files, hint: "Upload a new PDF here to replace the CV on both Download CV buttons" }
           - { name: cv_ar, label: "السيرة الذاتية بالعربي (PDF)", widget: file, required: false, media_folder: /public/files, public_folder: /files, hint: "تظهر في النسخة العربية. لو تركتها فاضية تظهر السيرة الإنجليزية" }
+      - name: home
+        label: Home page projects
+        file: src/data/home.json
+        format: json
+        fields:
+          - name: computer
+            label: "Computers and tablets (الكمبيوتر والآيباد)"
+            label_singular: Project
+            widget: list
+            required: false
+            collapsed: false
+            hint: "The projects in the home page section, in this order. Drag to reorder. A new project shows there only after you add it here. Best: 4 or more"
+            field: { name: project, label: Project, widget: relation, collection: projects, value_field: "{{slug}}", display_fields: ["title"], search_fields: ["title", "title_ar"] }
+          - name: phone
+            label: "Phones (الجوال)"
+            label_singular: Project
+            widget: list
+            required: false
+            collapsed: false
+            hint: "A shorter list for phones, in this order. Leave empty to show the same projects as computers. Best: 3 or more"
+            field: { name: project, label: Project, widget: relation, collection: projects, value_field: "{{slug}}", display_fields: ["title"], search_fields: ["title", "title_ar"] }
   - name: projects
     label: Projects
     label_singular: Project
@@ -53,7 +74,6 @@ collections:
       - { name: cover_home, label: Tall cover for the home page, widget: image, required: false, hint: "1160×2000. Empty = the middle of the cover image is used" }
       - { name: year, label: Year, widget: string, required: false }
       - { name: order, label: Order, widget: number, default: 99, value_type: int, hint: "Smaller numbers show first" }
-      - { name: featured, label: Show on the home page, widget: boolean, default: true }
       - { name: draft, label: Hidden (draft), widget: boolean, default: false }
       - { name: role, label: My role, widget: string, required: false }
       - { name: role_ar, label: "دوري (عربي)", widget: string, required: false }

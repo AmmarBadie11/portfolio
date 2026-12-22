@@ -3,15 +3,21 @@
 // The cards come from the project files (the same ones the dashboard edits).
 import { getCollection } from 'astro:content';
 import { langOf, link, localize, categories } from '../i18n';
+import home from '../data/home.json';
 const lang = langOf(Astro.url), ar = lang === 'ar';
 const t = ar
   ? { sec: 'مشاريع مختارة', h: ['مشاريع صمّمتها', 'وبنيتها'], more: 'المزيد من دراسات الحالة قريبًا.', all: 'كل المشاريع', stage: 'المشاريع، تنقّل بينها بمفاتيح الأسهم', view: 'عرض المشروع', prev: 'المشروع السابق', next: 'المشروع التالي', dots: 'اختر مشروعًا', list: 'قائمة المشاريع' }
   : { sec: 'Selected work', h: ['Projects I designed', 'and built'], more: 'More case studies are on the way.', all: 'View all projects', stage: 'Projects, use the arrow keys to move', view: 'View project', prev: 'Previous project', next: 'Next project', dots: 'Choose a project', list: 'Project list' };
-const list = (await getCollection('projects', p => !p.data.draft && p.data.featured))
-  .sort((a, b) => a.data.order - b.data.order)
-  .map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover }));
+// which projects show here, and in what order, is chosen in the dashboard ("Home page projects"):
+// one list for computers and tablets, one for phones (empty phone list = the same as computers;
+// empty computer list = every project)
+const all = (await getCollection('projects', p => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const chosen = (ids: any) => [...new Set((ids || []).filter(Boolean) as string[])].map(id => all.find(p => p.id === id)).filter(Boolean) as typeof all;
+const wide = chosen(home.computer).length ? chosen(home.computer) : all;
+const small = chosen(home.phone).length ? chosen(home.phone) : wide;
+const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover }));
 ---
-<section class="section projects light" id="work" aria-label={t.sec} data-nav-light data-view={t.view} data-list={JSON.stringify(list)}>
+<section class="section projects light" id="work" aria-label={t.sec} data-nav-light data-view={t.view} data-list={JSON.stringify(cards(wide))} data-phone={small === wide ? undefined : JSON.stringify(cards(small))}>
   <div class="head wrap" data-reveal>
     <span class="kicker" data-glass="pill">{t.sec}</span>
     <h2>{t.h[0]}<br />{t.h[1]}</h2>
@@ -122,7 +128,10 @@ const list = (await getCollection('projects', p => !p.data.draft && p.data.featu
   // Arabic reads right to left: the strip is laid out mirrored, so the first project sits on
   // the right and the next one comes in from the left
   const rtl = document.documentElement.dir === 'rtl';
-  let list = JSON.parse((sec as HTMLElement).dataset.list || '[]');
+  // a phone keeps its own list when turned on its side too
+  const phone = Math.min(innerWidth, screen.width, screen.height) < 700;
+  const data = (sec as HTMLElement).dataset;
+  let list = JSON.parse((phone && data.phone) || data.list || '[]');
   if (rtl) list = [list[0], ...list.slice(1).reverse()].filter(Boolean);
   const items = list.map((p: any) => {
     const image = new Image(); image.decoding = 'async'; image.src = p.cover;

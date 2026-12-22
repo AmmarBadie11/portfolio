@@ -6,6 +6,5 @@ summary_ar: تطبيق جوال لتصفّح السيارات وشرائها ب�
 category: UI UX Design
 cover: /images/work/w8.webp
 order: 3
-featured: true
 gallery: [/images/work/w8.webp]
 ---

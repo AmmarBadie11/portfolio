@@ -9,7 +9,6 @@ hero: /images/projects/mersah-project-first.webp
 cover_home: /images/projects/mersah-cover-home.webp
 year: '2022'
 order: 2
-featured: true
 draft: false
 role: UI UX Designer
 role_ar: مصمم UI UX
