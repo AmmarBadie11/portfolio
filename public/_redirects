@@ -1,0 +1,4 @@
+# the old spelling still leads to the right place
+/work/baqsha /work/buqsha 301
+/ar/work/baqsha /ar/work/buqsha 301
+/baqsha/* /buqsha/:splat 301

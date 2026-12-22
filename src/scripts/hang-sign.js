@@ -20,6 +20,8 @@ export function hangSign(box) {
     if (w1 && w2) l2.style.fontSize = (parseFloat(getComputedStyle(l2).fontSize) * w1 / w2).toFixed(2) + 'px';
   }
 
+  // iPhone: a calmer sway (about a third of the push and breeze)
+  const SOFT = /(Chrome|Chromium)\/\d+/.test(navigator.userAgent) ? 1 : 0.35;
   const G = 2200;            // gravity, px/s²
   const K = 150;             // cord stiffness (per unit mass): elastic, a little stretchy
   const C = 4;             // damping inside the cords
@@ -45,6 +47,7 @@ export function hangSign(box) {
     if (dx > 0) box.style[side] = dx.toFixed(1) + 'px';
   }
   function measure() {
+    const old = rest;
     align();
     fitLines();
     W = box.offsetWidth; w = sign.offsetWidth; h = sign.offsetHeight;
@@ -57,10 +60,13 @@ export function hangSign(box) {
     // natural length chosen so the board rests exactly where the layout puts it
     const T = G / (2 * (dy / Lg));
     L0 = Lg - T / K;
-    if (!x) {
+    // the text got its real font (or the screen turned): move the sign along with its new place,
+    // otherwise the cords would yank it there
+    if (x) { x += rest.x - old.x; y += rest.y - old.y; }
+    else {
       x = rest.x; y = rest.y;
       // on arrival the sign starts pushed to one side, so it swings like a swing and slowly settles
-      if (!reduce) { x = rest.x + Math.min(46, W * 0.12); y = rest.y - 6; th = -0.2; }
+      if (!reduce) { x = rest.x + Math.min(46, W * 0.12) * SOFT; y = rest.y - 6 * SOFT; th = -0.2 * SOFT; }
     }
   }
 
@@ -73,8 +79,8 @@ export function hangSign(box) {
       // the breeze waits until the opening swing has calmed down, then fades in
       if (t0 < 0) t0 = t;
       const calm = Math.min(1, Math.max(0, (t - t0 - 3.5) / 2.5));
-      fx += G * 0.1 * gust * calm;                       // a livelier breeze (was 0.05)
-      tq += I * 6 * gust * Math.sin(t * 1.3) * calm;     // and a little twist, so it turns as well as sways
+      fx += G * 0.1 * SOFT * gust * calm;                       // a livelier breeze (was 0.05)
+      tq += I * 6 * SOFT * gust * Math.sin(t * 1.3) * calm;     // and a little twist, so it turns as well as sways
     }
     const c = Math.cos(th), s = Math.sin(th);
     for (const side of [-1, 1]) {
@@ -151,7 +157,9 @@ export function hangSign(box) {
 
   measure(); draw();
   new ResizeObserver(() => { measure(); draw(); }).observe(sign);
-  addEventListener('resize', () => { measure(); draw(); });
+  // only a real change of width: on iPhone the address bar folding away also counts as a resize
+  let wide = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; measure(); draw(); });
   document.fonts?.ready.then(() => { measure(); draw(); });
   if (reduce) return;
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }).observe(box);

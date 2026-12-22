@@ -150,8 +150,15 @@ function base(font) {
   mctx.font = font; const t = mctx.measureText('x'); m = { a: t.fontBoundingBoxAscent, d: t.fontBoundingBoxDescent }; metrics.set(font, m); return m;
 }
 const spare = document.createElement('canvas');
+export const SOFT = .75;                                         // sharpness of frosted glass
+const sheetOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// the page is read again only while it stands still, never in the middle of a scroll
+let lastScroll = -1e4;
+addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+export const scrolling = () => performance.now() - lastScroll < 200;
 
 export class Page {
+  shift = 0;                                                     // how far ahead the scroll is drawn (see glass-canvas.js)
   constructor(root, win = window) { this.root = root; this.win = win; this.list = []; this.v = 0; this.frames = new Map(); }
   origin() { return this.win === window ? this.root.getBoundingClientRect() : { left: 0, top: 0 }; }
   refresh() { this.list = read(this.root, this.origin(), this.win); this.v++; metrics.clear(); }
@@ -159,8 +166,8 @@ export class Page {
   /** g is already set to viewport coordinates; (x, y, w, h) is the piece wanted, k its pixel scale.
       Returns true when something in it is moving (so it must be drawn again next frame). */
   paint(g, x, y, w, h, k, items = this.list) {
-    const O = this.origin(), X = x - O.left, Y = y - O.top; let live = false;
-    g.save(); g.translate(O.left, O.top);
+    const O = this.origin(), X = x - O.left, Y = y - O.top - this.shift; let live = false;
+    g.save(); g.translate(O.left, O.top + this.shift);
     const move = grp => {
       if (grp.f !== frame) {
         grp.f = frame; const r = grp.el.getBoundingClientRect(), t = this.win.getComputedStyle(grp.el).transform;
@@ -193,6 +200,48 @@ export class Page {
     g.restore(); return live;
   }
 
+  // ---- ready-made strips, for the glass that stays put while the page scrolls under it ----
+  // Everything that does not move is painted once in strips of 256px; scrolling then only slides them.
+  strips(items, x, w, k) {
+    const runs = [];
+    for (const it of items) {
+      const dyn = !!(it.live || it.grp || it.t === 'canvas' || it.t === 'frame' || (it.t === 'txt' && it.el.classList.contains('w')));
+      if (!runs.length || runs[runs.length - 1].dyn !== dyn) runs.push({ dyn, items: [], strips: new Map() });
+      runs[runs.length - 1].items.push(it);
+    }
+    return { runs, x, w, k };
+  }
+  strip(S, run, n) {
+    let s = run.strips.get(n); if (s !== undefined && !(s && s.again)) return s;
+    const y = n * 256, inside = run.items.filter(i => i.x < S.x + S.w + 2 && i.x + i.w > S.x - 2 && i.y < y + 258 && i.y + i.h > y - 2);
+    s = null;
+    if (inside.length) {
+      s = sheetOf(Math.ceil(S.w * S.k), 256 * S.k); const g = s.getContext('2d', { willReadFrequently: true }), O = this.origin(), keep = this.shift;
+      g.setTransform(S.k, 0, 0, S.k, -(S.x + O.left) * S.k, -(y + O.top) * S.k); this.shift = 0; this.miss = false;
+      this.paint(g, S.x + O.left, y + O.top, S.w, 256, S.k, inside); this.shift = keep; s.again = this.miss;
+    }
+    run.strips.set(n, s); return s;
+  }
+  slide(g, S, x, y, w, h) {
+    const O = this.origin(), top = y - O.top - this.shift, a = Math.floor(top / 256), b = Math.floor((top + h) / 256); let live = false;
+    for (const run of S.runs) {
+      if (run.dyn) { if (this.paint(g, x, y, w, h, S.k, run.items)) live = true; continue; }
+      for (let n = a; n <= b; n++) { const s = this.strip(S, run, n); if (s) { g.drawImage(s, S.x + O.left, n * 256 + O.top + this.shift, s.width / S.k, 256); if (s.again) live = true; } }
+    }
+    return live;
+  }
+  /** paints one strip that will soon be needed; false when all are ready */
+  ahead(S, y) {
+    // the app's screen and the big photo are the heaviest: ready them first (both sharpnesses in use)
+    S.warm ||= S.runs.flatMap(r => r.items).filter(i => i.t === 'frame' || (i.live && i.w > 300)).flatMap(i => [[i, S.k], ...(i.live ? [[i, SOFT]] : [])]);
+    if (S.warm.length) { const [i, k] = S.warm.shift(), g = sheetOf(1, 1).getContext('2d'); if (i.t === 'frame' || ok(i.i)) this.one(g, i, i.x, i.y, 1, 1, k); return true; }
+    const c = Math.floor((y - this.origin().top) / 256), last = Math.floor(this.root.offsetHeight / 256);
+    for (const run of S.runs) if (!run.dyn) for (const n of run.strips.keys()) if (Math.abs(n - c) > 18) run.strips.delete(n);
+    for (let d = 0; d <= 14; d++) for (const n of [c + d, c - d]) if (n >= 0 && n <= last)
+      for (const run of S.runs) if (!run.dyn && !run.strips.has(n)) { this.strip(S, run, n); return true; }
+    return false;
+  }
+
   one(g, it, X, Y, w, h, k) {
     if (it.t === 'txt') {
       const m = base(it.font); g.font = it.font; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.direction = it.rtl ? 'rtl' : 'ltr';
@@ -212,9 +261,9 @@ export class Page {
           const u = L.match(/^url\("?(.*?)"?\)$/s);
           let tw = it.w, th = it.h, rep = false;
           if (/px/.test(sz[0])) { tw = num(sz[0]); th = num(sz[1] || sz[0]); rep = true; }
-          else if (u) { const im = pic(u[1]); if (!ok(im)) continue; if (sz[0] === 'cover' || sz[0] === 'contain') { const s = Math[sz[0] === 'cover' ? 'max' : 'min'](it.w / im.naturalWidth, it.h / im.naturalHeight); const dw = im.naturalWidth * s, dh = im.naturalHeight * s; g.save(); g.beginPath(); g.rect(it.x, it.y, it.w, it.h); g.clip(); g.drawImage(im, it.x + (it.w - dw) / 2, it.y + (it.h - dh) / 2, dw, dh); g.restore(); continue; } tw = im.naturalWidth; th = im.naturalHeight; rep = true; }
+          else if (u) { const im = pic(u[1]); if (!ok(im)) { this.miss = true; continue; } if (sz[0] === 'cover' || sz[0] === 'contain') { const s = Math[sz[0] === 'cover' ? 'max' : 'min'](it.w / im.naturalWidth, it.h / im.naturalHeight); const dw = im.naturalWidth * s, dh = im.naturalHeight * s; g.save(); g.beginPath(); g.rect(it.x, it.y, it.w, it.h); g.clip(); g.drawImage(im, it.x + (it.w - dw) / 2, it.y + (it.h - dh) / 2, dw, dh); g.restore(); continue; } tw = im.naturalWidth; th = im.naturalHeight; rep = true; }
           if (!rep) { fillGrad(g, L, it.x, it.y, it.w, it.h); continue; }
-          const t = tile(L, tw, th, k); if (!t) continue;
+          const t = tile(L, tw, th, k); if (!t) { this.miss = true; continue; }
           const x0 = Math.max(it.x, X), x1 = Math.min(it.x + it.w, X + w), y0 = Math.max(it.y, Y), y1 = Math.min(it.y + it.h, Y + h);
           g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
           for (let a = it.x + Math.floor((x0 - it.x) / tw) * tw; a < x1; a += tw) for (let b = it.y + Math.floor((y0 - it.y) / th) * th; b < y1; b += th) g.drawImage(t, a, b, tw, th);
@@ -231,32 +280,47 @@ export class Page {
     }
     if (r) { rr(g, it.x, it.y, it.w, it.h, r); g.clip(); }
     if (it.t === 'img') {
-      if (!ok(it.i)) return true;
+      if (!ok(it.i)) { this.miss = true; return true; }
       const iw = it.i.naturalWidth, ih = it.i.naturalHeight; let dw = it.w, dh = it.h;
       if (it.fit === 'cover' || it.fit === 'contain') { const s = Math[it.fit === 'cover' ? 'max' : 'min'](it.w / iw, it.h / ih); dw = iw * s; dh = ih * s; if (!r) { g.beginPath(); g.rect(it.x, it.y, it.w, it.h); g.clip(); } }
+      if (it.live && dw > 300) {                                 // the big drifting photo: resized once, then only slid
+        const all = it.i.__fit ||= new Map(); let c = all.get(k);  // one copy for each sharpness in use
+        if (!c || Math.abs(c.width / (dw * k) - 1) > .15) { c = sheetOf(Math.round(dw * k), Math.round(dh * k)); c.getContext('2d', { willReadFrequently: true }).drawImage(it.i, 0, 0, c.width, c.height); all.set(k, c); }
+        // only the part under the glass, moved by whole dots: a plain copy, no resizing
+        const ox = it.x + (it.w - dw) / 2, oy = it.y + (it.h - dh) / 2, fx = c.width / dw, fy = c.height / dh;
+        const x0 = Math.max(ox, X - 2), y0 = Math.max(oy, Y - 2), x1 = Math.min(ox + dw, X + w + 2), y1 = Math.min(oy + dh, Y + h + 2);
+        if (x1 > x0 && y1 > y0) { g.imageSmoothingQuality = 'low'; g.drawImage(c, (x0 - ox) * fx, (y0 - oy) * fy, (x1 - x0) * fx, (y1 - y0) * fy, x0, y0, x1 - x0, y1 - y0); }
+        return false;
+      }
       g.drawImage(it.i, it.x + (it.w - dw) / 2, it.y + (it.h - dh) / 2, dw, dh); return false;
     }
-    if (it.t === 'svg') { if (!ok(it.i)) return true; if (it.flip) { g.translate(it.x * 2 + it.w, 0); g.scale(-1, 1); } g.drawImage(it.i, it.x, it.y, it.w, it.h); return false; }
+    if (it.t === 'svg') { if (!ok(it.i)) { this.miss = true; return true; } if (it.flip) { g.translate(it.x * 2 + it.w, 0); g.scale(-1, 1); } g.drawImage(it.i, it.x, it.y, it.w, it.h); return false; }
     if (it.t === 'canvas') {
       const c = it.el; if (!c.width) return false; let from = c;
       if (c.__v != null) {                                       // the projects carousel: copied only when it has moved
         if (!c.__copy) { c.__copy = document.createElement('canvas'); c.__ctx = c.__copy.getContext('2d', { willReadFrequently: true }); }
-        if (c.__cv !== c.__v) { c.__cv = c.__v; c.__copy.width = c.width; c.__copy.height = c.height; c.__ctx.drawImage(c, 0, 0); }
+        if (c.__cv !== c.__v) { c.__cv = c.__v; const q = Math.min(1, 1.5 * it.w / c.width); c.__copy.width = c.width * q; c.__copy.height = c.height * q; c.__ctx.drawImage(c, 0, 0, c.__copy.width, c.__copy.height); }
         from = c.__copy;
       }
-      g.drawImage(from, it.x, it.y, it.w, it.h); return true;
+      g.drawImage(from, it.x, it.y, it.w, it.h); return c.__v == null;
     }
     if (it.t === 'frame') {                                      // the app inside the phone: the same reading, scaled
       let d; try { d = it.el.contentDocument; } catch { return false; } if (!d || !d.body) return false;
       let p = this.frames.get(it.el);
       if (!p || p.doc !== d) {
         p = new Page(d.body, it.el.contentWindow); p.doc = d; p.refresh(); this.frames.set(it.el, p);
-        let to = 0; const again = () => { clearTimeout(to); to = setTimeout(() => { p.refresh(); this.v++; }, 160); };
+        let to = 0; const again = () => { clearTimeout(to); to = setTimeout(() => { if (scrolling()) return again(); p.refresh(); this.fv = (this.fv || 0) + 1; }, 160); };
         new MutationObserver(again).observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
         d.addEventListener('scroll', again, { passive: true, capture: true }); d.fonts?.ready.then(again); setTimeout(again, 1500);
       }
-      const s = it.w / it.el.offsetWidth; g.beginPath(); g.rect(it.x, it.y, it.w, it.h); g.clip(); g.translate(it.x, it.y); g.scale(s, s);
-      p.paint(g, (X - it.x) / s, (Y - it.y) / s, w / s, h / s, k); return false;
+      // the whole phone screen is painted once and kept until something in the app changes
+      const s = it.w / it.el.offsetWidth, key = `${p.v},${s},${k}`;
+      if (p.key !== key || p.miss) {
+        p.key = key; p.miss = false; p.shot ||= sheetOf(1, 1);
+        const c = p.shot; c.width = Math.round(it.w * k); c.height = Math.round(it.h * k);
+        const q = c.getContext('2d', { willReadFrequently: true }); q.scale(s * k, s * k); p.paint(q, 0, 0, it.w / s, it.h / s, k);
+      }
+      g.drawImage(p.shot, it.x, it.y, it.w, it.h); return !!p.miss;
     }
     return false;
   }
@@ -267,9 +331,9 @@ let shared = null;
 export function page() {
   if (shared) return shared;
   const main = document.querySelector('main') || document.body, p = shared = new Page(main);
-  let to = 0; const again = (ms = 120) => { clearTimeout(to); to = setTimeout(() => p.refresh(), ms); };
+  let to = 0; const again = (ms = 120) => { clearTimeout(to); to = setTimeout(() => (scrolling() ? again() : p.refresh()), ms); };
   p.refresh();
-  document.fonts?.ready.then(() => again(0)); addEventListener('load', () => again(60)); addEventListener('resize', () => again());
+  document.fonts?.ready.then(() => again(0)); addEventListener('load', () => again(60)); let W = innerWidth; addEventListener('resize', () => { if (innerWidth !== W) { W = innerWidth; again(); } });
   let H = 0; new ResizeObserver(() => { const h = main.offsetHeight; if (h !== H) { H = h; again(); } }).observe(main);
   new MutationObserver(m => { if (m.some(x => x.type !== 'childList' || [...x.addedNodes, ...x.removedNodes].some(n => !n.classList?.contains('lg-canvas') && !n.classList?.contains('lg-skin')))) again(); })
     .observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-selected'] });

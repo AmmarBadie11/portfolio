@@ -23,7 +23,7 @@
     const a = document.createElement('a');
     a.className = 'site-back';
     a.dir = ar ? 'rtl' : 'ltr';
-    a.href = (ar ? '../ar/work/baqsha' : '../work/baqsha') + (location.pathname.endsWith('.html') ? '.html' : '');
+    a.href = (ar ? '../ar/work/buqsha' : '../work/buqsha') + (location.pathname.endsWith('.html') ? '.html' : '');
     a.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + (ar ? 'العودة إلى المشروع' : 'Back to the Project') + '</span>';
     a.addEventListener('click', e => {
       try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {}

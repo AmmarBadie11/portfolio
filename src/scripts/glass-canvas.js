@@ -1,10 +1,35 @@
 // The same bending glass as in Chrome, for iPhone / Safari / Firefox.
 // The piece of page behind the glass is painted on a small canvas (page-paint.js) and every pixel
 // near the rim is moved with exactly the lens maths of the Chrome version (liquid-glass.js).
-import { page, tick } from './page-paint.js';
+import { page, tick, scrolling, SOFT } from './page-paint.js';
 
 const all = new Set(); let raf = 0;
-const loop = () => { tick(); let any = false; for (const f of all) any = f() || any; raf = any ? requestAnimationFrame(loop) : 0; };
+
+// iPhone moves the page ahead of the scripts: what we draw is seen a moment later, when the page has
+// already gone further. So the glass draws the page where it is about to be, from the scroll's speed.
+const touch = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+let lead = 0, still = 0; const seen = [];
+const speed = now => {
+  const y = scrollY, p = seen[seen.length - 1];
+  still = p && p.y === y ? still + 1 : 0;
+  seen.push({ y, t: now }); if (seen.length > 4) seen.shift();
+  if (!touch || still > 1 || seen.length < 3 || now - seen[0].t > 200) { lead = 0; return; }
+  const v = (y - seen[0].y) / (now - seen[0].t || 1);             // px per millisecond
+  const to = Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, y + Math.max(-90, Math.min(90, v * 20))));
+  lead = y < 0 ? 0 : y - to;
+};
+
+// The clients' logos: the row and its picture in the glass are moved by the same clock, in the same frame
+let row = null;
+function rowOf(track) { track.style.animation = 'none'; row = { track, x: 0, last: 0, on: true }; }
+const moveRow = now => {
+  if (!row) return;
+  const dt = Math.min(50, now - row.last); row.last = now; if (!row.on) return;
+  const full = row.track.offsetWidth / 3; if (!full) return;
+  row.x = (row.x + full * dt / 40000) % full; row.track.style.transform = `translate3d(${-row.x.toFixed(2)}px,0,0)`;
+};
+
+const loop = now => { tick(); speed(now); moveRow(now); let any = false; for (const f of all) any = f() || any; raf = any ? requestAnimationFrame(loop) : 0; };
 const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
 
 /** node: the glass. o: {bezel, depth, sat, zoom, dir}. pick(item): which parts of the page lie under it.
@@ -17,7 +42,9 @@ export function bend(node, o, pick, over) {
   const skin = document.createElement('span');                  // the glass's own tint and light, laid over the picture
   cv.className = 'lg-canvas'; skin.className = 'lg-skin'; cv.setAttribute('aria-hidden', 'true'); skin.setAttribute('aria-hidden', 'true');
   node.prepend(cv, skin);
-  const menu = node.matches('.sheet');
+  const menu = node.matches('.sheet'), fixed = node.matches('.gnav, .wa'), logos = node.matches('.capsule');
+  if (logos && !matchMedia('(prefers-reduced-motion: reduce)').matches) rowOf(node.parentElement.querySelector('.track'));
+  let S = null, soon = 0, beat = false;
   let w = 0, h = 0, k = 1, on = false, to, x0, wx, wy, img, dst, last = '', live = true, mine = null, mv = -1;
 
   const size = () => {
@@ -25,8 +52,8 @@ export function bend(node, o, pick, over) {
     if (!nw || !nh || (nw === w && nh === h)) return;
     w = nw; h = nh; last = '';
     // full sharpness, a little less on big glass; frosted glass (the contact card) is soft anyway:
-    // one dot per pixel, enlarged smoothly, gives that softness and is much lighter
-    k = o.blur > 1 ? 1 : Math.min(devicePixelRatio || 1, 2, Math.sqrt(360000 / (w * h)));
+    // fewer dots, enlarged smoothly, gives that softness and is much lighter
+    k = o.blur > 1 ? SOFT : Math.min(devicePixelRatio || 1, 2, Math.sqrt(360000 / (w * h)));
     const W = Math.round(w * k), H = Math.round(h * k);
     cv.width = src.width = W; cv.height = src.height = H;
     const px = v => (v < 2 ? v * Math.min(w, h) : v);
@@ -51,46 +78,64 @@ export function bend(node, o, pick, over) {
       a.push(j * W + i); b.push(J * W + I); fx.push(Math.round((sx - I) * 256)); fy.push(Math.round((sy - J) * 256));
     }
     to = Uint32Array.from(a); x0 = Uint32Array.from(b); wx = Uint16Array.from(fx); wy = Uint16Array.from(fy);
-    img = out.createImageData(W, H); dst = img.data;
+    img = out.createImageData(W, H); dst = new Uint32Array(img.data.buffer);
   };
+
+  // while the page rests, the strips above and below get ready, one at a time
+  const prepare = () => { soon = 0; if (!S || !on) return; if (scrolling()) { soon = setTimeout(prepare, 120); return; } if (P.ahead(S, node.getBoundingClientRect().top)) soon = setTimeout(prepare, 24); };
+  const carousel = document.querySelector('.stage canvas');
 
   const draw = () => {
     if (!on || !cv.offsetWidth) return on;
     if (menu && (getComputedStyle(node).visibility === 'hidden' || +getComputedStyle(node).opacity === 0)) { last = ''; return true; }   // closed menu: no work
     size(); if (!w) return true;
-    if (mv !== P.v) { mv = P.v; mine = pick ? P.list.filter(pick) : P.list; last = ''; }
+    if (mv !== P.v) { mv = P.v; S = null; mine = pick ? P.list.filter(pick) : P.list; last = ''; }
     const b = node.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
     const t = getComputedStyle(node).transform, m = t !== 'none' ? new DOMMatrix(t) : null, th = m ? Math.atan2(m.b, m.a) : 0;
-    const o0 = P.origin(), key = `${cx.toFixed(1)},${cy.toFixed(1)},${o0.top.toFixed(1)},${th.toFixed(4)}`;
-    if (!live && key === last) return true;                      // nothing moved: keep the picture
+    const o0 = P.origin();
+    P.shift = 0;
+    if (fixed && !th) { const at = (h / 2 - cy + o0.top + lead) * k; P.shift = Math.round(at) / k - (h / 2 - cy + o0.top); }   // whole dots: sharp, no seams
+    // only the place of the glass over the page counts: glass that scrolls with the page is not redrawn
+    const key = `${(cx - o0.left).toFixed(1)},${(cy - o0.top - P.shift).toFixed(1)},${th.toFixed(4)},${P.fv},${carousel?.__v}`;
+    // at rest, slow drifts under the glass are drawn every other frame (saves battery)
+    if (key === last && !logos && !menu && (beat = !beat)) { P.shift = 0; return true; }
+    if (!live && key === last) { P.shift = 0; return true; }                     // nothing moved: keep the picture
     last = key;
     const R = th ? Math.abs(Math.sin(th)) * Math.max(w, h) : 0;
     const x = cx - w / 2 - R, y = cy - h / 2 - R, ww = w + 2 * R, hh = h + 2 * R;
-    if (y > innerHeight || y + hh < 0) return true;
+    if (y > innerHeight || y + hh < 0) { last = ''; P.shift = 0; return true; }
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0b0b0d'; g.fillRect(0, 0, src.width, src.height);
     g.setTransform(k, 0, 0, k, 0, 0); g.translate(w / 2, h / 2); if (th) g.rotate(-th); g.translate(-cx, -cy);
-    live = P.paint(g, x, y, ww, hh, k, mine);
+    if (fixed && !th) {
+      const left = Math.floor(x - o0.left);
+      if (!S || left < S.x || left + ww + 1 > S.x + S.w || S.k !== k) S = P.strips(mine, left - 8, Math.ceil(ww) + 18, k);
+      live = P.slide(g, S, x, y, ww, hh);
+      if (!soon) soon = setTimeout(prepare, 60);
+    } else live = P.paint(g, x, y, ww, hh, k, mine);
+    P.shift = 0;
     if (over) live = over(g, x, y, ww, hh, k, src) || live;
-    const W = src.width, s = g.getImageData(0, 0, W, src.height).data;
+    // four neighbours mixed at once, two colours per number: the same result, much less work
+    const W = src.width, s = new Uint32Array(g.getImageData(0, 0, W, src.height).data.buffer), M = 0xff00ff, mul = Math.imul;
     dst.set(s);
     for (let i = 0, n = to.length; i < n; i++) {                 // the bend: each rim pixel takes its colour from a little further in
-      const p = to[i] * 4, q = x0[i] * 4, u = wx[i], v = wy[i], q2 = q + W * 4;
-      const a = (256 - u) * (256 - v), c = u * (256 - v), d = (256 - u) * v, e = u * v;
-      dst[p] = (s[q] * a + s[q + 4] * c + s[q2] * d + s[q2 + 4] * e) >> 16;
-      dst[p + 1] = (s[q + 1] * a + s[q + 5] * c + s[q2 + 1] * d + s[q2 + 5] * e) >> 16;
-      dst[p + 2] = (s[q + 2] * a + s[q + 6] * c + s[q2 + 2] * d + s[q2 + 6] * e) >> 16;
+      const q = x0[i], A = s[q], B = s[q + 1], C = s[q + W], D = s[q + W + 1];
+      if (A === B && A === C && A === D) { dst[to[i]] = A; continue; }
+      const u = wx[i], v = wy[i], d = (u * v) >> 8, b = u - d, c = v - d, a = 256 - b - c - d;
+      dst[to[i]] = (((mul(A & M, a) + mul(B & M, b) + mul(C & M, c) + mul(D & M, d)) >>> 8) & M)
+        | ((mul((A >>> 8) & M, a) + mul((B >>> 8) & M, b) + mul((C >>> 8) & M, c) + mul((D >>> 8) & M, d)) & ~M);
     }
-    const S = o.sat || 1;
-    if (S !== 1) for (let p = 0, n = dst.length; p < n; p += 4) {
-      const A = dst[p], B = dst[p + 1], C = dst[p + 2]; if (A === B && B === C) continue;
-      const l = (.213 * A + .715 * B + .072 * C) * (1 - S); dst[p] = l + A * S; dst[p + 1] = l + B * S; dst[p + 2] = l + C * S;
+    const sat = o.sat || 1;
+    if (sat !== 1) for (let p = 0, n = dst.length; p < n; p++) {
+      const V = dst[p], A = V & 255, B = (V >>> 8) & 255, C = (V >>> 16) & 255; if (A === B && B === C) continue;
+      const l = (.213 * A + .715 * B + .072 * C) * (1 - sat), f = t => (t < 0 ? 0 : t > 255 ? 255 : t | 0);
+      dst[p] = f(l + A * sat) | (f(l + B * sat) << 8) | (f(l + C * sat) << 16) | 0xff000000;
     }
     out.putImageData(img, 0, 0);
     return true;
   };
   size();
   new ResizeObserver(size).observe(node);
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; last = ''; if (on) wake(); }, { rootMargin: '60px' }).observe(node);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; last = ''; if (logos && row) row.on = on; if (on) wake(); }, { rootMargin: '60px' }).observe(node);
   all.add(draw);
   return true;
 }

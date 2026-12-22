@@ -1,6 +1,6 @@
 ---
 import site from '../data/site.json';
-// Hero: the intro next to a phone running the Baqsha app (side by side on
+// Hero: the intro next to a phone running the Buqsha app (side by side on
 // computers, stacked on phones).
 import { langOf, link } from '../i18n';
 const lang = langOf(Astro.url), ar = lang === 'ar';
@@ -15,8 +15,8 @@ const t = ar ? {
   name: 'Ammar Badie', title: ['I Design It', '& Bring It To Life!'], mobileTitle: ['I Design It', '& Bring It', 'To Life!'],
   since: 'Designing since 2018',
   intro: "I'm a UI/UX designer with years of web design & development experience. I bring your design to life, so you can try it before it's built.",
-  work: 'View my work', cv: 'Download CV', aria: 'Introduction', app: 'Baqsha app, live demo', frame: 'Baqsha meal subscription app, interactive demo',
-  note: ['I designed & built this.', 'Go on, tap it!'], capName: 'Baqsha', cap: ', a meal subscription app. Designed in Figma, built in code. Go ahead, tap around.', again: 'Start again',
+  work: 'View my work', cv: 'Download CV', aria: 'Introduction', app: 'Buqsha app, live demo', frame: 'Buqsha meal subscription app, interactive demo',
+  note: ['I designed & built this.', 'Go on, tap it!'], capName: 'Buqsha', cap: ', a meal subscription app. Designed in Figma, built in code. Go ahead, tap around.', again: 'Start again',
 };
 const {
   name = t.name,
@@ -53,7 +53,7 @@ const {
       <p class="since">{since}</p>
     </div>
 
-    <!-- live demo: the Baqsha app, designed in Figma and built in code, running inside a phone -->
+    <!-- live demo: the Buqsha app, designed in Figma and built in code, running inside a phone -->
     <div class="hero-app" id="live-app" aria-label={t.app} role="group">
       <!-- a handwritten note pointing at the phone -->
       <div class="note" aria-hidden="true">
@@ -66,7 +66,7 @@ const {
       <div class="ha-phone">
         <div class="ha-dev">
           <div class="ha-screen">
-            <iframe src="/baqsha/app.html?embed" title={t.frame}></iframe>
+            <iframe src="/buqsha/app.html?embed" title={t.frame}></iframe>
             <!-- a see-through cover over the app: scrolling over it always moves the page;
                  a tap goes straight into the app and unlocks it for a few seconds -->
             <div class="shield" aria-hidden="true"></div>
@@ -267,7 +267,7 @@ const {
   // "Start again" under the phone sends the demo back to its first screen
   const live = document.getElementById('live-app');
   // ---- The phone never takes the page's scroll ----
-  // The Baqsha app is a whole page inside the phone. Before, scrolling over it was caught
+  // The Buqsha app is a whole page inside the phone. Before, scrolling over it was caught
   // by the app and the site stopped. Now a see-through cover sits on the app:
   //  - scrolling (wheel, trackpad, finger) over the phone always moves the site, smoothly;
   //  - a tap/click is passed straight into the app (it works on the first tap), and the
@@ -325,6 +325,6 @@ const {
   }, { passive: true });
   new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; pauseApp(!heroOn || scrolling); }).observe(frame || hero);
   live?.querySelector('.ha-restart')?.addEventListener('click', () => {
-    live.querySelector('iframe')?.contentWindow?.postMessage('baqsha:restart', '*');
+    live.querySelector('iframe')?.contentWindow?.postMessage('buqsha:restart', '*');
   });
 </script>

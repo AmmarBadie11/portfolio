@@ -1,4 +1,4 @@
-/* Baqsha (بقشة): the approved Figma UI built as a working front end.
+/* Buqsha (بقشة): the approved Figma UI built as a working front end.
    Plain JS, no libraries. Every screen is a function that returns its markup;
    taps are handled with data-go (open a screen), data-back, data-tab and data-act. */
 (() => {
@@ -819,7 +819,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (ov.length) closeOverlay(); else back(); } });
 
   // let the parent page restart the demo (the "start again" button under the phone)
-  addEventListener('message', e => { if (e.data === 'baqsha:restart') { st = S0(); tabs.classList.add('hide'); reset('splash'); } });
+  addEventListener('message', e => { if (e.data === 'buqsha:restart') { st = S0(); tabs.classList.add('hide'); reset('splash'); } });
 
   const startAt = new URLSearchParams(location.search).get('screen');
   if (startAt && SCREENS[startAt]) { if (SCREENS[startAt]().tab) st.loggedIn = true; render(startAt); } else render('splash');

@@ -18,7 +18,7 @@ npm run build    # production build in dist/
 - `src/content/projects` — one file per project (edited from the dashboard)
 - `src/data/site.json` — CV files
 - `public/images` — all images (WebP)
-- `public/baqsha` — the interactive Baqsha app
+- `public/buqsha` — the interactive Buqsha app
 - `public/admin` — the dashboard, at `/admin`
 
 Every push to `main` is built and published by Cloudflare.

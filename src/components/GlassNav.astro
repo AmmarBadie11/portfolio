@@ -239,19 +239,22 @@ const cta = { label: t.cta, href: '#contact' };
   .gnav-wrap.light .bars i { background: #111114; }
 
   @media (max-width: 860px) {
-    .links, .sep { display: none; }
+    .links { display: none; }
+    .sep { flex: none; margin-inline: 1px; }
     .gnav-wrap { top: var(--nav-top-m, 12px); padding: 0 16px; }
     .gnav { width: min(380px, 100%); }
     .sheet { width: min(380px, calc(100% - 32px)); margin-left: calc(min(380px, calc(100% - 32px)) / -2); }
-    .gnav { height: 62px; padding-inline: 12px 8px; gap: 7px; }
+    .gnav { height: 62px; padding-inline: 12px 8px; gap: 6px; }
     .brand { font-size: 15px; gap: 8px; }
     .mark { width: 34px; height: 34px; }
-    .cta { height: 44px; padding: 0 14px; font-size: 14px; }
-    .lang { width: 46px; height: 46px; }
-    .menu-btn { display: grid; width: 46px; height: 46px; }
+    /* order on phones: name | line | contact, language, menu */
+    .cta { height: 44px; padding: 0 13px; font-size: 14px; order: 1; margin-inline-start: auto; }
+    .lang { width: 46px; height: 46px; order: 2; margin-inline-start: 0; }
+    .menu-btn { order: 3; display: grid; width: 46px; height: 46px; }
   }
   @media (max-width: 400px) {
     .cta { display: none; }
+    .lang { margin-inline-start: auto; }
   }
 </style>
 

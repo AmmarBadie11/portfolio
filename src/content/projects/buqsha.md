@@ -22,7 +22,7 @@ tools:
   - JavaScript
 behance: https://www.behance.net/gallery/259995545/Baqsha-Meal-Subscription-App-UI-UX-Case-Study
 live: ''
-prototype: /baqsha/app.html
+prototype: /buqsha/app.html
 glance:
   problem: Office workers decide and order lunch every day, and delivery food is heavy and pricey.
   problem_ar: الموظف يقرّر غداءه ويطلبه كل يوم، وأكل التوصيل دسم ومكلف.
@@ -70,21 +70,21 @@ decisions:
     what_ar: لكل يوم وجبة محدّدة، وقائمة تبديل تعرض البدائل بسعراتها.
     why: It removes the daily decision but keeps control.
     why_ar: يلغي القرار اليومي ويُبقي التحكم بيد المستخدم.
-    image: /images/projects/baqsha/meal-2.webp
+    image: /images/projects/buqsha/meal-2.webp
   - title: Pause a day, keep your meals
     title_ar: أوقف يومًا واحتفظ بوجباتك
     what: Tap a coming day to pause it, and the end date moves forward by itself.
     what_ar: اضغط على يوم قادم لإيقافه، ويتمدّد تاريخ انتهاء الاشتراك تلقائيًا.
     why: Paying for meals you can't eat is the main reason people cancel.
     why_ar: الدفع مقابل وجبات لا تأكلها من أهم أسباب إلغاء الاشتراك.
-    image: /images/projects/baqsha/sub-2.webp
+    image: /images/projects/buqsha/sub-2.webp
   - title: Know when lunch arrives
     title_ar: اعرف متى يصل غداؤك
     what: A delivery window on the home screen, then live tracking with clear steps.
     what_ar: موعد التوصيل في الشاشة الرئيسية، ثم تتبع مباشر بمراحل واضحة.
     why: At the office, certainty matters more than speed.
     why_ar: في المكتب، وضوح الموعد أهم من السرعة.
-    image: /images/projects/baqsha/track.webp
+    image: /images/projects/buqsha/track.webp
 metrics:
   - value: '50'
     label: Screens designed
@@ -98,14 +98,14 @@ metrics:
 result: ''
 result_ar: ''
 gallery:
-  - /images/projects/baqsha/onb1.webp
-  - /images/projects/baqsha/browse.webp
-  - /images/projects/baqsha/home.webp
-  - /images/projects/baqsha/menu.webp
-  - /images/projects/baqsha/meal.webp
-  - /images/projects/baqsha/plans.webp
-  - /images/projects/baqsha/sub.webp
-  - /images/projects/baqsha/rate.webp
+  - /images/projects/buqsha/onb1.webp
+  - /images/projects/buqsha/browse.webp
+  - /images/projects/buqsha/home.webp
+  - /images/projects/buqsha/menu.webp
+  - /images/projects/buqsha/meal.webp
+  - /images/projects/buqsha/plans.webp
+  - /images/projects/buqsha/sub.webp
+  - /images/projects/buqsha/rate.webp
 learned: ''
 learned_ar: ''
 ---
