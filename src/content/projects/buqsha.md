@@ -4,7 +4,9 @@ title_ar: بقشة
 summary: A lunch subscription app that brings a healthy meal to your office every workday.
 summary_ar: تطبيق اشتراك غداء يوصّل وجبة صحية إلى مكتبك كل يوم عمل.
 category: UI UX Design
-cover: /images/projects/buqsha-cover.webp
+cover: /images/projects/buqsha-cover-projects.webp
+hero: /images/projects/buqsha-project-first.webp
+cover_home: /images/projects/buqsha-cover-home.webp
 year: '2026'
 order: 1
 featured: true
