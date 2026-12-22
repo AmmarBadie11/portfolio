@@ -621,6 +621,10 @@
   };
 
   /* screen builders */
+  // the first screen shows a hand tapping "Next", so visitors see that the app is live.
+  // It only pretends (the screen never changes by itself), and it is gone after the first real touch.
+  let touched = false;
+  const HAND = '<span class="tapme" aria-hidden="true"><i class="rp"></i><svg class="hand" width="54" height="54" viewBox="0 0 24 24"><path d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0 2 2 0 0 1 4 1v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z" fill="#fff"/><path d="M22 11v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14V4a2 2 0 0 1 4 0v5.5M10 9.5V9a2 2 0 0 1 4 0v1M14 10a2 2 0 0 1 4 0v1M18 11a2 2 0 0 1 4 0" fill="none" stroke="#231f1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   function onb(i) {
     const D = [
       ['bowl', 'وجباتك جاهزة، بدون تفكير', 'كل يوم وجبة بيتية قليلة السعرات، والجدول جاهز من عندنا. أنت بس تاكل.'],
@@ -631,7 +635,7 @@
       cls: 'onb',
       html: `<div class="art">${ill(D[0])}</div><div class="dots">${[0, 1, 2].map(k => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
         <div class="txt"><h1 class="h1">${D[1]}</h1><p class="sub">${D[2]}</p></div>
-        <div class="acts">${i < 2 ? `<button class="btn" data-go="onb${i + 2}">التالي ${I('fwd')}</button><button class="btn ghost" data-act="skip">تخطي</button>` : `<button class="btn" data-go="browse">اشترك الآن ${I('fwd')}</button><button class="btn ghost red-l" data-go="login">عندك حساب؟ سجّل دخولك</button>`}</div>`,
+        <div class="acts${!i && !touched ? ' tap-on' : ''}">${!i && !touched ? HAND : ''}${i < 2 ? `<button class="btn" data-go="onb${i + 2}">التالي ${I('fwd')}</button><button class="btn ghost" data-act="skip">تخطي</button>` : `<button class="btn" data-go="browse">اشترك الآن ${I('fwd')}</button><button class="btn ghost red-l" data-go="login">عندك حساب؟ سجّل دخولك</button>`}</div>`,
       mount: el => swipe(el, dir => { if (dir < 0 && i < 2) go('onb' + (i + 2)); else if (dir > 0 && i > 0) back(); }),
     };
   }
@@ -806,6 +810,7 @@
   }
 
   /* ---------- tap handling ---------- */
+  app.addEventListener('pointerdown', () => { touched = true; app.querySelectorAll('.acts.tap-on').forEach(a => { a.classList.remove('tap-on'); a.querySelector('.tapme')?.remove(); }); }, { capture: true, passive: true });
   app.addEventListener('click', e => {
     const t = e.target.closest('[data-go],[data-back],[data-tab],[data-act]');
     if (!t || !app.contains(t)) return;
@@ -819,7 +824,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (ov.length) closeOverlay(); else back(); } });
 
   // let the parent page restart the demo (the "start again" button under the phone)
-  addEventListener('message', e => { if (e.data === 'buqsha:restart') { st = S0(); tabs.classList.add('hide'); reset('splash'); } });
+  addEventListener('message', e => { if (e.data === 'buqsha:restart') { touched = false; st = S0(); tabs.classList.add('hide'); reset('splash'); } });
 
   const startAt = new URLSearchParams(location.search).get('screen');
   if (startAt && SCREENS[startAt]) { if (SCREENS[startAt]().tab) st.loggedIn = true; render(startAt); } else render('splash');

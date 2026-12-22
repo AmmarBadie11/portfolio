@@ -72,7 +72,7 @@ function tile(layer, tw, th, k) {
 }
 
 // ---- reading the page ----
-const SKIP = '.visually-hidden, script, style, noscript, template, :not(.lg-hollow) > .lg-skin, .cords, .shield, .hov, .float, .lbx, [hidden]';
+const SKIP = '.visually-hidden, script, style, noscript, template, :not(.lg-hollow) > .lg-skin, .cords, .shield, .hov, .float, .tapme, .lbx, [hidden]';
 const RISE = '[data-reveal]';                                     // fades up once: read at its final place
 const MOVES = '.status, .card[data-glass], .note';               // moved or turned by scripts: measured straight
 const LIVE = '.flow .bg, .pill img, .track img';                // pictures that never stay still
