@@ -166,12 +166,12 @@ export function createLensCarousel(opts) {
   // carousel only changes a number the GPU uses to slide it. (Redrawing and
   // re-uploading every frame used to steal frames from the hero above.)
   let fsLabel = 10;
-  // the "Featured" label in the card's top corner: violet, so it stands out over any picture
+  // the "Featured" label in the card's top corner, on the side opposite the type of work above it: violet, so it stands out over any picture
   function badge(text, x, top) {
     const fs = Math.max(11.5, Math.min(16, cardW * 0.05)), h = fs * 2.3, star = fs * 0.68, m = Math.max(12, cardW * 0.055);
     g.save();
     g.font = `${rtl ? 700 : 600} ${fs * (rtl ? 1.06 : 1)}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-    const tw = g.measureText(text).width, w = tw + star * 2 + fs * 2.05, bx = rtl ? x + cardW - m - w : x + m, by = top + m;
+    const tw = g.measureText(text).width, w = tw + star * 2 + fs * 2.05, bx = rtl ? x + m : x + cardW - m - w, by = top + m;
     const v = g.createLinearGradient(bx, by, bx + w, by + h); v.addColorStop(0, '#8f7dff'); v.addColorStop(1, '#5f3df5');
     g.shadowColor = 'rgba(30, 10, 90, .4)'; g.shadowBlur = fs * 1.3; g.shadowOffsetY = fs * 0.35;
     rr(bx, by, w, h, h / 2); g.fillStyle = v; g.fill();
