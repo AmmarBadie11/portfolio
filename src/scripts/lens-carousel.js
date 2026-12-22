@@ -168,7 +168,7 @@ export function createLensCarousel(opts) {
   let fsLabel = 10;
   // the "Featured" label in the card's top corner: violet, so it stands out over any picture
   function badge(text, x, top) {
-    const fs = Math.max(11.5, Math.min(16, cardW * 0.05)), h = fs * 2.3, star = fs * 0.56, m = Math.max(12, cardW * 0.055);
+    const fs = Math.max(11.5, Math.min(16, cardW * 0.05)), h = fs * 2.3, star = fs * 0.68, m = Math.max(12, cardW * 0.055);
     g.save();
     g.font = `${rtl ? 700 : 600} ${fs * (rtl ? 1.06 : 1)}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
     const tw = g.measureText(text).width, w = tw + star * 2 + fs * 2.05, bx = rtl ? x + cardW - m - w : x + m, by = top + m;
@@ -179,7 +179,10 @@ export function createLensCarousel(opts) {
     // star, then the word (star on the reading side)
     const sx = rtl ? bx + w - fs * 0.8 - star : bx + fs * 0.8 + star, sy = by + h / 2;
     g.beginPath();
-    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? star * 0.48 : star; g[i ? 'lineTo' : 'moveTo'](sx + r * Math.cos(a), sy + r * Math.sin(a)); }
+    // four-pointed sparkle: sharp tips, sides curving in
+    const c = star * 0.2; g.moveTo(sx, sy - star);
+    g.quadraticCurveTo(sx + c, sy - c, sx + star, sy); g.quadraticCurveTo(sx + c, sy + c, sx, sy + star);
+    g.quadraticCurveTo(sx - c, sy + c, sx - star, sy); g.quadraticCurveTo(sx - c, sy - c, sx, sy - star);
     g.closePath(); g.fillStyle = '#fff'; g.fill();
     g.direction = rtl ? 'rtl' : 'ltr';
     g.fillText(text, rtl ? bx + fs * 0.8 : sx + star + fs * 0.42, sy + fs * (rtl ? 0.02 : 0.06));
@@ -256,7 +259,7 @@ export function createLensCarousel(opts) {
   function loop(now) { render(now); raf = visible ? requestAnimationFrame(loop) : 0; }
   function schedule() {
     clearInterval(timer);
-    if (reduce) return;
+    if (reduce || !interval) return;                 // interval 0: the cards move only when the visitor moves them
     timer = setInterval(() => { if (!hover && !drag && visible && !document.hidden) next(); }, interval);
   }
 
