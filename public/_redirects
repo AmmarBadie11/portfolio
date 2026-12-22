@@ -2,3 +2,37 @@
 /work/baqsha /work/buqsha 301
 /ar/work/baqsha /ar/work/buqsha 301
 /baqsha/* /buqsha/:splat 301
+
+# --- addresses of the old WordPress site, sent to their place on this one ---
+/portfolio/mersah /ar/work/mersah 301
+/portfolio/mersah/ /ar/work/mersah 301
+/portfolio/falak /ar/work/falak 301
+/portfolio/falak/ /ar/work/falak 301
+/portfolio/dare /ar/work/dare 301
+/portfolio/dare/ /ar/work/dare 301
+/portfolio/roza /ar/work/roza 301
+/portfolio/roza/ /ar/work/roza 301
+/portfolio/%D8%A8%D9%82%D8%B4%D8%A9 /ar/work/buqsha 301
+/portfolio/%D8%A8%D9%82%D8%B4%D8%A9/ /ar/work/buqsha 301
+/portfolio /ar/work 301
+/portfolio/ /ar/work 301
+/services /ar#services 301
+/services/ /ar#services 301
+/pricing-customsite /ar#services 301
+/pricing-customsite/ /ar#services 301
+/pricing-ecommerce /ar#services 301
+/pricing-ecommerce/ /ar#services 301
+/pricing-portfolio /ar#services 301
+/pricing-portfolio/ /ar#services 301
+# old sales pages: temporary (302), until they get pages of their own here
+/realestate /ar#services 302
+/realestate/ /ar#services 302
+/project-page /ar#services 302
+/project-page/ /ar#services 302
+/design-subscription /ar#services 302
+/design-subscription/ /ar#services 302
+/design-subscription-v2 /ar#services 302
+/design-subscription-v2/ /ar#services 302
+# every other old project, and the old project categories
+/portfolio/* /ar/work 301
+/p-category/* /ar/work 301

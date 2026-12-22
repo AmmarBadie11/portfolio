@@ -5,15 +5,30 @@ import '../styles/rtl.css';
 import { langOf, twins } from '../i18n';
 const lang = langOf(Astro.url), ar = lang === 'ar';
 const {
-  title = ar ? 'عمار بديع | مصمم UI UX ومطوّر واجهات' : 'Ammar Badie — UI/UX Designer & Front-End Developer',
+  title = ar ? 'عمار بديع | مصمم مواقع ومصمم UI UX' : 'Ammar Badie — UI/UX Designer & Front-End Developer',
   description = ar
-    ? 'معرض أعمال عمار بديع، مصمم UI UX ومطوّر واجهات يصمم ويبني المواقع والتطبيقات منذ 2018.'
-    : 'Portfolio of Ammar Badie, UI/UX designer and front-end developer designing and building websites and product interfaces since 2018.',
+    ? 'معرض أعمال عمار بديع، مصمم مواقع ومصمم UI UX يصمم ويبني المواقع والتطبيقات منذ 2018.'
+    : 'Portfolio of Ammar Badie (عمار بديع), UI/UX designer and front-end developer designing and building websites and product interfaces since 2018.',
   noindex = false,   // the "page not found" page stays out of search results
 } = Astro.props;
 const tw = twins(Astro.url);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const og = abs(ar ? '/images/og-ar.jpg' : '/images/og.jpg');
+// home pages only: tells search engines who this site belongs to (not shown on the page)
+const who = tw.en === '/' && !noindex && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: ar ? 'عمار بديع' : 'Ammar Badie', alternateName: ar ? 'Ammar Badie' : 'عمار بديع', publisher: { '@id': abs('/#ammar') } },
+    { '@type': 'ProfilePage', '@id': abs(tw[lang]) + '#profile', url: abs(tw[lang]), name: title, inLanguage: lang, isPartOf: { '@id': abs('/#website') }, mainEntity: { '@id': abs('/#ammar') } },
+    {
+      '@type': 'Person', '@id': abs('/#ammar'), url: abs('/'),
+      name: ar ? 'عمار بديع' : 'Ammar Badie', alternateName: ar ? 'Ammar Badie' : 'عمار بديع',
+      jobTitle: ar ? ['مصمم مواقع', 'مصمم UI UX'] : ['UI/UX Designer', 'Web Designer', 'Front-End Developer'],
+      image: abs('/images/ammar-bw.webp'),
+      sameAs: ['https://www.linkedin.com/in/ammarbadie', 'https://www.instagram.com/ammarbadie', 'https://x.com/ammar6adie'],
+    },
+  ],
+}).replace(/</g, '\\u003c');
 ---
 <!DOCTYPE html>
 <html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
@@ -46,6 +61,7 @@ const og = abs(ar ? '/images/og-ar.jpg' : '/images/og.jpg');
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={og} />
+    {who && <script type="application/ld+json" is:inline set:html={who} />}
     <script is:inline>document.documentElement.classList.add('rv-on')</script>
     {ar ? (
       <Fragment>
