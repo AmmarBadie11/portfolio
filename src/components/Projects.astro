@@ -6,8 +6,8 @@ import { langOf, link, localize, categories } from '../i18n';
 import home from '../data/home.json';
 const lang = langOf(Astro.url), ar = lang === 'ar';
 const t = ar
-  ? { sec: 'مشاريع مختارة', h: ['مشاريع صمّمتها', 'وبنيتها'], more: 'المزيد من دراسات الحالة قريبًا.', badge: 'مميز', all: 'كل المشاريع', stage: 'المشاريع، تنقّل بينها بمفاتيح الأسهم', view: 'عرض المشروع', prev: 'المشروع السابق', next: 'المشروع التالي', dots: 'اختر مشروعًا', list: 'قائمة المشاريع' }
-  : { sec: 'Selected work', h: ['Projects I designed', 'and built'], more: 'More case studies are on the way.', badge: 'Featured', all: 'View all projects', stage: 'Projects, use the arrow keys to move', view: 'View project', prev: 'Previous project', next: 'Next project', dots: 'Choose a project', list: 'Project list' };
+  ? { sec: 'مشاريع مختارة', h: ['مشاريع صمّمتها', 'وبنيتها'], more: 'المزيد من دراسات الحالة قريبًا.', badge: 'مميز', all: 'كل المشاريع', stage: 'المشاريع، تنقّل بينها بمفاتيح الأسهم', view: 'عرض المشروع', study: 'شاهد دراسة الحالة', prev: 'المشروع السابق', next: 'المشروع التالي', dots: 'اختر مشروعًا', list: 'قائمة المشاريع' }
+  : { sec: 'Selected work', h: ['Projects I designed', 'and built'], more: 'More case studies are on the way.', badge: 'Featured', all: 'View all projects', stage: 'Projects, use the arrow keys to move', view: 'View project', study: 'View case study', prev: 'Previous project', next: 'Next project', dots: 'Choose a project', list: 'Project list' };
 // which projects show here, and in what order, is chosen in the dashboard ("Home page projects"):
 // one list for computers and tablets, one for phones (empty phone list = the same as computers;
 // empty computer list = every project)
@@ -15,9 +15,11 @@ const all = (await getCollection('projects', p => !p.data.draft)).sort((a, b) =>
 const chosen = (ids: any) => [...new Set((ids || []).filter(Boolean) as string[])].map(id => all.find(p => p.id === id)).filter(Boolean) as typeof all;
 const wide = chosen(home.computer).length ? chosen(home.computer) : all;
 const small = chosen(home.phone).length ? chosen(home.phone) : wide;
-const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover, badge: p.data.badge ? t.badge : '' }));
+const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover, badge: p.data.badge ? t.badge : '',
+  // the card's button names what is inside: a project with a Behance case study says so
+  view: p.data.behance?.trim() ? t.study : t.view }));
 ---
-<section class="section projects light" id="work" aria-label={t.sec} data-nav-light data-view={t.view} data-list={JSON.stringify(cards(wide))} data-phone={small === wide ? undefined : JSON.stringify(cards(small))}>
+<section class="section projects light" id="work" aria-label={t.sec} data-nav-light data-list={JSON.stringify(cards(wide))} data-phone={small === wide ? undefined : JSON.stringify(cards(small))}>
   <div class="head wrap" data-reveal>
     <span class="kicker" data-glass="pill">{t.sec}</span>
     <h2>{t.h[0]}<br />{t.h[1]}</h2>
@@ -142,7 +144,7 @@ const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).tit
   if (rtl) list = [list[0], ...list.slice(1).reverse()].filter(Boolean);
   const items = list.map((p: any) => {
     const image = new Image(); image.decoding = 'async'; image.src = p.cover;
-    return { title: p.title, tag: p.tag, href: p.href, badge: p.badge, image };
+    return { title: p.title, tag: p.tag, href: p.href, badge: p.badge, view: p.view, image };
   });
   sec.querySelector('.visually-hidden')!.append(...items.map(it => {
     const li = document.createElement('li'); li.textContent = `${it.title} — ${it.tag}${it.badge ? ' — ' + it.badge : ''}`; return li;
@@ -188,7 +190,8 @@ const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).tit
       const it = items[k] as any;
       me.hov.classList.add('cut'); me.hov.classList.remove('on'); void me.hov.offsetWidth; me.hov.classList.remove('cut');   // start from hidden
       me.k = k; me.btn.href = it.href || '#work';
-      me.btn.setAttribute('aria-label', (sec as HTMLElement).dataset.view + ': ' + it.title);
+      me.btn.querySelector('span')!.textContent = it.view;
+      me.btn.setAttribute('aria-label', it.view + ': ' + it.title);
     }
     const now = performance.now();
     for (const s of spots) {
