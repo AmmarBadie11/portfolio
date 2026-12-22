@@ -1,7 +1,6 @@
 # the old spelling still leads to the right place
 /work/baqsha /work/buqsha 301
 /ar/work/baqsha /ar/work/buqsha 301
-/baqsha/* /buqsha/:splat 301
 
 # --- addresses of the old WordPress site, sent to their place on this one ---
 /portfolio/mersah /ar/work/mersah 301
@@ -33,6 +32,8 @@
 /design-subscription/ /ar#services 302
 /design-subscription-v2 /ar#services 302
 /design-subscription-v2/ /ar#services 302
+# rules with * stay last: Cloudflare reads exact addresses first only when they come before them
+/baqsha/* /buqsha/:splat 301
 # every other old project, and the old project categories
 /portfolio/* /ar/work 301
 /p-category/* /ar/work 301
