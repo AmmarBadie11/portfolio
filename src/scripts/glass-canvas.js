@@ -42,10 +42,13 @@ export function bend(node, o, pick, over) {
   const skin = document.createElement('span');                  // the glass's own tint and light, laid over the picture
   cv.className = 'lg-canvas'; skin.className = 'lg-skin'; cv.setAttribute('aria-hidden', 'true'); skin.setAttribute('aria-hidden', 'true');
   node.prepend(cv, skin);
-  const menu = node.matches('.sheet'), fixed = node.matches('.gnav, .wa'), logos = node.matches('.capsule'), calm = node.matches('.contact .card');
+  const menu = node.matches('.sheet'), fixed = node.matches('.gnav, .wa'), logos = node.matches('.capsule');
+  // big clear glass: only the bending rim is painted; the middle is really see-through, so it can never lag
+  const hollow = logos || node.matches('.contact .card');
+  if (hollow) node.classList.add('lg-hollow');
   if (logos && !matchMedia('(prefers-reduced-motion: reduce)').matches) rowOf(node.parentElement.querySelector('.track'));
   let S = null, soon = 0, beat = false;
-  let w = 0, h = 0, k = 1, on = false, to, x0, wx, wy, img, dst, last = '', live = true, mine = null, mv = -1;
+  let core = 0, w = 0, h = 0, k = 1, on = false, to, x0, wx, wy, img, dst, last = '', live = true, mine = null, mv = -1;
 
   const size = () => {
     const nw = node.offsetWidth, nh = node.offsetHeight;
@@ -53,13 +56,14 @@ export function bend(node, o, pick, over) {
     w = nw; h = nh; last = '';
     // full sharpness, a little less on big glass; frosted glass (the contact card) is soft anyway:
     // fewer dots, enlarged smoothly, gives that softness and is much lighter
-    k = o.blur > 1 ? SOFT : Math.min(devicePixelRatio || 1, 2, Math.sqrt(360000 / (w * h)));
+    k = o.blur > 1 ? SOFT : Math.min(devicePixelRatio || 1, 2, Math.sqrt((hollow ? 200000 : 360000) / (w * h)));
     const W = Math.round(w * k), H = Math.round(h * k);
     cv.width = src.width = W; cv.height = src.height = H;
     const px = v => (v < 2 ? v * Math.min(w, h) : v);
     const r = Math.min(parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0, w / 2, h / 2);
     skin.style.clipPath = `inset(0 round ${r}px)`;
     const bez = Math.min(px(o.bezel), r || px(o.bezel), h / 2), dep = px(o.depth), dir = o.dir ?? -1;
+    core = hollow ? Math.ceil(Math.max(bez + 2, dep * .5 + 2)) : 0;                                 // how far in the rim still looks
     const hx = w / 2 - r, hy = h / 2 - r, a = [], b = [], fx = [], fy = [];
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
       const x = (i + .5) / k - w / 2, y = (j + .5) / k - h / 2;
@@ -88,8 +92,6 @@ export function bend(node, o, pick, over) {
   const draw = () => {
     if (!on || !cv.offsetWidth) return on;
     if (menu && (getComputedStyle(node).visibility === 'hidden' || +getComputedStyle(node).opacity === 0)) { last = ''; return true; }   // closed menu: no work
-    // the contact card and its photo stand still while the page scrolls (Contact.astro), so its picture stays right as it is
-    if (calm && last && w && scrolling()) return true;
     size(); if (!w) return true;
     if (mv !== P.v) { mv = P.v; S = null; mine = pick ? P.list.filter(pick) : P.list; last = ''; }
     const b = node.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
@@ -108,17 +110,21 @@ export function bend(node, o, pick, over) {
     if (y > innerHeight || y + hh < 0) { last = ''; P.shift = 0; return true; }
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0b0b0d'; g.fillRect(0, 0, src.width, src.height);
     g.setTransform(k, 0, 0, k, 0, 0); g.translate(w / 2, h / 2); if (th) g.rotate(-th); g.translate(-cx, -cy);
+    if (core && w > 2 * core && h > 2 * core) {                     // clear glass: nothing is painted where nothing is shown
+      g.save(); g.setTransform(k, 0, 0, k, 0, 0); g.beginPath(); g.rect(0, 0, w, h); g.rect(core, core, w - 2 * core, h - 2 * core); g.restore(); g.save(); g.clip('evenodd');
+    } else g.save();
     if (fixed && !th) {
       const left = Math.floor(x - o0.left);
       if (!S || left < S.x || left + ww + 1 > S.x + S.w || S.k !== k) S = P.strips(mine, left - 8, Math.ceil(ww) + 18, k);
       live = P.slide(g, S, x, y, ww, hh);
       if (!soon) soon = setTimeout(prepare, 60);
     } else live = P.paint(g, x, y, ww, hh, k, mine);
+    g.restore();
     P.shift = 0;
     if (over) live = over(g, x, y, ww, hh, k, src) || live;
     // four neighbours mixed at once, two colours per number: the same result, much less work
     const W = src.width, s = new Uint32Array(g.getImageData(0, 0, W, src.height).data.buffer), M = 0xff00ff, mul = Math.imul;
-    dst.set(s);
+    if (!hollow) dst.set(s);
     for (let i = 0, n = to.length; i < n; i++) {                 // the bend: each rim pixel takes its colour from a little further in
       const q = x0[i], A = s[q], B = s[q + 1], C = s[q + W], D = s[q + W + 1];
       if (A === B && A === C && A === D) { dst[to[i]] = A; continue; }
@@ -160,6 +166,8 @@ export function under(node) {
   if (node.matches('.hero .status')) return { pick: it => it.el.closest('.hero') && !it.el.closest('.hang, .hero-app') };
   if (node.matches('.contact .card')) return { pick: it => it.el.closest('.contact') && !inside(it) };
   if (node.matches('.logos .capsule')) return { pick: it => it.el.closest('.logos') && !inside(it) };
+  // the lens over the chosen tab: magnifies and bends the bar and its words (they also change colour under it)
+  if (node.matches('.pill-on')) return { pick: it => it.el.closest('.works') && !inside(it) && !it.el.closest('.item'), over: () => true };
   if (node.matches('.tabs')) return { pick: it => it.el.closest('.works') && !inside(it) && !it.el.closest('.grid:not(.spot .grid)') };
   if (node.matches('.hov .pbtn')) {
     const hov = node.closest('.hov');

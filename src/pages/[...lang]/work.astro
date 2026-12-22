@@ -85,7 +85,7 @@ const count = (k: string) => projects.filter(p => p.data.category === k).length;
   /* filter: the same glass bar and moving lens as the navbar links.
      The lens rests on the chosen tab, glides to the tab under the pointer, and glides back. */
   .tabs { position: relative; display: inline-flex; align-items: center; gap: 2px; margin-top: 34px; height: 60px; padding: 0 12px; border-radius: 999px; --lg-tint: rgba(12, 12, 16, 0.16); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
-  .tabs:global(.lg) { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 0 0 .5px rgba(255,255,255,.12), inset 0 -10px 24px -14px rgba(255,255,255,.12), 0 8px 20px -14px rgba(0,0,0,.3); }
+  .tabs[data-glass] { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 0 0 .5px rgba(255,255,255,.12), inset 0 -10px 24px -14px rgba(255,255,255,.12), 0 8px 20px -14px rgba(0,0,0,.3); }
   .tabs button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border: 0; border-radius: 999px; background: none; color: rgba(244,244,245,.82); font: 400 15px/1.2 var(--sans); cursor: pointer; white-space: nowrap; transition: color .2s ease; }
   .tabs button:hover, .tabs button[aria-selected='true'] { color: #fff; }
   .tabs .n { font: 400 12px/1 var(--mono); opacity: .55; }

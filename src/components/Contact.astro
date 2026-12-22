@@ -91,6 +91,27 @@ const socials = [
   .flow .zoom { position: absolute; inset: 0; display: block; animation: breathe 18s ease-in-out infinite alternate; will-change: transform; }
   @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.1); } }
   @media (prefers-reduced-motion: reduce) { .flow .zoom { animation: none; } }
+  /* parallax: tied straight to the scroll by the browser itself (no script chasing it), so it moves in the very
+     same frame as the page: the photo and the card drift in opposite directions at a steady pace.
+     The card also floats gently on its own ("transform"), separate from the scroll ("translate"). */
+  .contact { view-timeline: --contact block; }
+  @keyframes drift {
+    0%, 100% { transform: translate3d(3px, 0, 0) rotate(0deg); }
+    25% { transform: translate3d(5px, 6px, 0) rotate(.4deg); }
+    50% { transform: translate3d(-2px, 0, 0) rotate(0deg); }
+    75% { transform: translate3d(-5px, -6px, 0) rotate(-.4deg); }
+  }
+  @keyframes par-card { from { translate: 0 calc(var(--par) * -1); } to { translate: 0 var(--par); } }
+  @keyframes par-photo { from { translate: 0 calc(var(--par) * 1.3); } to { translate: 0 calc(var(--par) * -1.3); } }
+  .contact { --par: 110px; }
+  @media (max-width: 640px) { .contact { --par: 88px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .card { animation: drift 13s ease-in-out infinite; }
+    @supports (animation-timeline: view()) {
+      .card { animation: drift 13s ease-in-out infinite, par-card linear both; animation-timeline: auto, --contact; animation-range: normal, cover 0% cover 100%; }
+      .flow .bg { animation: par-photo linear both; animation-timeline: --contact; animation-range: cover 0% cover 100%; }
+    }
+  }
   .flow .bg { position: absolute; left: 0; top: -28%; width: 100%; height: 156%; object-fit: cover; object-position: 50% 50%; will-change: transform; }
   .flow::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(6, 6, 7, .55) 100%); }
   .inner { width: 100%; padding: clamp(100px, 12vw, 150px) 20px; display: grid; justify-items: center; gap: clamp(30px, 4vw, 44px); }
@@ -140,56 +161,9 @@ const socials = [
 </style>
 
 <script>
-  import { canRefract } from '../scripts/liquid-glass.js';
-  import { scrolling } from '../scripts/page-paint.js';
   // copy the email with one tap
   document.querySelectorAll<HTMLButtonElement>('.contact .copy').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy!); } catch { return; }
     b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1400);
   }));
-  // Floating parallax: the photo and the glass card drift in opposite directions while you
-  // scroll, eased like something gliding through water, plus a gentle idle float, so the
-  // glass rim keeps bending new parts of the background. Stops while the section is off screen.
-  const section = document.querySelector('.contact') as HTMLElement | null;
-  const photo = document.querySelector('.contact .flow .bg') as HTMLElement | null;
-  const glass = document.querySelector('.contact .card') as HTMLElement | null;
-  if (section && photo && glass && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const k = matchMedia('(max-width: 640px)').matches ? 0.75 : 1;
-    // iPhone / Safari moves the page ahead of the scripts, so anything a script moves during a scroll seems
-    // to stick. There the card and the photo travel with the page, and float gently only while it rests.
-    const calm = !canRefract, zoom = photo.parentElement as HTMLElement;
-    let clock = 0, pace = 0;
-    if (calm) zoom.style.animation = 'none';
-    let visible = false, running = false;
-    let cur = 1, last = performance.now();
-    const target = () => {
-      const r = section.getBoundingClientRect();
-      return Math.max(-1, Math.min(1, r.top / (innerHeight * 0.6)));
-    };
-    const frame = (now: number) => {
-      if (!visible) { running = false; return; }
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (calm) {
-        if (scrolling()) pace = 0;
-        else {
-          pace = Math.min(1, pace + dt / 1.2); clock += dt * pace;      // starts and grows softly, never jumps
-          const fy = Math.sin(clock * 0.9) * 7 * k, fx = Math.sin(clock * 0.55) * 5 * k, tl = Math.sin(clock * 0.7) * 0.6;
-          zoom.style.transform = `scale(${(1.05 - 0.05 * Math.cos(clock * Math.PI / 18)).toFixed(5)})`;
-          glass.style.transform = `translate3d(${fx.toFixed(2)}px, ${fy.toFixed(2)}px, 0) rotate(${tl.toFixed(3)}deg)`;
-        }
-        requestAnimationFrame(frame); return;
-      }
-      // ease toward where the scroll says it should be (soft, slightly late: it glides)
-      cur += (target() - cur) * (1 - Math.exp(-dt * 2.6));
-      const t = now / 1000;
-      const floatY = Math.sin(t * 0.9) * 7 * k, floatX = Math.sin(t * 0.55 + 1) * 5 * k, tilt = Math.sin(t * 0.7) * 0.6;
-      photo.style.transform = `translate3d(0, ${(cur * 150 * k).toFixed(2)}px, 0)`;
-      glass.style.transform = `translate3d(${floatX.toFixed(2)}px, ${(cur * -110 * k + floatY).toFixed(2)}px, 0) rotate(${tilt.toFixed(3)}deg)`;
-      requestAnimationFrame(frame);
-    };
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !running) { running = true; cur = target(); last = performance.now(); requestAnimationFrame(frame); }
-    }).observe(section);
-  }
 </script>

@@ -72,7 +72,7 @@ function tile(layer, tw, th, k) {
 }
 
 // ---- reading the page ----
-const SKIP = '.visually-hidden, script, style, noscript, template, .lg-skin, .cords, .shield, .hov, .float, .lbx, [hidden]';
+const SKIP = '.visually-hidden, script, style, noscript, template, :not(.lg-hollow) > .lg-skin, .cords, .shield, .hov, .float, .lbx, [hidden]';
 const RISE = '[data-reveal]';                                     // fades up once: read at its final place
 const MOVES = '.status, .card[data-glass], .note';               // moved or turned by scripts: measured straight
 const LIVE = '.flow .bg, .pill img, .track img';                // pictures that never stay still
@@ -109,10 +109,10 @@ function read(rootEl, origin, win, scaleOf) {
     }
   };
   const walk = (el, base) => {
-    if (el.nodeType !== 1 || el.matches(SKIP)) return;
+    if (el.nodeType !== 1 || el.matches(SKIP) || el.matches('.scr[class*="leave-"]')) return;   // an app screen on its way out
     const cs = win.getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return;
     const box = at(el.getBoundingClientRect());
-    base = { ...base, el, op: base.op * (el.hasAttribute('data-reveal') ? 1 : num(cs.opacity)) };
+    base = { ...base, el, op: base.op * (el.hasAttribute('data-reveal') || el.classList.contains('scr') ? 1 : num(cs.opacity)) };
     if (!base.op) return;
     if (el.matches(MOVES)) base.grp = { el, cx: box.x + box.w / 2, cy: box.y + box.h / 2 };
     const mask = cs.webkitMaskImage || cs.maskImage;
@@ -245,7 +245,7 @@ export class Page {
   one(g, it, X, Y, w, h, k) {
     if (it.t === 'txt') {
       const m = base(it.font); g.font = it.font; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.direction = it.rtl ? 'rtl' : 'ltr';
-      const lit = it.el.classList.contains('w');
+      const lit = it.el.classList.contains('w') || it.el.closest('.tabs');   // words whose colour changes
       g.fillStyle = lit ? getComputedStyle(it.el).color : it.color;
       const s = it.node ? (it.up ? it.node.data.trim().toUpperCase() : it.node.data.trim()) : it.s;
       g.fillText(s, it.x, it.y + (it.h - m.a - m.d) / 2 + m.a); return false;
@@ -309,7 +309,15 @@ export class Page {
       let p = this.frames.get(it.el);
       if (!p || p.doc !== d) {
         p = new Page(d.body, it.el.contentWindow); p.doc = d; p.refresh(); this.frames.set(it.el, p);
-        let to = 0; const again = () => { clearTimeout(to); to = setTimeout(() => { const r = it.el.getBoundingClientRect(); if (scrolling() || r.bottom < -400 || r.top > innerHeight + 400) return again(); p.refresh(); this.fv = (this.fv || 0) + 1; }, 200); };
+        let to = 0, since = 0;
+        const again = () => {                                    // the app changed: take its picture again, soon even if it keeps changing
+          const now = performance.now(); since ||= now; clearTimeout(to);
+          to = setTimeout(() => {
+            const r = it.el.getBoundingClientRect(); if (r.bottom < -400 || r.top > innerHeight + 400) { since = 0; to = setTimeout(again, 700); return; }   // far away: later
+            since = 0; p.refresh(); this.fv = (this.fv || 0) + 1;
+          }, now - since > 300 ? 0 : 60);
+        };
+        for (const e of ['animationend', 'transitionend']) d.addEventListener(e, again, true);
         new MutationObserver(again).observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
         d.addEventListener('scroll', again, { passive: true, capture: true }); d.fonts?.ready.then(again); setTimeout(again, 1500);
       }

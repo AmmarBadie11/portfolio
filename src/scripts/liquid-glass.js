@@ -204,6 +204,6 @@ export function glassify(node) {
 }
 
 export function initLiquidGlass(root = document) {
-  root.querySelectorAll('[data-glass]').forEach(glassify);
+  root.querySelectorAll('[data-glass]').forEach(n => { try { glassify(n); } catch (e) { console.error(e); } });   // one failing never stops the rest
   document.documentElement.classList.add(canRefract ? 'lg-can-refract' : 'lg-no-refract');
 }

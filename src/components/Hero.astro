@@ -302,15 +302,19 @@ const {
       const d = appDoc(); if (!d || (d as any).__hooked) return; (d as any).__hooked = true;
       // using the app keeps it unlocked
       ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => d.addEventListener(ev, keepOpen, { passive: true, capture: true }));
-      // the app's own animations pause while the site scrolls or when the phone is off screen
-      const st = d.createElement('style');
-      st.textContent = 'html.ps *,html.ps *::before,html.ps *::after{animation-play-state:paused!important}';
-      d.head.append(st);
     };
     frame.addEventListener('load', hook);
     if (appDoc()?.readyState === 'complete') hook();
   }
-  const pauseApp = (on: boolean) => appDoc()?.documentElement?.classList.toggle('ps', on);
+  // the app's endless little motions pause while the site scrolls or when the phone is off screen.
+  // Only the endless ones: a screen that is just appearing always finishes, so it can never stay blank.
+  let held: Animation[] = [];
+  const pauseApp = (on: boolean) => {
+    if (!on) { held.forEach(a => { if (a.playState === 'paused') a.play(); }); held = []; return; }
+    if (held.length) return;
+    held = (appDoc()?.getAnimations?.() || []).filter(a => a.playState === 'running' && a.effect?.getTiming().iterations === Infinity);
+    held.forEach(a => a.pause());
+  };
 
   // the page counts as "scrolling" until it has been still for a moment:
   // meanwhile the grid, the sign and the app's animations wait, and the phone locks

@@ -1,5 +1,5 @@
 /* Liquid Glass surfaces — used by every element with [data-glass] */
-.lg {
+.lg, [data-glass] {
   position: relative;
   isolation: isolate;
   background: var(--lg-tint, rgba(255, 255, 255, 0.03));
@@ -12,7 +12,7 @@
   transition: transform 0.35s cubic-bezier(.2, .9, .3, 1.25), background 0.25s ease, box-shadow 0.25s ease;
 }
 /* thin bright rim: strongest at top-left and bottom-right, like real glass */
-.lg::before {
+.lg::before, [data-glass]::before {
   content: '';
   position: absolute; inset: 0; z-index: -1;
   border-radius: inherit;
@@ -24,7 +24,7 @@
   pointer-events: none;
 }
 /* soft light that follows the pointer */
-.lg::after {
+.lg::after, [data-glass]::after {
   content: '';
   position: absolute; inset: 0; z-index: -1;
   border-radius: inherit;
@@ -40,6 +40,9 @@
 .lg-canvas, .lg-skin { position: absolute !important; inset: 0; width: 100%; height: 100%; margin: 0 !important; padding: 0 !important; border-radius: inherit; pointer-events: none; display: block; }
 .lg-canvas { z-index: -3; }
 .lg-skin { z-index: -2; background: inherit; box-shadow: inherit; }
+/* see-through middle: the tint is laid once, by the skin only */
+.lg-hollow { background: none !important; }
+.lg-hollow > .lg-skin { background: var(--lg-tint); }
 .gnav-wrap.menu-on .gnav > :is(.lg-canvas, .lg-skin) { display: none; }
 
 /* phones, below the fold: same look, no live backdrop filter */
