@@ -309,7 +309,7 @@ export class Page {
       let p = this.frames.get(it.el);
       if (!p || p.doc !== d) {
         p = new Page(d.body, it.el.contentWindow); p.doc = d; p.refresh(); this.frames.set(it.el, p);
-        let to = 0; const again = () => { clearTimeout(to); to = setTimeout(() => { if (scrolling()) return again(); p.refresh(); this.fv = (this.fv || 0) + 1; }, 160); };
+        let to = 0; const again = () => { clearTimeout(to); to = setTimeout(() => { const r = it.el.getBoundingClientRect(); if (scrolling() || r.bottom < -400 || r.top > innerHeight + 400) return again(); p.refresh(); this.fv = (this.fv || 0) + 1; }, 200); };
         new MutationObserver(again).observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
         d.addEventListener('scroll', again, { passive: true, capture: true }); d.fonts?.ready.then(again); setTimeout(again, 1500);
       }
@@ -335,7 +335,8 @@ export function page() {
   p.refresh();
   document.fonts?.ready.then(() => again(0)); addEventListener('load', () => again(60)); let W = innerWidth; addEventListener('resize', () => { if (innerWidth !== W) { W = innerWidth; again(); } });
   let H = 0; new ResizeObserver(() => { const h = main.offsetHeight; if (h !== H) { H = h; again(); } }).observe(main);
-  new MutationObserver(m => { if (m.some(x => x.type !== 'childList' || [...x.addedNodes, ...x.removedNodes].some(n => !n.classList?.contains('lg-canvas') && !n.classList?.contains('lg-skin')))) again(); })
+  new MutationObserver(m => { // the counting numbers change many times a second, and their final value is already known: no new reading for them
+    if (m.some(x => x.type !== 'childList' || !x.target.closest?.('[data-count]') && [...x.addedNodes, ...x.removedNodes].some(n => !n.classList?.contains('lg-canvas') && !n.classList?.contains('lg-skin')))) again(); })
     .observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-selected'] });
   return p;
 }

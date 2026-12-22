@@ -16,7 +16,7 @@ const speed = now => {
   if (!touch || still > 1 || seen.length < 3 || now - seen[0].t > 200) { lead = 0; return; }
   const v = (y - seen[0].y) / (now - seen[0].t || 1);             // px per millisecond
   const to = Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, y + Math.max(-90, Math.min(90, v * 20))));
-  lead = y < 0 ? 0 : y - to;
+  lead = y < 0 || y > document.documentElement.scrollHeight - innerHeight ? 0 : y - to;   // none while it bounces at the ends
 };
 
 // The clients' logos: the row and its picture in the glass are moved by the same clock, in the same frame
@@ -42,7 +42,7 @@ export function bend(node, o, pick, over) {
   const skin = document.createElement('span');                  // the glass's own tint and light, laid over the picture
   cv.className = 'lg-canvas'; skin.className = 'lg-skin'; cv.setAttribute('aria-hidden', 'true'); skin.setAttribute('aria-hidden', 'true');
   node.prepend(cv, skin);
-  const menu = node.matches('.sheet'), fixed = node.matches('.gnav, .wa'), logos = node.matches('.capsule');
+  const menu = node.matches('.sheet'), fixed = node.matches('.gnav, .wa'), logos = node.matches('.capsule'), calm = node.matches('.contact .card');
   if (logos && !matchMedia('(prefers-reduced-motion: reduce)').matches) rowOf(node.parentElement.querySelector('.track'));
   let S = null, soon = 0, beat = false;
   let w = 0, h = 0, k = 1, on = false, to, x0, wx, wy, img, dst, last = '', live = true, mine = null, mv = -1;
@@ -88,6 +88,8 @@ export function bend(node, o, pick, over) {
   const draw = () => {
     if (!on || !cv.offsetWidth) return on;
     if (menu && (getComputedStyle(node).visibility === 'hidden' || +getComputedStyle(node).opacity === 0)) { last = ''; return true; }   // closed menu: no work
+    // the contact card and its photo stand still while the page scrolls (Contact.astro), so its picture stays right as it is
+    if (calm && last && w && scrolling()) return true;
     size(); if (!w) return true;
     if (mv !== P.v) { mv = P.v; S = null; mine = pick ? P.list.filter(pick) : P.list; last = ''; }
     const b = node.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
