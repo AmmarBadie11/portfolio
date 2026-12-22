@@ -4,12 +4,12 @@ title_ar: نشر العقارية
 summary: Website for a Saudi real estate marketing company, from its projects to each unit.
 summary_ar: موقع لشركة تسويق عقاري سعودية، من المشاريع حتى تفاصيل الوحدات.
 category: Web Design
-cover: /images/projects/nshr-cover-projects.webp
+cover: /images/projects/nshr-cover-projects-marble.webp
 hero: /images/projects/nshr-project-first.webp
-cover_home: /images/projects/nshr-cover-home.webp
+cover_home: /images/projects/nshr-cover-home-marble.webp
 year: '2025'
 order: 5
-featured: true
+badge: false
 draft: false
 role: Website designer & developer
 role_ar: مصمم ومطوّر الموقع
@@ -74,4 +74,5 @@ gallery:
   - /images/projects/nshr-page-about.webp
 learned: ''
 learned_ar: ''
+featured: true
 ---
