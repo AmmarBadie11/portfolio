@@ -9,7 +9,7 @@ const t = ar
   : { sec: 'Selected work', h: ['Projects I designed', 'and built'], more: 'More case studies are on the way.', all: 'View all projects', stage: 'Projects, use the arrow keys to move', view: 'View project', prev: 'Previous project', next: 'Next project', dots: 'Choose a project', list: 'Project list' };
 const list = (await getCollection('projects', p => !p.data.draft && p.data.featured))
   .sort((a, b) => a.data.order - b.data.order)
-  .map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover }));
+  .map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover }));
 ---
 <section class="section projects light" id="work" aria-label={t.sec} data-nav-light data-view={t.view} data-list={JSON.stringify(list)}>
   <div class="head wrap" data-reveal>

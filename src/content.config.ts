@@ -29,7 +29,9 @@ const projects = defineCollection({
     summary: z.string(), summary_ar: ar,                                   // one line under the title
     category: z.enum(['UI UX Design', 'Web Design']),
     year: z.coerce.string().optional(),
-    cover: z.string(),
+    cover: z.string(),                                     // 1600x1200: the projects page, and the two below when they are empty
+    hero: z.string().optional(),                           // 2240x1260: first picture on the project's own page
+    cover_home: z.string().optional(),                     // 1160x2000: the tall card on the home page
     order: z.number().default(99),                         // smaller shows first
     featured: z.boolean().default(true),                   // shown in the home page carousel
     draft: z.boolean().default(false),                     // hidden everywhere while true
