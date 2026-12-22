@@ -1,0 +1,171 @@
+---
+// All projects, with a glass tab bar to filter by type.
+import { getCollection } from 'astro:content';
+import { langOf, link, localize, categories } from '../../i18n';
+export { langPaths as getStaticPaths } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import GlassNav from '../../components/GlassNav.astro';
+import Contact from '../../components/Contact.astro';
+import Spotlight from '../../components/Spotlight.astro';
+import WhatsAppFloat from '../../components/WhatsAppFloat.astro';
+
+const lang = langOf(Astro.url), ar = lang === 'ar';
+const t = ar
+  ? { title: 'المشاريع | عمار بديع', desc: 'مشاريع مختارة في تصميم UI UX وتصميم المواقع من أعمال عمار بديع.', h: 'المشاريع', lead: 'تطبيقات ومواقع صمّمتها، من أول فكرة إلى آخر شاشة.', filter: 'تصفية المشاريع', cs: 'دراسة حالة', more: 'المزيد من دراسات الحالة قريبًا.' }
+  : { title: 'Work — Ammar Badie', desc: 'Selected UI/UX and web design projects by Ammar Badie.', h: 'Projects', lead: 'Apps and websites I designed, from the first idea to the final screens.', filter: 'Filter projects', cs: 'Case study', more: 'More case studies are on the way.' };
+const projects = (await getCollection('projects', p => !p.data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(p => ({ id: p.id, data: localize(p.data, lang) }));
+const tabs = [
+  { key: 'UI UX Design', label: categories['UI UX Design'][lang] },
+  { key: 'Web Design', label: categories['Web Design'][lang] },
+];
+const count = (k: string) => projects.filter(p => p.data.category === k).length;
+---
+<Base title={t.title} description={t.desc}>
+  <GlassNav width="1000px" inner />
+  <WhatsAppFloat />
+  <main>
+    <section class="section works" id="work">
+      <Spotlight />
+      <div class="wrap">
+        <header class="top" data-reveal>
+          <h1>{t.h}</h1>
+          <p class="lead">{t.lead}</p>
+        </header>
+
+        <div class="tabs-row"><div class="tabs" role="tablist" aria-label={t.filter} data-glass="nav">
+          <span class="pill-on" data-glass="lens" aria-hidden="true"></span>
+          {tabs.map((t, i) => (
+            <button type="button" role="tab" data-k={t.key} aria-selected={i === 0 ? 'true' : 'false'}>
+              {t.label}<span class="n">{count(t.key)}</span>
+            </button>
+          ))}
+        </div></div>
+
+        <ul class="grid">
+          {projects.map((p, i) => (
+            <li class="item" data-k={p.data.category} hidden={p.data.category !== tabs[0].key}>
+              <a class="card" href={link(`/work/${p.id}`, lang)}>
+                <span class="pic"><img src={p.data.cover} alt="" loading="eager" decoding="async" /></span>
+                <span class="meta">
+                  <span class="row">
+                    <b>{p.data.title}</b>
+                    <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </span>
+                  <span class="sum">{p.data.summary}</span>
+                  <span class="tags">
+                    <span>{categories[p.data.category][lang]}</span>
+                    {p.data.year && <span>{p.data.year}</span>}
+                    {p.data.behance && <span class="cs">{t.cs}</span>}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="sample-tag">{t.more}</p>
+      </div>
+    </section>
+    <Contact />
+  </main>
+</Base>
+
+<style>
+  .works { padding-top: clamp(130px, 16vw, 190px); background: none; }
+  .top { text-align: center; margin: 0 auto; }
+  .cat { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 16px; font-size: 14px; color: #a1a1aa; }
+  .cat::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #a5b4fc; box-shadow: 0 0 10px #a5b4fc; }
+  .top .lead { margin-left: auto; margin-right: auto; }
+  .tabs-row { display: flex; justify-content: center; }
+  .top { max-width: 760px; }
+  .top h1 { margin: 0; font-weight: 400; letter-spacing: -0.04em; line-height: 1.02; font-size: clamp(40px, 5.6vw, 68px); }
+  .top .lead { margin-top: 16px; font-size: 16px; }
+
+  /* filter: the same glass bar and moving lens as the navbar links.
+     The lens rests on the chosen tab, glides to the tab under the pointer, and glides back. */
+  .tabs { position: relative; display: inline-flex; align-items: center; gap: 2px; margin-top: 34px; height: 60px; padding: 0 12px; border-radius: 999px; --lg-tint: rgba(12, 12, 16, 0.16); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+  .tabs:global(.lg) { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 0 0 .5px rgba(255,255,255,.12), inset 0 -10px 24px -14px rgba(255,255,255,.12), 0 8px 20px -14px rgba(0,0,0,.3); }
+  .tabs button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border: 0; border-radius: 999px; background: none; color: rgba(244,244,245,.82); font: 400 15px/1.2 var(--sans); cursor: pointer; white-space: nowrap; transition: color .2s ease; }
+  .tabs button:hover, .tabs button[aria-selected='true'] { color: #fff; }
+  .tabs .n { font: 400 12px/1 var(--mono); opacity: .55; }
+  .tabs button:focus-visible { outline: 2px solid #8b7bff; outline-offset: 2px; }
+  .pill-on {
+    position: absolute; top: 50%; left: 0; z-index: 2;
+    width: 80px; height: 44px; margin-top: -22px;
+    border-radius: 999px; pointer-events: none;
+    opacity: 0;
+    transform: translateX(var(--lx, 0px)) scale(var(--ls, 0.9));
+    transition: transform .85s cubic-bezier(.55, 0, .2, 1), width .85s cubic-bezier(.55, 0, .2, 1), opacity .4s ease;
+    --lg-tint: rgba(255,255,255,.03);
+  }
+  .tabs.on .pill-on { opacity: 1; --ls: 1; }
+
+  .grid { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+  .item { transition: opacity .45s ease, transform .55s cubic-bezier(.2,.9,.25,1); }
+  .item.out { opacity: 0; transform: translateY(18px) scale(.98); }
+  .item[hidden] { display: none; }
+  .card { display: block; border-radius: 28px; padding: 10px; background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); transition: background .3s ease, box-shadow .3s ease; }
+  .card:hover { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .card:focus-visible { outline: 2px solid #8b7bff; outline-offset: 3px; }
+  .pic { display: block; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #141417; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .pic img { transform: scale(1.04); }
+  .meta { display: block; padding: 18px 10px 10px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .row b { font-weight: 500; font-size: clamp(17px, 1.4vw, 19px); letter-spacing: -0.02em; line-height: 1.25; }
+  .go { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); transition: background .3s ease, color .3s ease, transform .4s cubic-bezier(.2,.9,.3,1.3); }
+  .card:hover .go { background: #fff; color: #0b0b0d; transform: rotate(45deg); }
+  .sum { display: block; margin-top: 6px; color: #a1a1aa; font-size: 14px; line-height: 1.55; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tags span { height: 26px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12px; color: #c4c4cc; background: rgba(255,255,255,.06); }
+  .tags .cs { color: #0b0b0d; background: #fff; }
+  .sample-tag { margin-top: 26px; text-align: center; }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .tabs { height: 56px; padding: 0 10px; }
+    .tabs button { padding: 9px 14px; font-size: 14px; gap: 6px; }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector('.tabs') as HTMLElement;
+  const pill = bar.querySelector('.pill-on') as HTMLElement;
+  const tabs = [...bar.querySelectorAll('button')] as HTMLButtonElement[];
+  const items = [...document.querySelectorAll('.grid .item')] as HTMLElement[];
+  // exactly like the navbar lens: 8px wider than the tab, centred on it
+  const place = (b: HTMLElement) => { pill.style.width = b.offsetWidth + 8 + 'px'; pill.style.setProperty('--lx', b.offsetLeft - 4 + 'px'); bar.classList.add('on'); };
+  const chosen = () => tabs.find(t => t.getAttribute('aria-selected') === 'true')!;
+  tabs.forEach(b => { b.addEventListener('pointerenter', () => place(b)); b.addEventListener('focus', () => place(b)); });
+  bar.addEventListener('pointerleave', () => place(chosen()));
+  let current = tabs[0].dataset.k!;
+  const pick = (b: HTMLButtonElement) => {
+    const k = b.dataset.k!;
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t === b)));
+    place(b);
+    if (k === current) return;
+    current = k;
+    // fade the grid out, swap what is shown, fade the new set in
+    items.forEach(it => it.classList.add('out'));
+    setTimeout(() => {
+      items.forEach(it => { it.hidden = it.dataset.k !== k; });
+      requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(it => { if (!it.hidden) it.classList.remove('out'); })));
+    }, 260);
+  };
+  tabs.forEach(b => b.addEventListener('click', () => pick(b)));
+  // keyboard: arrow keys move between tabs
+  bar.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    const rtl = document.documentElement.dir === 'rtl';
+    const j = e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') ? (i + 1) % tabs.length : e.key === (rtl ? 'ArrowRight' : 'ArrowLeft') ? (i + tabs.length - 1) % tabs.length : -1;
+    if (j >= 0) { tabs[j].focus(); pick(tabs[j]); }
+  });
+  // open the tab named in the address (work?type=web) when coming from a link
+  const want = new URLSearchParams(location.search).get('type');
+  const start = tabs.find(t => want && t.dataset.k!.toLowerCase().startsWith(want.toLowerCase())) || tabs[0];
+  requestAnimationFrame(() => { pill.style.transition = 'none'; pick(start); place(start); requestAnimationFrame(() => { pill.style.transition = ''; }); });
+  addEventListener('resize', () => place(chosen()));
+  document.fonts?.ready.then(() => place(chosen()));
+</script>

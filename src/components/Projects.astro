@@ -1,40 +1,86 @@
 ---
 // Selected work — white lens carousel (sides seen through a concave glass lens).
+// The cards come from the project files (the same ones the dashboard edits).
+import { getCollection } from 'astro:content';
+import { langOf, link, localize, categories } from '../i18n';
+const lang = langOf(Astro.url), ar = lang === 'ar';
+const t = ar
+  ? { sec: 'مشاريع مختارة', h: ['مشاريع صمّمتها', 'وبنيتها'], more: 'المزيد من دراسات الحالة قريبًا.', all: 'كل المشاريع', stage: 'المشاريع، تنقّل بينها بمفاتيح الأسهم', view: 'عرض المشروع', prev: 'المشروع السابق', next: 'المشروع التالي', dots: 'اختر مشروعًا', list: 'قائمة المشاريع' }
+  : { sec: 'Selected work', h: ['Projects I designed', 'and built'], more: 'More case studies are on the way.', all: 'View all projects', stage: 'Projects, use the arrow keys to move', view: 'View project', prev: 'Previous project', next: 'Next project', dots: 'Choose a project', list: 'Project list' };
+const list = (await getCollection('projects', p => !p.data.draft && p.data.featured))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover }));
 ---
-<section class="section projects light" id="work" aria-label="Selected work" data-nav-light>
+<section class="section projects light" id="work" aria-label={t.sec} data-nav-light data-view={t.view} data-list={JSON.stringify(list)}>
   <div class="head wrap" data-reveal>
-    <span class="kicker" data-glass="pill">Selected work</span>
-    <h2>Projects I designed<br />and built</h2>
-    <p class="sample-tag">Sample projects — real case studies coming soon</p>
+    <span class="kicker" data-glass="pill">{t.sec}</span>
+    <h2>{t.h[0]}<br />{t.h[1]}</h2>
+    <p class="sample-tag">{t.more}</p>
+    <a class="all" href={link('/work', lang)}>{t.all}<svg class="dir" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
-  <div class="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects, use the arrow keys to move">
+  <div class="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label={t.stage}>
     <canvas aria-hidden="true"></canvas>
+    <!-- "View project" button, placed over the card by the script: on hover on computers,
+         on the middle card once it stops on phones -->
+    <div class="hov" aria-hidden="true">
+      <a class="pbtn" data-glass="button" href="#work" tabindex="-1">
+        <span>{t.view}</span>
+        <i><svg class="a1" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="a2" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+      </a>
+    </div>
   </div>
   <div class="arrow-row">
-    <button class="arrow prev" type="button" data-glass="button" aria-label="Previous project">
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button class="arrow prev" type="button" data-glass="button" aria-label={t.prev}>
+      <svg class="dir" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <button class="arrow next" type="button" data-glass="button" aria-label="Next project">
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button class="arrow next" type="button" data-glass="button" aria-label={t.next}>
+      <svg class="dir" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
-  <div class="dots" role="tablist" aria-label="Choose a project"></div>
-  <ul class="visually-hidden" aria-label="Project list"></ul>
+  <div class="dots" role="tablist" aria-label={t.dots}></div>
+  <ul class="visually-hidden" aria-label={t.list}></ul>
 </section>
 
 <style>
   .projects { padding: clamp(90px, 12vw, 140px) 0 clamp(60px, 8vw, 100px); background: #efeff1; color: #111114; }
   .head { position: relative; z-index: 2; padding: 0 clamp(18px, 4vw, 48px); text-align: center; }
   .head h2, .head p { margin-left: auto; margin-right: auto; }
-  .projects h2 { color: #111114; }
+  .projects h2 { color: #111114; font-weight: 700; }
   .projects .kicker { color: #3f3f46; --lg-tint: rgba(255,255,255,.45); }
   /* softer shadow for the pill on the light background */
   .projects .kicker:global(.lg) { box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 .5px rgba(0,0,0,.05), 0 4px 14px -8px rgba(20,20,30,.16); }
   .projects .sample-tag { color: #8a8a93; }
+  .all { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #111114; background: rgba(17,17,20,.06); transition: background .25s, gap .3s; }
+  .all:hover { background: rgba(17,17,20,.1); gap: 12px; }
   .stage { position: relative; height: clamp(520px, 52vw, 760px); margin-top: clamp(-70px, -4vw, -30px); cursor: grab; touch-action: pan-y; outline: none; }
   .stage:active { cursor: grabbing; }
   .stage:focus-visible { box-shadow: inset 0 0 0 2px #6d5cff; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* card overlay: a soft dark fade at the bottom of the card + the glass button */
+  /* the overlay itself never fades (a fading parent hides the glass until the fade ends);
+     only the dark fade and the button fade, so the glass shows from the first frame */
+  .hov { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+  .hov::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .35s ease; background: linear-gradient(to top, rgba(8, 8, 12, .5), rgba(8, 8, 12, .12) 38%, rgba(8, 8, 12, 0) 60%); }
+  .hov.on::before { opacity: 1; }
+  .stage .pbtn {
+    position: absolute; left: 50%; bottom: 18px; height: 50px; padding-block: 0; padding-inline: 20px 7px;
+    display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; white-space: nowrap;
+    color: #fff; text-decoration: none; font: 500 15px/1 var(--sans); letter-spacing: -0.01em;
+    --lg-tint: rgba(18, 18, 24, .3); cursor: pointer;
+    opacity: 0; pointer-events: none;
+    transform: translate(-50%, 16px) scale(.9);
+    transition: transform .55s cubic-bezier(.2, .9, .25, 1.15), opacity .3s ease, background .25s ease;
+  }
+  .hov.on .pbtn { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
+  .stage .pbtn:active { transform: translate(-50%, 0) scale(.96); }
+  .pbtn i { position: relative; width: 36px; height: 36px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #fff; color: #111114; transition: transform .4s cubic-bezier(.2, .9, .3, 1.3); }
+  .pbtn i svg { grid-area: 1 / 1; transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
+  .pbtn i .a2 { transform: translate(-22px, 22px); }
+  /* hover: the arrow flies out to the top right and a new one comes in */
+  .pbtn:hover i { transform: scale(1.06); }
+  .pbtn:hover i .a1 { transform: translate(22px, -22px); }
+  .pbtn:hover i .a2 { transform: translate(0, 0); }
+  .pbtn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .arrow-row { display: flex; justify-content: center; gap: 12px; margin-top: clamp(-60px, -3.5vw, -24px); position: relative; z-index: 1; }
   .dots { display: none; justify-content: center; align-items: center; gap: 8px; margin-top: 18px; }
   .dots :global(button) {
@@ -47,8 +93,19 @@
   .arrow { width: 52px; height: 52px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #111114; --lg-tint: rgba(255,255,255,.55); }
   .arrow:focus-visible { outline: 2px solid #6d5cff; outline-offset: 3px; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* computers: the stage grows with the width so the cards keep the same look on wide screens */
+  @media (min-width: 700px) {
+    .stage { height: clamp(427px, 61vw, 1000px); margin-top: clamp(-80px, -4.5vw, -40px); }
+    .arrow-row { margin-top: clamp(-80px, -4.5vw, -40px); }
+  }
+  @media (min-width: 700px) and (max-width: 1099px) {
+    .stage .pbtn { height: 42px; padding-inline: 15px 5px; gap: 8px; font-size: 13.5px; bottom: 12px; }
+    .pbtn i { width: 32px; height: 32px; }
+  }
   @media (max-width: 640px) {
     .projects { padding-top: 104px; padding-bottom: 72px; }
+    .stage .pbtn { height: 42px; padding-inline: 15px 5px; gap: 9px; font-size: 13.5px; bottom: 12px; }
+    .pbtn i { width: 32px; height: 32px; }
     /* height follows the card: the middle card is ~56% of the width, plus room for the bigger side cards and the title */
     .stage { height: auto; aspect-ratio: 1 / 1.65; margin-top: -58px; }
     .arrow-row { display: none; }
@@ -58,25 +115,83 @@
 
 <script>
   import { createLensCarousel } from '../scripts/lens-carousel.js';
-  import { makePortraitWork } from '../scripts/portrait-work.js';
 
   const sec = document.querySelector('.projects')!;
   const stage = sec.querySelector('.stage') as HTMLElement;
-  const items = makePortraitWork();
+  // project covers: the canvas redraws each card as soon as its picture has loaded
+  // Arabic reads right to left: the strip is laid out mirrored, so the first project sits on
+  // the right and the next one comes in from the left
+  const rtl = document.documentElement.dir === 'rtl';
+  let list = JSON.parse((sec as HTMLElement).dataset.list || '[]');
+  if (rtl) list = [list[0], ...list.slice(1).reverse()].filter(Boolean);
+  const items = list.map((p: any) => {
+    const image = new Image(); image.decoding = 'async'; image.src = p.cover;
+    return { title: p.title, tag: p.tag, href: p.href, image };
+  });
   sec.querySelector('.visually-hidden')!.append(...items.map(it => {
     const li = document.createElement('li'); li.textContent = `${it.title} — ${it.tag}`; return li;
   }));
   // phones: dots instead of arrows
   const dotsBox = sec.querySelector('.dots') as HTMLElement;
-  const dots = items.map((it, k) => {
+  // dots keep the reading order: dot j belongs to card at(j)
+  const at = (j: number) => (rtl ? (items.length - j) % items.length : j);
+  const dots = items.map((_: any, j: number) => { const k = at(j), it = items[k];
     const b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', it.title);
     b.setAttribute('aria-selected', String(k === 0));
     b.addEventListener('click', () => car?.show(k));
     dotsBox.append(b); return b;
   });
-  const onChange = (k: number) => dots.forEach((d, j) => d.setAttribute('aria-selected', String(j === k)));
-  const car = createLensCarousel({ root: stage, canvas: stage.querySelector('canvas'), items, onChange });
+  const onChange = (k: number) => dots.forEach((d, j) => d.setAttribute('aria-selected', String(at(j) === k)));
+  // ---- "View project" button over a card ----
+  // computers: shows on the card under the mouse (only the flat cards in the middle).
+  // phones (no hover): shows on the middle card once it stops, hides while the cards move.
+  const hov = stage.querySelector('.hov') as HTMLElement;
+  const btn = hov.querySelector('.pbtn') as HTMLAnchorElement;
+  const touch = matchMedia('(hover: none)').matches;
+  let geo: any = null, mouse: { x: number; y: number } | null = null, shown = -1;
+  const mod = (i: number) => ((i % items.length) + items.length) % items.length;
+  // left edge of card k on screen (the strip loops, so take the copy nearest the middle)
+  const leftOf = (k: number) => {
+    const g = geo, px = (g.pos + (g.flat % 2 ? 0 : 0.5)) * g.step, L = g.n * g.step;
+    const x = k * g.step + g.gap / 2 - px - g.step / 2 + g.W / 2;
+    return x - L * Math.round((x + g.cardW / 2 - g.W / 2) / L);
+  };
+  const flatCard = (x: number) => Math.abs(x + geo.cardW / 2 - geo.W / 2) <= geo.w0 * geo.W;
+  const cardAt = (x: number, y: number) => {
+    if (!geo || y < geo.top || y > geo.top + geo.cardH) return -1;
+    for (let k = 0; k < items.length; k++) { const l = leftOf(k); if (x >= l && x <= l + geo.cardW && flatCard(l)) return k; }
+    return -1;
+  };
+  const place = () => {
+    if (!geo) return;
+    const k = touch ? (geo.settled ? mod(Math.round(geo.pos) + (rtl && geo.flat === 2 ? 1 : 0)) : -1)
+      : (mouse && !geo.dragging ? cardAt(mouse.x, mouse.y) : -1);
+    if (k < 0) { hov.classList.remove('on'); btn.tabIndex = -1; shown = -1; return; }
+    hov.style.width = geo.cardW + 'px'; hov.style.height = geo.cardH + 'px';
+    hov.style.borderRadius = geo.radius + 'px';
+    hov.style.transform = `translate3d(${leftOf(k).toFixed(1)}px, ${geo.top.toFixed(1)}px, 0)`;
+    if (k !== shown) {
+      shown = k;
+      const it = items[k] as any;
+      btn.href = it.href || '#work';
+      btn.setAttribute('aria-label', (sec as HTMLElement).dataset.view + ': ' + it.title);
+    }
+    hov.classList.add('on'); btn.tabIndex = 0;
+  };
+  if (!touch) {
+    stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = stage.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; place(); });
+    stage.addEventListener('pointerleave', () => { mouse = null; place(); });
+  }
+  // the button is a link, not the start of a drag
+  btn.addEventListener('pointerdown', e => e.stopPropagation());
+  btn.addEventListener('click', e => { const it = items[shown] as any; if (!it || !it.href) e.preventDefault(); });
+
+  const car = createLensCarousel({
+    root: stage, canvas: stage.querySelector('canvas'), items, onChange, rtl,
+    onFrame: (g: any) => { geo = g; place(); },
+    cardAt: (e: PointerEvent) => { const r = stage.getBoundingClientRect(); return cardAt(e.clientX - r.left, e.clientY - r.top); },
+  });
   (window as any).__car = car;
   sec.querySelector('.arrow.next')!.addEventListener('click', () => car?.next());
   sec.querySelector('.arrow.prev')!.addEventListener('click', () => car?.prev());

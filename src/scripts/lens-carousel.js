@@ -6,7 +6,8 @@
 // Cards are drawn on a 2D canvas, then bent by a small WebGL shader.
 
 export function createLensCarousel(opts) {
-  const { root, canvas, items, interval = 3200, move = 850, onChange } = opts;
+  const { root, canvas, items, interval = 3200, move = 850, onChange, rtl = false } = opts;
+  const FONT = rtl ? "Alyamama, 'Segoe UI', system-ui, sans-serif" : 'Outfit, ui-sans-serif, system-ui, sans-serif';
   let flatWide = opts.flat || 2;      // how many flat cards in the middle on wide screens
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -98,7 +99,7 @@ export function createLensCarousel(opts) {
 
   // ---- layout -------------------------------------------------------------
   const BG = '#efeff1', INK = '17,17,20';
-  let W = 1, H = 1, dpr = 1, cardW = 1, cardH = 1, gap = 1, cy = 0, w0 = 0.25, flat = 1;
+  let W = 1, H = 1, dpr = 1, cardW = 1, cardH = 1, gap = 1, cy = 0, w0 = 0.25, flat = 1, lensM = 0.55;
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.25 : 1.75);
     W = root.clientWidth; H = root.clientHeight;
@@ -109,8 +110,24 @@ export function createLensCarousel(opts) {
     cardW = cardH * 0.58;                         // tall cards, like the video
     // phones: the middle card takes most of the width, the sides stay slim
     if (cardW > W * 0.58) { cardW = W * 0.58; cardH = cardW / 0.58; }
-    gap = Math.max(12, cardW * (W < 700 ? 0.2 : 0.1));
-    flat = W >= 1100 ? flatWide : 1;
+    gap = Math.max(12, cardW * (W < 700 ? 0.12 : 0.1));
+    flat = W >= 700 ? flatWide : 1;   // laptops and tablets like computers; phones: one card
+    lensM = 0.55;
+    // computers (2 flat cards): size everything from the width so every screen
+    // looks the same — 2 big cards in the middle, and only ~40% of the next
+    // card shows through the lens on each side (the rest is off screen).
+    if (flat === 2) {
+      cardW = Math.min(cardH * 0.58, W * 0.235);
+      cardH = cardW / 0.58;
+      gap = cardW * 0.16;
+      const SHOW = 0.4, MINM = 0.42;
+      const solveM = () => (0.45 * gap + SHOW * cardW) / (W / 2 - cardW - 1.05 * gap);
+      lensM = solveM();
+      // very wide screens (cards capped by height): widen the gaps a little
+      // instead of zooming the sides too much
+      if (lensM < MINM) { gap = (MINM * (W / 2 - cardW) - SHOW * cardW) / (0.45 + MINM * 1.05); lensM = MINM; }
+      lensM = Math.min(0.6, lensM);
+    }
     const step = cardW + gap;
     w0 = Math.min(0.42, (step * (flat - 1) / 2 + cardW / 2 + gap * 0.55) / W);
     cy = H * 0.5;    // room above for the project number, below for the title
@@ -141,8 +158,9 @@ export function createLensCarousel(opts) {
     const cur = Math.round(target), d = mod(k - cur + Math.floor(n / 2)) - Math.floor(n / 2);
     if (d) goTo(cur + d, move + Math.abs(d - Math.sign(d)) * 120);
   }
-  const next = () => goTo(Math.round(target) + 1);
-  const prev = () => goTo(Math.round(target) - 1);
+  const fwd = rtl ? -1 : 1;   // Arabic: the strip moves the other way
+  const next = () => goTo(Math.round(target) + fwd);
+  const prev = () => goTo(Math.round(target) - fwd);
 
   // All cards are drawn ONCE, side by side, into one long strip; moving the
   // carousel only changes a number the GPU uses to slide it. (Redrawing and
@@ -150,7 +168,7 @@ export function createLensCarousel(opts) {
   let fsLabel = 10;
   function buildStrip() {
     const step = cardW + gap, top = cy - cardH / 2;
-    fsLabel = Math.max(9, cardW * 0.036);
+    fsLabel = Math.max(W >= 700 ? 10.5 : 9, cardW * 0.036);
     const sd = Math.min(dpr, (maxTex - 2) / (n * step), (maxTex - 2) / H);   // keep inside the GPU's limit
     src.width = Math.round(n * step * sd); src.height = Math.round(H * sd);
     g.setTransform(sd, 0, 0, sd, 0, 0);
@@ -165,14 +183,17 @@ export function createLensCarousel(opts) {
       if (it.image && (it.image.complete !== false)) drawCover(it.image, x, top, cardW, cardH);
       g.restore();
       // small number above (like "DAY 1"), name below
-      g.font = `500 ${fsLabel * 0.85}px Outfit, ui-sans-serif, system-ui, sans-serif`;
-      g.fillStyle = `rgba(${INK},0.55)`;
-      g.textAlign = 'left';
-      g.fillText('PROJECT ' + String(k + 1).padStart(2, '0'), x, top - fsLabel * 0.9);
+      // the type of work above each card (e.g. "UI UX Design"), clear and readable
+      g.direction = rtl ? 'rtl' : 'ltr';
+      g.font = `${rtl ? 600 : 500} ${fsLabel * (rtl ? 1.25 : 1.15)}px ${FONT}`;
+      g.fillStyle = `rgba(${INK},0.62)`;
+      g.textAlign = rtl ? 'right' : 'left';
+      const inset = cardW * 0.075;   // lines up with the card's straight edge, past the round corner
+      g.fillText(it.tag || ('Project ' + String(k + 1).padStart(2, '0')), rtl ? x + cardW - inset : x + inset, top - fsLabel * 0.9);
       g.textAlign = 'center';
-      g.font = `600 ${fsLabel}px Outfit, ui-sans-serif, system-ui, sans-serif`;
+      g.font = `${rtl ? 700 : 600} ${fsLabel * (rtl ? 1.45 : 1.3)}px ${FONT}`;   // project name, a bit bigger to read easily
       g.fillStyle = `rgb(${INK})`;
-      g.fillText(it.title.toUpperCase(), x + cardW / 2, top + cardH + fsLabel * 2.4);
+      g.fillText(it.title.toUpperCase(), x + cardW / 2, top + cardH + fsLabel * 2.7);
     }
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
@@ -190,15 +211,24 @@ export function createLensCarousel(opts) {
     gl.uniform1f(u.Step, step);
     gl.uniform1f(u.Px, (pos + (flat % 2 ? 0 : 0.5)) * step);
     gl.uniform1f(u.Near, step * Math.max(1, (flat + 1) / 2));
-    gl.uniform2f(u.Title, (top + cardH + fsLabel * 1.2) / H, (top + cardH + fsLabel * 3.2) / H);
+    gl.uniform2f(u.Title, (top + cardH + fsLabel * 1.2) / H, (top + cardH + fsLabel * 3.6) / H);
     gl.uniform3f(u.Bg, 0xef / 255, 0xef / 255, 0xf1 / 255);
     gl.uniform1f(u.W0, w0);
     gl.uniform1f(u.B, phone ? 0.022 : 0.016);
     gl.uniform1f(u.K, phone ? 0.42 : 0.36);
-    gl.uniform1f(u.M, 0.55);
+    gl.uniform1f(u.M, lensM);
     gl.uniform1f(u.A, 0.45);
     gl.uniform1f(u.Ch, 0.0);   // no rainbow split on the project cards
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    notify();
+  }
+  // tells the page where the cards are now (for the button shown over a card)
+  function notify() {
+    if (!opts.onFrame) return;
+    const step = cardW + gap;
+    opts.onFrame({ pos, step, gap, cardW, cardH, top: cy - cardH / 2, W, H, n, flat, w0,
+      radius: Math.max(12, cardW * 0.085), dragging: !!(drag && drag.axis === 'x'),
+      settled: !drag && Math.abs(pos - target) < 0.002 });
   }
 
   let raf = 0;
@@ -236,6 +266,7 @@ export function createLensCarousel(opts) {
   const end = e => {
     if (!drag) return;
     const d = drag; drag = null;
+    notify();
     // the browser took the touch over (page scroll): just settle, never open a card
     if (e.type === 'pointercancel' || d.axis === 'y') { goTo(Math.round(pos), 300); schedule(); return; }
     if (d.moved >= 6) {
@@ -250,19 +281,20 @@ export function createLensCarousel(opts) {
       let ms = 520;
       if (v && Math.sign(v) === Math.sign(dist)) ms = Math.min(700, Math.max(260, (3 * Math.abs(dist)) / Math.abs(v)));
       goTo(to, ms, easeOut);
-    } else { const it = items[mod(Math.round(pos))]; if (it.href && it.href !== '#') location.href = it.href; }
+    } else { const k = opts.cardAt ? opts.cardAt(e) : -1; const it = items[k >= 0 ? k : mod(Math.round(pos))]; if (it.href && it.href !== '#') location.href = it.href; }
     schedule();
   };
   root.addEventListener('pointerup', end);
   root.addEventListener('pointercancel', end);
   root.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { next(); schedule(); }
-    if (e.key === 'ArrowLeft') { prev(); schedule(); }
+    if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) { next(); schedule(); }
+    if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) { prev(); schedule(); }
   });
 
   new ResizeObserver(() => { resize(); buildStrip(); render(performance.now(), true); }).observe(root);
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(root);
   resize();
+  if (rtl && flat === 2) pos = target = from = -1;   // two cards in the middle: the first project on the right
   buildStrip();
   document.fonts?.ready.then(() => { buildStrip(); render(performance.now(), true); });   // redraw labels once Outfit is in
   // real photos load later: redraw the strip when each one arrives

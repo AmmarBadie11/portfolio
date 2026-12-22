@@ -1,0 +1,131 @@
+# Dashboard settings (Sveltia CMS). Open ammarbadie.me/admin and sign in with GitHub.
+backend:
+  name: github
+  repo: AmmarBadie11/portfolio
+  branch: main
+
+media_folder: public/images/projects
+public_folder: /images/projects
+site_url: https://ammarbadie.me
+logo_url: https://ammarbadie.me/images/ammar-bw-128.webp
+
+# every picture you upload becomes a light WebP by itself
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image: { format: webp, quality: 86, width: 2240, height: 4000 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: CV and general settings
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: cv, label: CV file (PDF), widget: file, required: false, media_folder: /public/files, public_folder: /files, hint: "Upload a new PDF here to replace the CV on both Download CV buttons" }
+          - { name: cv_ar, label: "السيرة الذاتية بالعربي (PDF)", widget: file, required: false, media_folder: /public/files, public_folder: /files, hint: "تظهر في النسخة العربية. لو تركتها فاضية تظهر السيرة الإنجليزية" }
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{title}} — {{category}}"
+    fields:
+      - { name: title, label: Project name, widget: string }
+      - { name: title_ar, label: "اسم المشروع (عربي)", widget: string, required: false }
+      - { name: summary, label: One-line summary, widget: text, hint: "One short sentence under the title" }
+      - { name: summary_ar, label: "وصف في سطر (عربي)", widget: text, required: false }
+      - { name: category, label: Type, widget: select, options: ["UI UX Design", "Web Design"] }
+      - { name: cover, label: Cover image, widget: image, hint: "WebP, about 1600×1200" }
+      - { name: year, label: Year, widget: string, required: false }
+      - { name: order, label: Order, widget: number, default: 99, value_type: int, hint: "Smaller numbers show first" }
+      - { name: featured, label: Show on the home page, widget: boolean, default: true }
+      - { name: draft, label: Hidden (draft), widget: boolean, default: false }
+      - { name: role, label: My role, widget: string, required: false }
+      - { name: role_ar, label: "دوري (عربي)", widget: string, required: false }
+      - { name: platform, label: Platform, widget: string, required: false }
+      - { name: platform_ar, label: "المنصة (عربي)", widget: string, required: false }
+      - { name: duration, label: Duration, widget: string, required: false }
+      - { name: duration_ar, label: "المدة (عربي)", widget: string, required: false }
+      - { name: tools, label: Tools, widget: list, required: false }
+      - { name: behance, label: Behance case study link, widget: string, required: false, hint: "The Behance button shows only when this is filled" }
+      - { name: live, label: Live website link, widget: string, required: false }
+      - { name: prototype, label: Prototype link, widget: string, required: false }
+      - name: glance
+        label: At a glance
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: problem, label: The problem (one sentence), widget: text }
+          - { name: problem_ar, label: "المشكلة (جملة) (عربي)", widget: text, required: false }
+          - { name: solution, label: What I did (one sentence), widget: text }
+          - { name: solution_ar, label: "ماذا قدّمت (جملة) (عربي)", widget: text, required: false }
+          - { name: outcome, label: The result (one sentence), widget: text }
+          - { name: outcome_ar, label: "النتيجة (جملة) (عربي)", widget: text, required: false }
+      - name: problem
+        label: The problem
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: text, label: Description, widget: text }
+          - { name: text_ar, label: "الوصف (عربي)", widget: text, required: false }
+          - { name: audience, label: Who it's for, widget: string, required: false }
+          - { name: audience_ar, label: "الجمهور (عربي)", widget: string, required: false }
+          - { name: pains, label: Pain points, widget: list, required: false }
+          - { name: pains_ar, label: "نقاط الألم (عربي)", widget: list, required: false }
+      - name: approach
+        label: How I approached it
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - name: steps
+            label: Steps
+            widget: list
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: title_ar, label: "الخطوة (عربي)", widget: string, required: false }
+              - { name: text, label: Description, widget: text }
+              - { name: text_ar, label: "الوصف (عربي)", widget: text, required: false }
+          - { name: insight, label: Key insight, widget: text, required: false }
+          - { name: insight_ar, label: "أهم ملاحظة (عربي)", widget: text, required: false }
+      - name: decisions
+        label: What I designed and why
+        widget: list
+        required: false
+        collapsed: true
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: title_ar, label: "العنوان (عربي)", widget: string, required: false }
+          - { name: what, label: What I designed, widget: text }
+          - { name: what_ar, label: "ماذا صمّمت (عربي)", widget: text, required: false }
+          - { name: why, label: Why, widget: text }
+          - { name: why_ar, label: "لماذا (عربي)", widget: text, required: false }
+          - { name: image, label: Screen, widget: image, required: false }
+      - name: metrics
+        label: Result numbers
+        widget: list
+        required: false
+        fields:
+          - { name: value, label: Number, widget: string }
+          - { name: label, label: Label, widget: string }
+          - { name: label_ar, label: "التسمية (عربي)", widget: string, required: false }
+      - { name: result, label: The result, widget: text, required: false }
+      - { name: result_ar, label: "النتيجة (عربي)", widget: text, required: false }
+      - { name: gallery, label: Final screens, widget: image, multiple: true, required: false }
+      - { name: learned, label: What I learned, widget: text, required: false }
+      - { name: learned_ar, label: "ماذا تعلّمت (عربي)", widget: text, required: false }

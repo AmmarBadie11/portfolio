@@ -1,0 +1,297 @@
+/* Baqsha: layout corrections from a side-by-side check against the Figma file
+   (positions, sizes and order that differed from the approved design). */
+
+/* official Saudi riyal sign (filled, from the Figma icon) */
+.sar svg.riyal, .banner .price .sar svg.riyal, .invs .ist .sar svg.riyal { fill: currentColor; stroke: none; }
+.sar svg.riyal { width: .9em; height: .9em; }
+.pcard .amt .sar svg.riyal, .plan .amt b .sar svg.riyal { width: 18px; height: 18px; }
+.banner .price .sar svg.riyal { width: 16px; height: 16px; }
+.invs .ist .sar svg.riyal { fill: #fff; }
+
+/* splash: loader of three dots, the left one lit (Figma "Loader"), the light moving along */
+.splash .dots { direction: ltr; gap: 6px; }
+.splash .dots i { width: 8px !important; height: 8px; border-radius: 50%; background: #fff !important; opacity: .4; animation: splashDot 1.2s ease-in-out infinite; }
+.splash .dots i:nth-child(1) { opacity: 1; animation-delay: 0s; }
+.splash .dots i:nth-child(2) { animation-delay: .4s; }
+.splash .dots i:nth-child(3) { animation-delay: .8s; }
+@keyframes splashDot { 0%, 100% { opacity: .4; } 15%, 35% { opacity: 1; } 50% { opacity: .4; } }
+
+/* onboarding: 28px between title and text */
+.onb .txt .sub { margin-top: 28px; }
+
+/* browse + home: the meal strips are clipped to the content width (24px each side) */
+.browse .hscroll, .hscroll.hm { margin-left: 24px; margin-right: 24px; padding-left: 0; padding-right: 0; }
+
+/* home: "المنيو كامل" card is red with a white round arrow */
+.hmeal.all { width: 112px; background: var(--red); color: #fff; font-size: 14px; font-weight: 500; gap: 6px; padding: 0 14px; }
+.hmeal.all .i { width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: #fff; color: var(--red); transform: none; box-sizing: border-box; }
+
+/* menu tabs (segmented control) */
+.seg { padding: 4px; height: 44px; gap: 4px; }
+.seg button.on { font-weight: 500; }
+
+/* menu: the four nutrition chips sit in one row */
+.macros { gap: 5px; flex-wrap: nowrap; margin-top: 12px; }
+.macros > span { height: 29px; padding: 0 7px; border-radius: 999px; gap: 3px; color: #9a8c78; }
+.macros > span b { font-weight: 500; }
+
+/* order tracking: "مكتبك" label sits left of the pin; the order row stays on one line */
+.tmap .dest { flex-direction: row-reverse; left: 201px; }
+.orow b, .orow span, .orow button { white-space: nowrap; }
+.orow b { font-weight: 400; color: var(--ink-2); }
+.orow button { margin-right: auto; }
+
+/* rating: stars fill from the right (RTL) */
+.stars { direction: rtl; flex-direction: row-reverse; }
+
+/* logout dialog: truly centred (the pop-in animation used to cancel the centring) */
+.dlg { top: 0; bottom: 0; margin: auto 0; height: fit-content; transform: none; }
+
+/* notifications ask: two preview cards, the back one faded */
+.npv.n1 { left: 36px; right: 36px; top: 334px; height: 65px; border-radius: 18px; padding: 0 14px 0 12px; box-shadow: 0 8px 20px rgba(46,41,36,.1); }
+.npv.n2 { left: 52px; right: 52px; top: 402px; height: 65px; border-radius: 18px; padding: 0 14px 0 12px; filter: opacity(.55); box-shadow: 0 8px 20px rgba(46,41,36,.1); }
+.npv.n2 .ic { width: 36px; height: 36px; }
+.npv.n2 b { font-size: 14px; }
+
+/* success: meal card exactly as in Figma */
+.mealcard { border-radius: 24px; }
+.mealcard .pic { border-radius: 23px 23px 0 0; }
+.mealcard .b { padding: 16px; }
+.mealcard .nm { margin-top: 8px; font-weight: 600; line-height: 27px; }
+.mealcard .meta { margin-top: 8px; gap: 16px; }
+.succ .mealcard .pic img { width: 144px; height: 144px; }
+
+/* subscription calendar */
+.scal .d { border-radius: 12px; }
+.scal .d.tdy { background: #fff; box-shadow: inset 0 0 0 2px var(--red); color: var(--red); font-weight: 600; }
+.scal .d.tdy::after { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--red); margin-top: 2px; }
+.scal .d.paused { background: #ece9e3; box-shadow: inset 0 0 0 1.5px transparent; color: #9a8c78; outline: 1.5px dashed #b9ac9a; outline-offset: -1.5px; }
+.legend { justify-content: flex-start; gap: 14px; }
+.legend span { gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 4px; }
+
+/* Apple Pay mark always reads left to right */
+.plogo { direction: ltr; }
+
+/* menu: swap rows */
+.alt .th img { width: 40px; height: 40px; }
+.alt .nm { line-height: 21px; }
+.alt .swb { height: 33px; padding: 0 12px; gap: 4px; }
+
+/* success meal card: label sits on the left like in Figma, plate 144px */
+#app .mealcard .lb { margin: 0; text-align: left; }
+#app .mealcard .pic img { width: 144px; height: 144px; filter: drop-shadow(0 8px 8px rgba(140,43,26,.2)); }
+
+/* tab bar: the active tab label is 14 Medium */
+#app nav.tabs > button.on { font-size: 14px; font-weight: 500; line-height: 21px; }
+
+/* home card: ETA pill (icon on the left of the text) */
+.today .pic .pl2 { height: 31px; padding: 0 10px; border-radius: 999px; font-weight: 500; gap: 6px; flex-direction: row-reverse; top: 12px; }
+.today .pic .pl2 .i { width: 14px; height: 14px; }
+.today .pic .pl1 { height: 28px; line-height: 28px; border-radius: 999px; box-shadow: inset 0 0 0 1px #fcddd1, 0 2px 6px rgba(140,43,26,.1); }
+
+/* delivery status stepper: four steps evenly spaced, centred on their dots */
+#app .status .st { width: 60px; margin: 0 -15px; }
+#app .status .st:first-child { margin-right: 0; }
+#app .status .st:last-child { margin-left: 0; }
+#app .status .st .c { margin-top: 5px; }
+#app .status .st.now .c { width: 34px; height: 34px; margin-top: 1px; box-shadow: 0 0 0 3px var(--pink); }
+#app .status .st > b { margin-top: 8px !important; font-size: 11px !important; font-weight: 400 !important; line-height: 17px !important; color: #6f6455 !important; }
+#app .status .st.now > b { margin-top: 4px !important; font-size: 12px !important; font-weight: 600 !important; line-height: 18px !important; color: #2e2a24 !important; }
+#app .status .st:last-child > b { color: #9a8c78 !important; }
+#app .status .st small { font-size: 10px; line-height: 15px; color: var(--mute); }
+#app .status .st.now small { color: var(--red); }
+
+/* buttons with an icon: icon sits left of the label (as in Figma) */
+.today .btn.line, .btn.line.ob, .ifoot .btn.line { flex-direction: row-reverse; }
+
+/* notifications ask: time label centred vertically */
+.npv em { align-self: center; margin-top: 0; font-size: 12px; }
+
+/* tracking: order row and courier card */
+.tcard hr { margin-top: 12px; }
+.orow { height: 23px; margin-top: 12px; }
+.trk .tcard.cour { padding: 0; }
+.crow { height: 72px; padding: 12px 16px; box-sizing: border-box; }
+.cour hr { margin: 12px 16px 0; }
+.nrow { padding: 12px 16px; margin-top: 12px; gap: 12px; }
+.nrow > .i { margin: 0 15px; }
+.nrow b { font-weight: 500; line-height: 21px; }
+
+/* rating: note box and "repeat" row */
+.rate .ta { margin-top: 23px; height: 92px; padding: 14px 16px; line-height: 23px; }
+.rrep { margin-top: 32px; gap: 10px; }
+.rrep b { line-height: 21px; }
+
+/* subscription: header row 40px tall at y 60, hint aligned right */
+.snav { height: 40px; margin-top: 15.5px; }
+.snav .h1 { line-height: 34px; }
+.snav .cbtn { width: 40px; height: 40px; }
+.subs .hint { justify-content: flex-start; }
+
+/* swap sheet */
+.sw-sh .sh-t { line-height: 29px; }
+#app .sw-sh .sh-s { margin-top: 2px; font-size: 14px; line-height: 23px; color: var(--ink-2); }
+.sw-sh .opts { gap: 8px; margin-top: 24px; }
+.sw-sh .btn { margin-top: 24px; }
+.opt { padding: 0 12px; }
+.opt .th img { width: 47px; height: 47px; }
+.opt .meta { gap: 6px; }
+.opt .meta i { display: none; }
+.opt .meta em { height: 24px; line-height: 24px; border-radius: 999px; }
+
+/* thanks: paragraph and streak card */
+.thx .txt .sub { margin-top: 16px; }
+.tcard2 { height: 64px; padding: 0 14px; }
+.tcard2 b { font-weight: 500; }
+
+/* address: map label pill */
+.addr .pin .tag { height: 37px; padding: 0 14px; border-radius: 999px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+
+/* invoices list */
+.invs .mh { margin: 16px 0 10px; font-weight: 500; line-height: 21px; }
+.invs .ig { padding: 0 16px; }
+.irow { position: relative; border-bottom: 0; }
+.irow + .irow { margin-top: 17px; }
+.irow + .irow::before { content: ''; position: absolute; top: -9px; left: 16px; right: -16px; height: 1px; background: #ece9e3; }
+.irow b { font-weight: 500; line-height: 21px; }
+.irow .end b { font-weight: 600; line-height: 24px; }
+.irow em { height: 24px; padding: 0 8px; font-size: 12px; font-weight: 400; }
+.invs .vat { margin-top: 8px; }
+.invs .vat.v2 { margin-top: 16px; }
+
+/* account: quick tiles are right-aligned like in Figma */
+.tile { height: 109px; padding: 12px; text-align: right; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.tile .ic { width: 36px; height: 36px; border-radius: 12px; margin: 0; }
+.tile b { margin-top: 0; font-weight: 500; }
+.tile span { display: block; }
+
+/* preferences: diet cards */
+.prf .diet { gap: 10px; }
+.prf .diet button { height: 119px; padding: 14px 12px 0; }
+.prf .diet b { line-height: 21px; font-weight: 500; }
+.prf .diet span:not(.ci) { display: block; line-height: 18px; }
+
+/* notification settings rows: 66px each */
+.nr { padding: 12px 0; box-sizing: border-box; }
+.nr b { line-height: 24px; }
+.nr span { margin-top: 0; }
+.nset .lb { line-height: 21px; }
+#app .nset .val span { font-size: 14px; font-weight: 500; line-height: 21px; }
+
+/* support FAQ */
+.sup .faq button { line-height: 21px; font-weight: 500; }
+#app .sup .faq.open .fa p { padding: 0 0 12px; margin-top: -6px; font-size: 14px; line-height: 23px; }
+
+/* swap rows: the meal name stays on one line */
+.alt .nm { white-space: nowrap; }
+.alt > .grow, .alt > div:not(.th) { min-width: 0; }
+.alts { grid-template-columns: minmax(0, 1fr); }
+
+/* browse banner: the exact Figma artwork; only the yellow sticker turns slowly like a wheel */
+.banner.fig { background: #E2552F; }
+.banner.fig .bimg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.banner.fig .burst { position: absolute; left: 91.37px; top: 9.99px; width: 116px; height: 115px; filter: drop-shadow(0 6px 6px rgba(77, 20, 5, .3)); }
+.banner.fig .burst svg { display: block; width: 100%; height: 100%; transform-origin: 57.94px 51.3px; animation: burstSpin 16s linear infinite; }
+@keyframes burstSpin { to { transform: rotate(360deg); } }
+.banner.fig .stxt { position: absolute; left: 119.74px; top: 28.88px; width: 59.33px; height: 65px; }
+.banner.fig .hit { position: absolute; left: 215px; top: 128px; width: 107px; height: 37px; border-radius: 999px; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.banner.fig .hit:active { background: rgba(0,0,0,.06); }
+@media (prefers-reduced-motion: reduce) { .banner.fig .burst svg { animation: none; } }
+
+/* payment marks: the exact logos from the Figma file (card frame included) */
+.plogo.pimg { background: none; display: block; width: 52px; height: 34px; box-shadow: none; border-radius: 0; flex: none; }
+
+/* renew: settings rows and the "upgrade" badge */
+.rnw .arow { margin-top: 14px; padding: 10px 0; min-height: 63px; box-sizing: border-box; }
+.rnw .prow { padding: 10px 0; height: 54px; box-sizing: border-box; }
+.rnw .up { height: 26px; padding: 0 10px; font-size: 12px; font-weight: 400; gap: 4px; }
+.rnw .up .i { width: 14px; height: 14px; }
+.prf .diet button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.prf .diet .ci { flex: none; }
+.prf .diet button.on .ci { transform: none; }
+.tile { justify-content: flex-start; }
+.tile .ic { flex: none; height: 36px; }
+#app .pays .lb { font-weight: 500; line-height: 21px; }
+#app .pays .apc .dfl { font-size: 12px; font-weight: 400; line-height: 18px; color: #1f7a4b; }
+#app .sw-sh .sh-s, #app .sheet .sh-s { font-size: 14px !important; line-height: 23px !important; color: #6f6455 !important; }
+
+/* small text styles from Figma that the generated sheet could not reach */
+#app .rnw .sv { height: 27px; padding: 0 10px; font-size: 14px; font-weight: 500; line-height: 21px; }
+#app .rnw .foot.rf .tot .l b { font-weight: 600; line-height: 29px; }
+#app .auth.dt .dnote b { font-weight: 500; line-height: 21px; }
+#app .sheet.ps-sh .pl { font-size: 12px; line-height: 18px; }
+#app .toast .grow b { font-size: 14px; font-weight: 500; line-height: 21px; }
+#app .toast .grow span { font-size: 12px; line-height: 18px; }
+#app .scal .sh b { font-weight: 600; }
+/* home card body spacing */
+.today .b { padding: 16px 16px 16px; }
+.today hr { margin: 16px 0 16px; }
+.scr.home .hsec:not(.mt):not(.mt2) { margin-top: 23px; }
+
+/* subscription card: "15" stays white like the rest of the line */
+#app .subcard .big .num { color: inherit !important; }
+
+/* support: call / chat cards */
+.sup .cc button { height: 63px; border-radius: 18px; padding: 0 12px; gap: 10px; }
+#app .sup .cc b { font-weight: 500; line-height: 21px; }
+.sup .cc .cl span { display: block; line-height: 18px; }
+.sup .cc .ch span { line-height: 18px; gap: 4px; }
+
+/* notification settings: the channel chips sit 10px under their row, with no line between */
+.ng > .nr:has(+ .nch) { border-bottom: 0; padding-bottom: 0; }
+.nset .nch { margin-top: 10px; padding: 0 0 12px; }
+.nset .nch .chip { height: 37px; padding: 0 16px; gap: 6px; font-weight: 500; }
+.sup .cc .ch span { color: #fff; }
+
+/* browse: the banner can be swiped, and turns by itself every 6.5 s (same artwork on each slide).
+   On every new slide the picture, sticker and text come in softly. */
+.bslider { margin: 0 24px; height: 184px; border-radius: 24px; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; background: transparent; overscroll-behavior-x: contain; }
+.bslider::-webkit-scrollbar { display: none; }
+.bslide { position: relative; flex: none; width: 100%; height: 100%; overflow: hidden; border-radius: 24px; scroll-snap-align: start; scroll-snap-stop: always; background: #E2552F; }
+.bslide img { position: absolute; display: block; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.bslide .bg { inset: 0; width: 100%; height: 100%; }
+.bslide .pl { left: -28px; top: 16px; width: 178px; height: 178px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px #fff, 6px 12px 24px rgba(77, 20, 5, .4); }
+.bslide .burst { position: absolute; left: 91.37px; top: 9.99px; width: 116px; height: 115px; filter: drop-shadow(0 6px 6px rgba(77, 20, 5, .3)); }
+.bslide .burst svg { display: block; width: 100%; height: 100%; transform-origin: 57.94px 51.3px; animation: burstSpin 16s linear infinite; }
+.bslide .stxt { left: 119.74px; top: 28.88px; width: 59.33px; height: 65px; }
+.bslide .tg { left: 241px; top: 19.5px; width: 81px; height: 26px; }
+.bslide .tt { left: 192.68px; top: 62.22px; width: 129.33px; height: 52.67px; }
+.bslide .ct { left: 215px; top: 127.5px; width: 107px; height: 37px; }
+.bslide .hit { position: absolute; left: 215px; top: 128px; width: 107px; height: 37px; border-radius: 999px; background: transparent; border: 0; padding: 0; cursor: pointer; }
+/* content waits hidden, then each piece arrives in turn */
+.bslide .pl, .bslide .burst, .bslide .stxt, .bslide .tg, .bslide .tt, .bslide .ct { opacity: 0; transition: opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+.bslide .pl { transform: translateX(-14px) rotate(-14deg) scale(.96); }
+.bslide .burst, .bslide .stxt { transform: scale(.7); }
+.bslide .tg, .bslide .tt, .bslide .ct { transform: translateY(8px); }
+.bslide.on .pl, .bslide.on .burst, .bslide.on .stxt, .bslide.on .tg, .bslide.on .tt, .bslide.on .ct { opacity: 1; transform: none; }
+.bslide.on .burst, .bslide.on .stxt { transition-delay: .08s; }
+.bslide.on .tg { transition-delay: .1s; } .bslide.on .tt { transition-delay: .16s; } .bslide.on .ct { transition-delay: .22s; }
+@keyframes burstSpin { to { transform: rotate(360deg); } }
+.bdots { direction: ltr; }
+.bdots i { transition: width .45s ease, background .45s ease; }
+@media (prefers-reduced-motion: reduce) { .bslide .burst svg { animation: none; } }
+
+/* browse: menu cards from the latest Figma design (picture, name + calories, small date tile) */
+.browse .hscroll { margin: 13px 0 0; padding: 0 24px; gap: 12px; }
+.browse .mcard { width: 156px; height: 160px; border-radius: 18px; }
+.browse .mcard .pic { height: 104px; }
+.browse .mcard .pic img { width: 83px; height: 83px; box-shadow: 0 8px 16px rgba(0,0,0,.2); }
+.browse .mcard .b { height: 56px; padding: 10px 12px 12px; display: flex; align-items: flex-start; gap: 5px; box-sizing: border-box; }
+.browse .mcard .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.browse .mcard .nm { font-size: 12px; font-weight: 500; line-height: 18px; }
+.browse .mcard .kcal { font-size: 10px; line-height: 15px; color: #9a8c78; gap: 3px; }
+.browse .mcard .kcal .i { width: 12px; height: 12px; }
+.browse .mcard .mt { flex: none; width: 30px; height: 33px; position: relative; }
+.browse .mcard .mt .dtile { position: absolute; left: 0; top: 0; width: 58px; height: 63px; border-radius: 11px; transform: scale(.52); transform-origin: 0 0; }
+.browse .mcard .mt .dtile small { line-height: 24px; font-size: 13px; }
+.browse .mcard .mt .dtile b { font-size: 19px; line-height: 22px; margin-top: 1px; }
+.browse .mcard .mt .dtile span { font-size: 10px; line-height: 12px; }
+
+.browse .hscroll { scroll-padding-inline: 24px; }
+.browse .mcard .pic { background: #fce6dd url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="156" height="104" viewBox="0 0 154 102.6" fill="none"><g stroke="%23F9BBA4" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.547425 12.2262C2.55718 5.56999 6.42082 5.0956 11.0435 10.803C15.6662 16.5104 19.5298 16.0361 22.6344 9.37984" stroke-width="2.56915"/><path d="M90.4209 16.6708L73.0426 23.3418M78.3963 11.3171L85.0672 28.6955" stroke-width="2.55952"/><path d="M57.1923 55.02C54.2643 50.9891 55.2534 48.5408 60.1598 47.6753C65.0661 46.8097 66.0553 44.3614 63.1272 40.3305" stroke-width="1.74274"/><path d="M79.9621 53.3321L72.7818 41.3822M82.3469 43.767L70.397 50.9472" stroke-width="1.91691"/><path d="M125.366 46.3153L116.003 39.0001M124.342 37.9762L117.027 47.3392" stroke-width="1.63376"/><path d="M6.46182 91.0432L-3.78676 106.237M-6.25955 93.516L8.9346 103.765" stroke-width="2.52003"/></g><path d="M78.4216 92.5424C79.7799 93.2344 81.3478 92.725 82.0399 91.3667C82.732 90.0084 82.2225 88.4405 80.8643 87.7484C79.506 87.0563 77.938 87.5658 77.2459 88.9241C76.5539 90.2824 77.0633 91.8503 78.4216 92.5424Z" fill="%23F9BBA4"/></svg>') 0 0 / 156px 104px no-repeat; }
+
+/* meal photos: square photos from the Figma file shown as circles; no endless spinning */
+img[src^="plate-"] { object-fit: cover; border-radius: 50%; }
+.today .pic img, .mealcard .pic img, .rph img { animation: none !important; }
+.mhero img { left: 50px; top: 15px; width: 290px; height: 290px; animation: spinIn .7s cubic-bezier(.2,.8,.2,1) both !important; box-shadow: 0 18px 40px rgba(77, 20, 5, .3); }

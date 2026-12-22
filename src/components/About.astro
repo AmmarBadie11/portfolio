@@ -2,29 +2,47 @@
 // About: an editorial sentence with little photos inside it (words light up as
 // you scroll), short story, numbers that count up, and the services as a list
 // whose picture follows the pointer. Dark, with film grain.
-const stats = [
+import { langOf } from '../i18n';
+const ar = langOf(Astro.url) === 'ar';
+const t = ar
+  ? { sec: 'نبذة عنّي', about: 'نبذة عنّي', what: 'ماذا أقدّم', story: 'مصمم UI UX ومطوّر واجهات من الطائف، السعودية. منذ أكثر من 8 سنوات أساعد شركات التطوير العقاري ومكاتب المحاماة والمتاجر الإلكترونية على تحويل أفكارها إلى مواقع واضحة وسريعة وسهلة الاستخدام.', sign: '— عمار بديع' }
+  : { sec: 'About', about: 'About me', what: 'What I do', story: 'UI/UX designer and front-end developer from Taif, Saudi Arabia. For more than 8 years I’ve helped real estate developers, law firms and online stores turn ideas into websites that are clear, fast and easy to use.', sign: '— Ammar Badie' };
+const stats = ar ? [
+  { n: '8+', l: 'سنوات خبرة' },
+  { n: '40+', l: 'موقع صمّمته' },
+  { n: '90%+', l: 'مشاريع بتصميم خاص' },
+] : [
   { n: '8+', l: 'Years of experience' },
   { n: '40+', l: 'Websites designed' },
   { n: '90%+', l: 'Custom-designed projects' },
 ];
 // the title, word by word; img = a little photo inside the sentence
-const head = [
+const words = (x: string) => x.split(' ').map(t => ({ t }));
+const head = ar ? [
+  ...words('أنا عمار. أصمّم'), { img: '/images/b-sketch.webp' },
+  ...words('واجهات يستمتع الناس باستخدامها، ثم أبنيها'), { img: '/images/b-code.webp' },
+  ...words('بنفسي، فما توافق عليه هو ما يُنشر بالضبط.'),
+] : [
   ...'I’m Ammar. I design'.split(' ').map(t => ({ t })),
   { img: '/images/b-sketch.webp' },
   ...'interfaces people enjoy, then build'.split(' ').map(t => ({ t })),
   { img: '/images/b-code.webp' },
   ...'them myself, so what you approve is exactly what goes live.'.split(' ').map(t => ({ t })),
 ];
-const services = [
+const services = ar ? [
+  { title: 'تصميم UI UX', text: 'رحلات مستخدم ومخططات أولية وشاشات نهائية تتنقّل بينها قبل كتابة أي كود.', tags: ['بحث', 'مخططات أولية', 'نماذج تفاعلية'], img: '/images/b-sketch.webp' },
+  { title: 'المواقع وصفحات الهبوط', text: 'برمجة خاصة أو ووردبريس، مواقع سريعة ومتجاوبة تحوّل الزوار إلى عملاء.', tags: ['تطوير واجهات', 'ووردبريس', 'صفحات هبوط'], img: '/images/b-web.webp' },
+  { title: 'إعادة التصميم والعناية', text: 'شكل حديث لموقعك القديم، ثم متابعة شهرية تبقيه سريعًا وآمنًا ومحدّثًا.', tags: ['إعادة تصميم', 'SEO', 'دعم'], img: '/images/b-redesign.webp' },
+] : [
   { title: 'UI/UX Design', text: 'User flows, wireframes and polished screens you can click through before any code.', tags: ['Research', 'Wireframes', 'Prototypes'], img: '/images/b-sketch.webp' },
   { title: 'Websites & Landing Pages', text: 'Custom-coded or WordPress, fast and responsive, built to turn visitors into clients.', tags: ['Front-end', 'WordPress', 'Landing pages'], img: '/images/b-web.webp' },
   { title: 'Redesign & Care', text: 'A modern look for a dated site, then kept fast, secure and updated every month.', tags: ['Redesign', 'SEO', 'Support'], img: '/images/b-redesign.webp' },
 ];
 ---
-<section class="ab" id="about" aria-label="About">
+<section class="ab" id="about" aria-label={t.sec}>
   <div class="grain" aria-hidden="true"></div>
   <div class="inner">
-    <p class="eyebrow" data-reveal><span></span>About me</p>
+    <p class="eyebrow" data-reveal><span></span>{t.about}</p>
 
     <h2 class="statement" data-reveal>
       {head.map(w => [w.img
@@ -34,8 +52,8 @@ const services = [
 
     <div class="row">
       <div class="story" data-reveal>
-        <p>UI/UX designer and front-end developer from Taif, Saudi Arabia. For more than 8 years I’ve helped real estate developers, law firms and online stores turn ideas into websites that are clear, fast and easy to use.</p>
-        <p class="sign">— Ammar Badie</p>
+        <p>{t.story}</p>
+        <p class="sign">{t.sign}</p>
       </div>
       <ul class="nums">
         {stats.map((s, i) => <li data-reveal style={`--d:${i * 90}ms`}><b data-count={parseInt(s.n)} data-suffix={s.n.replace(/[0-9]/g, '')}>{s.n}</b><span>{s.l}</span></li>)}
@@ -43,7 +61,7 @@ const services = [
     </div>
 
     <div class="services" id="services">
-      <p class="eyebrow" data-reveal><span></span>What I do</p>
+      <p class="eyebrow" data-reveal><span></span>{t.what}</p>
       <ol class="list">
         {services.map((s, i) => (
           <li class="item" data-img={s.img} data-reveal style={`--d:${i * 90}ms`}>
@@ -53,7 +71,7 @@ const services = [
               <p>{s.text}</p>
             </div>
             <ul class="tags">{s.tags.map(t => <li>{t}</li>)}</ul>
-            <img class="thumb" src={s.img} alt="" decoding="async" />
+            <img class="thumb" src={s.img} srcset={`${s.img.replace('.webp', '-sm.webp')} 288w, ${s.img} 1040w`} sizes="(max-width: 640px) 96px, 100vw" alt="" decoding="async" loading="lazy" />
             <svg class="arr" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </li>
         ))}
@@ -76,7 +94,7 @@ const services = [
 
   /* ---- the sentence with little photos in it ---- */
   .statement { margin: 0; font-size: clamp(34px, 5.4vw, 80px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; max-width: 1150px; }
-  .statement .w { color: rgba(244, 244, 245, .2); transition: color .35s ease; }
+  .statement .w { color: #3a3a3c; transition: color .35s ease; }
   .statement .w.lit { color: #f4f4f5; }
   .statement .pill { opacity: .35; transition: opacity .35s ease; }
   .statement .pill.lit { opacity: 1; }
@@ -97,7 +115,7 @@ const services = [
   .nums li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
   .nums li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .12); }
   .nums b { font-size: clamp(48px, 6vw, 92px); font-weight: 300; letter-spacing: -0.05em; line-height: 1; }
-  .nums span { color: #a1a1aa; font-size: 15px; text-align: right; }
+  .nums span { color: #a1a1aa; font-size: 15px; text-align: end; }
 
   /* ---- services list ---- */
   .services { position: relative; margin-top: clamp(72px, 8vw, 110px); }
@@ -137,6 +155,17 @@ const services = [
     .inner { padding: 88px 22px 80px; }
     .statement { font-size: clamp(30px, 8.6vw, 40px); line-height: 1.16; }
     .nums span { font-size: 13px; }
+    /* phones: a compact row per service, a small picture beside the text */
+    .services { margin-top: 64px; }
+    .item { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 16px; row-gap: 0; padding: 16px 0; align-items: start; }
+    .item + .item { border-top: 1px solid rgba(255, 255, 255, .08); }
+    .thumb { grid-column: 1; grid-row: 1 / span 3; width: 96px; height: 96px; aspect-ratio: auto; border-radius: 16px; margin: 0; }
+    .no { grid-column: 2; grid-row: 1; padding-top: 2px; font-size: 11.5px; }
+    .txt { grid-column: 2; grid-row: 2; margin-top: 6px; }
+    .item h3 { font-size: 20px; line-height: 1.25; }
+    .item .txt p { margin-top: 6px; font-size: 13.5px; line-height: 1.55; }
+    .tags { grid-column: 2; grid-row: 3; margin-top: 10px; gap: 6px; }
+    .tags li { font-size: 11.5px; padding: 4px 10px; }
   }
   @media (prefers-reduced-motion: reduce) { .pill img { animation: none; } .statement .w { color: #f4f4f5; } }
 </style>
@@ -166,13 +195,13 @@ const services = [
     if (!e.isIntersecting) return; io.unobserve(e.target);
     const el = e.target as HTMLElement, to = +el.dataset.count!, suf = el.dataset.suffix || '';
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t0 = performance.now(), dur = 1600;
+    const t0 = performance.now() + 250, dur = 2600;   // a short pause, then a slower count
     const step = (t: number) => {
-      const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      const k = Math.max(0, Math.min(1, (t - t0) / dur)), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
       el.textContent = v + suf; if (k < 1) requestAnimationFrame(step);
     };
     el.textContent = '0' + suf; requestAnimationFrame(step);
-  }), { threshold: 0.6 });
+  }), { threshold: 1, rootMargin: '0px 0px -18% 0px' });   // starts once the number is well inside the screen
   document.querySelectorAll<HTMLElement>('.ab [data-count]').forEach(el => io.observe(el));
 
   // computers: the service picture follows the pointer over the list
@@ -180,6 +209,7 @@ const services = [
   const flImg = fl?.querySelector('img') as HTMLImageElement;
   if (fl && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll<HTMLElement>('.ab .item').forEach(it => { const im = new Image(); im.src = it.dataset.img!; im.decode?.().catch(() => {}); });
+    const side = document.documentElement.dir === 'rtl' ? -170 : 170;
     let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
     const loop = () => {
       cx += (x - cx) * 0.16; cy += (y - cy) * 0.16;
@@ -188,11 +218,11 @@ const services = [
     };
     document.querySelectorAll<HTMLElement>('.ab .item').forEach(it => {
       it.addEventListener('pointerenter', e => {
-        flImg.src = it.dataset.img!; x = e.clientX + 170; y = e.clientY;
+        flImg.src = it.dataset.img!; x = e.clientX + side; y = e.clientY;
         if (!fl.classList.contains('on')) { cx = x; cy = y; }
         fl.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop);
       });
-      it.addEventListener('pointermove', e => { x = e.clientX + 170; y = e.clientY; });
+      it.addEventListener('pointermove', e => { x = e.clientX + side; y = e.clientY; });
       it.addEventListener('pointerleave', () => fl.classList.remove('on'));
     });
   }

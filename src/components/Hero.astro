@@ -1,170 +1,330 @@
 ---
-// Hero section: centered intro over two rolling walls of work.
+import site from '../data/site.json';
+// Hero: the intro next to a phone running the Baqsha app (side by side on
+// computers, stacked on phones).
+import { langOf, link } from '../i18n';
+const lang = langOf(Astro.url), ar = lang === 'ar';
+const cv = (ar && (site as any).cv_ar) || site.cv;
+const t = ar ? {
+  name: 'عمار بديع', title: ['أصمّم الفكرة', 'وأحوّلها إلى منتج حقيقي'], mobileTitle: ['أصمّم الفكرة', 'وأحوّلها إلى', 'منتج حقيقي'],
+  since: 'أصمّم منذ 2018',
+  intro: 'مصمم UI UX بخبرة سنوات في تصميم المواقع وتطويرها. أحوّل التصميم إلى نموذج حيّ تجرّبه بنفسك قبل أن يُبنى.',
+  work: 'شاهد أعمالي', cv: 'تحميل السيرة الذاتية', aria: 'مقدمة', app: 'تطبيق بقشة، نموذج تفاعلي', frame: 'تطبيق بقشة لاشتراك الوجبات، نموذج تفاعلي',
+  note: ['صمّمته وبنيته بنفسي', 'جرّبه، اضغط عليه!'], capName: 'بقشة', cap: '، تطبيق لاشتراك الوجبات. صمّمته في Figma وبنيته بالكود. تنقّل فيه بنفسك.', again: 'ابدأ من جديد',
+} : {
+  name: 'Ammar Badie', title: ['I Design It', '& Bring It To Life!'], mobileTitle: ['I Design It', '& Bring It', 'To Life!'],
+  since: 'Designing since 2018',
+  intro: "I'm a UI/UX designer with years of web design & development experience. I bring your design to life, so you can try it before it's built.",
+  work: 'View my work', cv: 'Download CV', aria: 'Introduction', app: 'Baqsha app, live demo', frame: 'Baqsha meal subscription app, interactive demo',
+  note: ['I designed & built this.', 'Go on, tap it!'], capName: 'Baqsha', cap: ', a meal subscription app. Designed in Figma, built in code. Go ahead, tap around.', again: 'Start again',
+};
 const {
-  name = 'Ammar Badie',
-  title = ['I Design It', '& Bring It To Life!'],
-  mobileTitle = ['I Design It', '& Bring It', 'To Life!'],   // phones: 3 short lines
-  since = 'Designing since 2015',
-  intro = "I'm a UI/UX designer with years of web design & development experience. I bring your design to life, so you can try it before it's built.",
-  primary = { label: 'View my work', href: '#work' },
-  secondary = { label: 'Download CV', href: '#cv' },
+  name = t.name,
+  title = t.title,
+  mobileTitle = t.mobileTitle,   // phones: 3 short lines
+  since = t.since,
+  intro = t.intro,
+  primary = { label: t.work, href: '#work' },
+  secondary = { label: t.cv, href: cv || '#contact' },
   photo = null,
 } = Astro.props;
 ---
-<section class="hero" id="hero" aria-label="Introduction">
-  <canvas class="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-fade" aria-hidden="true"></div>
-  <!-- phones: an empty glass ring that drifts against the phone's tilt and pushes the walls, like the mouse does on a computer -->
-  <!-- temporary (phones): pick the hero motion to compare -->
-  <div class="mode-sw" role="group" aria-label="Hero motion"><button type="button" data-mode="spark">Sparks</button><button type="button" data-mode="roll">Walls</button></div>
-  <div class="ring-hit" aria-hidden="true"><div class="ring" data-glass="ring"></div></div>
-
-  <div class="intro">
-    <p class="status"><i></i>Available for work</p>
-    <h1 aria-label={`${title[0]} ${title[1]}`}><span class="dl">{title[0]}</span> <span class="dl">{title[1]}</span>{mobileTitle.map(l => <span class="ml" aria-hidden="true">{l}</span>)}</h1>
-    <p class="intro-text">{intro}</p>
-    <div class="cta">
-      <a class="btn primary lg-light" data-glass="button" href={primary.href}>{primary.label}</a>
-      <a class="btn ghost" data-glass="button" href={secondary.href}>{secondary.label}
-        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+<section class="hero" id="hero" aria-label={t.aria}>
+  <div class="hero-bg" aria-hidden="true"><span class="grid"><i></i></span><span class="beam"></span><span class="beam b2"></span><span class="grain"></span></div>
+  <div class="hero-in">
+    <div class="intro">
+      <!-- a glass sign hanging from a nail on two elastic cords: it sways by itself and can be
+           grabbed and pulled; its lower edge sits over the title so the glass bends it -->
+      <div class="hang">
+        <svg class="cords" aria-hidden="true"><path d="" /><path d="" /></svg>
+        <span class="nail" aria-hidden="true"></span>
+        <p class="status" data-glass="nav" data-glass-bezel="0.5" data-glass-depth="1" data-glass-single>{ar
+          ? <Fragment><span class="l1"><span class="tube">متا<span class="bad">ح</span> حاليًا</span></span><span class="l2"><span class="tube t2">للعمل <span class="bad b2">معك</span></span></span></Fragment>
+          : <Fragment><span class="l1"><span class="tube">Avai<span class="bad">l</span>able</span></span><span class="l2"><span class="tube t2">for wo<span class="bad b2">r</span>k</span></span></Fragment>}</p>
+      </div>
+      <h1 aria-label={`${title[0]} ${title[1]}`}>{mobileTitle.map(l => <span aria-hidden="true">{l}</span>)}</h1>
+      <p class="intro-text">{intro}</p>
+      <div class="cta">
+        <a class="btn primary lg-light" data-glass="button" href={primary.href}>{primary.label}</a>
+        <a class="btn ghost" data-glass="button" href={secondary.href} {...(cv ? { download: 'Ammar-Badie-CV.pdf', target: '_blank' } : {})}>{secondary.label}
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <p class="since">{since}</p>
     </div>
-    <p class="since">{since}</p>
+
+    <!-- live demo: the Baqsha app, designed in Figma and built in code, running inside a phone -->
+    <div class="hero-app" id="live-app" aria-label={t.app} role="group">
+      <!-- a handwritten note pointing at the phone -->
+      <div class="note" aria-hidden="true">
+        <span>{t.note[0]}<br />{t.note[1]}</span>
+        <svg class="arrow" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 10c30-4 62 6 80 30 8 11 12 22 14 34" />
+          <path d="M88 64l12 12 9-15" />
+        </svg>
+      </div>
+      <div class="ha-phone">
+        <div class="ha-dev">
+          <div class="ha-screen">
+            <iframe src="/baqsha/app.html?embed" title={t.frame}></iframe>
+            <!-- a see-through cover over the app: scrolling over it always moves the page;
+                 a tap goes straight into the app and unlocks it for a few seconds -->
+            <div class="shield" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="ha-cap"><b>{t.capName}</b>{t.cap}</p>
+      <button class="ha-restart" type="button">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {t.again}
+      </button>
+    </div>
   </div>
 </section>
 
 <style>
-  .hero {
-    position: relative;
-    height: 100svh;
-    min-height: 600px;
-    overflow: hidden;
-    isolation: isolate;
-    display: grid;
-    place-items: center;
+  .hero { position: relative; isolation: isolate; min-height: 100svh; display: grid; align-items: center; overflow: clip; }
+  /* background: a soft spotlight falling from the top, with film grain */
+  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .beam {
+    position: absolute; left: 50%; top: -14%; width: min(2000px, 170vw); height: 125%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse 40% 75% at 50% 0, rgba(214, 220, 255, .17), rgba(214, 220, 255, .06) 50%, transparent 78%);
   }
-  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
+  /* a narrower, brighter core inside the wide light */
+  .beam.b2 {
+    width: min(900px, 80vw); height: 100%; top: -10%;
+    background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(240, 242, 255, .34), rgba(240, 242, 255, .1) 48%, transparent 76%);
+  }
+  /* grain: a small ready-made tile of light specks (no blend mode, no live noise filter:
+     those made the browser redraw the whole hero on every scroll frame) */
+  .grain { position: absolute; inset: 0; opacity: .07; background: url('/images/grain.webp') 0 0 / 200px 200px; }
+  /* while the page is scrolling, the moving grid waits, so scrolling stays smooth */
+  .hero.scrolling .grid i { animation-play-state: paused; }
+  /* the light fades out before the next section */
+  .hero-bg::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(transparent, var(--bg, #0b0b0d)); }
+  @media (max-width: 640px) {
+    .beam { width: 220vw; height: 70%; top: -10%; }
+    .beam.b2 { width: 120vw; height: 50%; }
+  }
+  /* a grid of thin lines (like the clients section) drifting slowly.
+     The fade (mask) sits on a still frame and only the lines inside it move,
+     so the fade never jumps and the moving layer stays small. */
+  .grid {
+    position: absolute; left: 12%; top: 0; width: 76%; height: 82%; overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 42%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 42%, #000 25%, transparent 100%);
+  }
+  .grid i {
+    position: absolute; left: -44px; top: -44px; right: 0; bottom: 0;
+    background:
+      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 44px 44px;
+    animation: grid-drift 7s linear infinite;
+  }
+  @keyframes grid-drift { to { transform: translate3d(44px, 44px, 0); } }
+  @media (prefers-reduced-motion: reduce) { .grid i { animation: none; } }
 
-  /* temporary switch between the two phone motions */
-  .mode-sw { display: none; }
-  @media (pointer: coarse) {
-    .mode-sw {
-      display: flex; gap: 3px; padding: 3px; position: absolute; left: 50%; bottom: 18px; z-index: 4; transform: translateX(-50%);
-      border-radius: 999px; background: rgba(20, 20, 24, .8); border: 1px solid rgba(255, 255, 255, .14);
-    }
-    .mode-sw button { border: 0; padding: 8px 14px; border-radius: 999px; background: none; color: #d4d4d8; font: 600 12.5px/1 var(--sans); }
-    .mode-sw button.on { background: #fff; color: #0b0b0d; }
+  /* computers: text on the left, the phone on the right */
+  .hero-in {
+    width: 100%; max-width: 1240px; margin: 0 auto;
+    padding: 120px clamp(24px, 5vw, 56px) 64px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(40px, 5vw, 80px);
   }
-  /* a solid glass disc that can be grabbed and thrown (phones and computers) */
-  .ring-hit {
-    display: grid; place-items: center;
-    position: absolute; left: 50%; top: 50%; z-index: 3;
-    width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%;
-    touch-action: none; cursor: grab; will-change: transform;
-    -webkit-user-select: none; user-select: none;
-  }
-  .ring-hit.held { cursor: grabbing; }
-  .ring {
-    width: 104px; height: 104px; border-radius: 50%; pointer-events: none;
-    --lg-tint: rgba(255, 255, 255, 0.02);
-    transition: transform .35s cubic-bezier(.2, .9, .3, 1.25);
-  }
-  .ring-hit.held .ring { transform: scale(1.08); }
-  /* phones: a little smaller, with a bigger area around it to catch the finger */
-  @media (pointer: coarse) {
-    .ring-hit { width: 112px; height: 112px; margin: -56px 0 0 -56px; }
-    .ring { width: 76px; height: 76px; }
-  }
+  .intro { max-width: 640px; }
 
-  /* the walls melt into the background toward the middle */
-  .hero-fade {
-    position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: none;
+  /* "Available for work": a glass sign hanging from a nail on two elastic cords.
+     Its bottom edge overlaps the title a little, so the glass bends the letters under it.
+     The swinging and dragging come from hang-sign.js (real spring physics). */
+  .hang { position: relative; z-index: 2; display: inline-block; vertical-align: top; padding-top: 26px; margin: 0 0 -27px; }
+  .cords { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .cords path { fill: none; stroke: rgba(244, 244, 245, .55); stroke-width: 1.3; stroke-linecap: round; }
+  .nail {
+    position: absolute; z-index: 3; left: 50%; top: -1px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #a1a1aa 60%, #52525b);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .5); pointer-events: none;
   }
-  .hero[data-layout='portrait'] .hero-fade {
-    background: none;
-  }
-
-  .intro { text-align: center; padding: 0 24px; max-width: 860px; }
-
-  /* plain line with a small green dot: information, not a button */
   .status {
-    display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
-    font: 12.5px/1.4 var(--mono); letter-spacing: .02em; color: #a1a1aa;
+    display: grid; justify-items: center; gap: 3px; margin: 0;
+    padding: 9px 16px 10px; border-radius: 15px;
+    text-transform: uppercase; text-align: center; color: #f4f4f5;
+    --lg-tint: rgba(255, 255, 255, .025);
+    transform-origin: 50% 50%; will-change: transform; transition: background .25s ease;   /* no lag: the board moves exactly with its cords */
+    touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
   }
-  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(52, 211, 153, .14); }
+  .status.grab { cursor: grabbing; }
+  /* both lines the same width: the script sizes the second line to match the first */
+  .status .l1 { font: 600 11px/1.4 var(--sans); letter-spacing: .24em; margin-right: -.24em; }
+  .status .l2 { font: 700 14px/1.25 var(--sans); letter-spacing: .08em; margin-right: -.08em; white-space: nowrap; }
+  /* white text glowing like a bulb that is going bad: steady most of the time,
+     then a few quick flickers; one letter on each line misbehaves a little more */
+  .tube { color: #fff; text-shadow: 0 0 4px rgba(255, 255, 255, .55), 0 0 12px rgba(255, 255, 255, .28); animation: bulb 7s linear infinite; }
+  .tube.t2 { animation-duration: 9.5s; animation-delay: -3.2s; }
+  .bad { animation: bulb-bad 4.3s linear infinite; }
+  .bad.b2 { animation-duration: 6.1s; animation-delay: -1.7s; }
+  @keyframes bulb {
+    0%, 41%, 43.5%, 45%, 47%, 78%, 79.5%, 100% { opacity: 1; }
+    42%, 44% { opacity: .22; }
+    46% { opacity: .5; }
+    78.8% { opacity: .3; }
+  }
+  @keyframes bulb-bad {
+    0%, 12%, 14%, 15.5%, 61%, 66%, 68%, 100% { opacity: 1; }
+    13%, 15% { opacity: .15; }
+    62%, 65% { opacity: .18; }
+    67% { opacity: .6; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tube, .bad { animation: none; } }
+  h1 { position: relative; z-index: 1; }
 
-  h1 {
-    margin: 0;
-    font-weight: 650;
-    font-size: clamp(40px, 6vw, 86px);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-    color: #f4f4f5;
-  }
-  h1 span { display: block; text-wrap: balance; }
-  h1 .ml { display: none; }
-  h1 b { font-weight: inherit; }
-  @media (min-width: 720px) { h1 span { white-space: nowrap; } }
+  h1 { margin: 0; font-weight: 650; font-size: clamp(50px, 6.9vw, 108px); line-height: 1.08; letter-spacing: -0.035em; color: #f4f4f5; }
+  h1 span { display: block; white-space: nowrap; }
 
-  .intro-text {
-    margin: 22px auto 0; max-width: 560px;
-    font-size: 17px; line-height: 1.6; color: #a1a1aa; text-wrap: pretty;
-  }
-  .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    height: 46px; padding: 0 22px; border-radius: 999px;
-    font-size: 15px; font-weight: 500;
-  }
+  .intro-text { margin: 22px 0 0; max-width: 500px; font-size: 17px; line-height: 1.6; color: #a1a1aa; text-wrap: pretty; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 500; }
   .primary { color: #0b0b0d; }
-  .ghost { color: var(--ink); --lg-tint: rgba(255,255,255,.03); }
+  .ghost { color: var(--ink); --lg-tint: rgba(255,255,255,.03); --lg-tint-lite: rgba(255,255,255,.05); }
   .ghost:hover { --lg-tint: rgba(255,255,255,.1); }
   .btn:focus-visible { outline: 2px solid #8b7bff; outline-offset: 3px; }
-
   .since { margin: 18px 0 0; font: 12px/1.4 var(--mono); color: var(--mute); }
 
-  /* phones: keep the text inside the free middle space */
-  .hero[data-layout='portrait'] .intro { padding: 0; max-width: 64vw; }
-  @media (max-width: 640px) {
-    .status { margin-bottom: 14px; font-size: 12px; }
-    .intro-text { margin-top: 16px; font-size: 14.5px; line-height: 1.55; }
-    h1 { font-size: clamp(38px, 13vw, 58px); line-height: 1.1; letter-spacing: -0.04em; }
-    h1 .dl { display: none; }
-    h1 .ml { display: block; }
-    .cta { flex-direction: column; align-items: center; gap: 10px; margin-top: 24px; }
-    .btn { height: 44px; width: min(220px, 64vw); justify-content: center; padding: 0 18px; font-size: 14px; }
-    .since { margin-top: 16px; }
+  /* ---- live app demo in a phone ---- */
+  .hero-app { --s: .74; display: grid; justify-items: center; }
+  @media (max-height: 860px) { .hero-app { --s: .68; } }
+  @media (max-height: 780px) { .hero-app { --s: .6; } }
+  .hero-app { position: relative; }
+  .ha-phone { position: relative; z-index: 0; width: calc(414px * var(--s)); height: calc(868px * var(--s)); }
+  @font-face { font-family: 'Caveat'; src: url('/fonts/caveat-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  .note {
+    position: absolute; z-index: 3; inset-inline-end: calc(100% - 6px); top: 7%;
+    display: flex; flex-direction: column; align-items: flex-end;
+    color: #e4e4e7; font: 600 26px/1.15 'Caveat', 'Comic Sans MS', cursive; white-space: nowrap;
+    transform: rotate(-7deg); pointer-events: none;
   }
+  .note span { margin-inline-end: 54px; text-align: center; }
+  .note .arrow { width: 92px; height: 70px; margin-top: 2px; color: #a1a1aa; }
+  .ha-dev {
+    width: 414px; height: 868px; padding: 12px; border-radius: 60px;
+    transform: scale(var(--s)); transform-origin: 0 0;
+    background: linear-gradient(160deg, #2a2a30, #141417 40%, #1d1d22);
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255, 255, 255, .14),
+      inset 0 0 0 6px #0b0b0d;
+  }
+  /* the phone's drop shadow and soft purple glow, drawn as plain gradients:
+     a 120px blurred shadow is very slow for the browser to draw, which left parts
+     of the hero blank or black for a moment when scrolling back up fast */
+  .ha-phone::before, .ha-phone::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
+  .ha-phone::before { inset: -18% -40%; background: radial-gradient(closest-side, rgba(124, 92, 255, .13), rgba(124, 92, 255, .05) 55%, transparent); }
+  .ha-phone::after { left: -12%; right: -12%; top: 12%; bottom: -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, .25) 60%, transparent); }
+  .ha-screen { width: 390px; height: 844px; border-radius: 48px; overflow: hidden; background: #f6f5f2; }
+  .ha-screen { position: relative; }
+  .ha-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .shield { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+  .shield.off { pointer-events: none; }
+  .ha-cap { margin: 22px 0 0; max-width: 320px; text-align: center; font-size: 14px; line-height: 1.6; color: #a1a1aa; text-wrap: pretty; }
+  .ha-cap b { color: var(--ink); font-weight: 600; }
+  .ha-restart {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+    height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04);
+    color: #d4d4d8; font: 500 13.5px/1 var(--sans);
+  }
+  .ha-restart:hover { background: rgba(255, 255, 255, .09); }
+  .ha-restart:focus-visible { outline: 2px solid #8b7bff; outline-offset: 3px; }
+
+  /* tablets and phones: stacked and centred, the phone under the text */
+  @media (max-width: 900px) {
+    .hero-in { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 44px; padding-top: 128px; }
+    .intro { max-width: 600px; }
+    .intro-text { margin-left: auto; margin-right: auto; }
+    .cta { justify-content: center; }
+    .hero-app { --s: .74; margin-top: 64px; }
+    .note { right: auto; left: 50%; top: -78px; transform: translateX(-4%) rotate(-5deg); align-items: flex-start; font-size: 23px; }
+    .note span { margin: 0; }
+    .note .arrow { position: absolute; left: -64px; top: 4px; width: 62px; height: 66px; transform: scaleX(-1) rotate(8deg); }
+  }
+  @media (max-width: 640px) {
+    .hero-in { padding: 116px 20px 64px; gap: 40px; }
+    .hang { display: block; width: fit-content; margin-bottom: -24px; }
+    .status { padding: 8px 14px 9px; border-radius: 14px; }
+    .status .l1 { font-size: 10.5px; }
+    h1 { font-size: clamp(42px, 14.5vw, 66px); line-height: 1.1; letter-spacing: -0.04em; }
+    .intro-text { margin-top: 16px; max-width: 310px; font-size: 14.5px; line-height: 1.6; text-wrap: balance; }
+    .cta { flex-wrap: nowrap; justify-content: center; margin-top: 24px; }
+    .btn { height: 44px; justify-content: center; padding: 0 18px; font-size: 14px; white-space: nowrap; }
+    .grid { left: 0; width: 100%; height: 62%; -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 45%, #000 25%, transparent 100%); mask-image: radial-gradient(ellipse 60% 50% at 50% 45%, #000 25%, transparent 100%); }
+    .since { margin-top: 16px; }
+    .hero-app { --s: .74; }
+  }
+  @media (max-width: 380px) { .hero-app { --s: .68; } }
 </style>
 
 <script>
-  import * as THREE from 'three';
-  import { createRollingHero } from '../scripts/rolling-hero.js';
+  import { hangSign } from '../scripts/hang-sign.js';
+  hangSign(document.querySelector('.hero .hang') as HTMLElement);
+  // "Start again" under the phone sends the demo back to its first screen
+  const live = document.getElementById('live-app');
+  // ---- The phone never takes the page's scroll ----
+  // The Baqsha app is a whole page inside the phone. Before, scrolling over it was caught
+  // by the app and the site stopped. Now a see-through cover sits on the app:
+  //  - scrolling (wheel, trackpad, finger) over the phone always moves the site, smoothly;
+  //  - a tap/click is passed straight into the app (it works on the first tap), and the
+  //    app is then "unlocked" so you can tap and scroll inside it;
+  //  - it locks again by itself: when the mouse leaves the phone, when the page scrolls,
+  //    or after 4 seconds without touching the app.
+  const hero = document.getElementById('hero')!;
+  const frame = live?.querySelector('iframe') as HTMLIFrameElement | null;
+  const shield = live?.querySelector('.shield') as HTMLElement | null;
+  let lastUse = 0, lockTimer = 0;
+  const lock = () => { shield?.classList.remove('off'); clearTimeout(lockTimer); };
+  const keepOpen = () => {
+    lastUse = performance.now(); clearTimeout(lockTimer);
+    lockTimer = window.setTimeout(lock, 4000);
+  };
+  const unlock = () => { shield?.classList.add('off'); keepOpen(); };
+  const appDoc = () => { try { return frame?.contentDocument || null; } catch { return null; } };
 
-  // the wall of work: real mockups, shown whole at their own shape
-  const WORK = Array.from({ length: 14 }, (_, i) => 'w' + (i + 1)).map(n => `/images/work/${n}.webp`);
-  const root = document.getElementById('hero')!;
-  const load = (src: string) => new Promise<HTMLImageElement | null>(res => {
-    const im = new Image(); im.decoding = 'async';
-    im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
-  });
-  Promise.all(WORK.map(load)).then(list => {
-    const items = list.filter(Boolean).map(im => ({ title: '', canvas: im as HTMLImageElement }));
-    if (!items.length) return;
-    const hero = createRollingHero(THREE, { root, canvas: root.querySelector('.hero-canvas'), items });
-    (window as any).__hero = hero;
-    // phones: try the "sparks" style (works pop out of the ring) next to the rolling walls
-    const sw = root.querySelector('.mode-sw') as HTMLElement;
-    if (sw && matchMedia('(pointer: coarse)').matches) {
-      const set = (m: string) => {
-        hero.setMode(m);
-        sw.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
-        try { localStorage.setItem('heroMode', m); } catch {}
-      };
-      sw.addEventListener('click', e => { const b = (e.target as HTMLElement).closest('button'); if (b) set(b.dataset.mode!); });
-      let m = 'spark'; try { m = localStorage.getItem('heroMode') || 'spark'; } catch {}
-      set(m);
+  if (frame && shield) {
+    shield.addEventListener('click', e => {
+      const d = appDoc(), w = frame.contentWindow as any;
+      unlock();
+      if (!d || !w) return;
+      // pass the tap to whatever is under it inside the app
+      const r = frame.getBoundingClientRect(), k = r.width / frame.offsetWidth;
+      const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+      const t = d.elementFromPoint(x, y);
+      if (t) t.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y, view: w }));
+    });
+    live!.querySelector('.ha-phone')!.addEventListener('pointerleave', e => { if ((e as PointerEvent).pointerType === 'mouse') lock(); });
+    const hook = () => {
+      const d = appDoc(); if (!d || (d as any).__hooked) return; (d as any).__hooked = true;
+      // using the app keeps it unlocked
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => d.addEventListener(ev, keepOpen, { passive: true, capture: true }));
+      // the app's own animations pause while the site scrolls or when the phone is off screen
+      const st = d.createElement('style');
+      st.textContent = 'html.ps *,html.ps *::before,html.ps *::after{animation-play-state:paused!important}';
+      d.head.append(st);
+    };
+    frame.addEventListener('load', hook);
+    if (appDoc()?.readyState === 'complete') hook();
+  }
+  const pauseApp = (on: boolean) => appDoc()?.documentElement?.classList.toggle('ps', on);
+
+  // the page counts as "scrolling" until it has been still for a moment:
+  // meanwhile the grid, the sign and the app's animations wait, and the phone locks
+  let idle = 0, scrolling = false, heroOn = true;
+  addEventListener('scroll', () => {
+    if (!scrolling) {
+      scrolling = true; hero.classList.add('scrolling'); pauseApp(true);
+      if (performance.now() - lastUse > 300) lock();
     }
+    clearTimeout(idle);
+    idle = window.setTimeout(() => { scrolling = false; hero.classList.remove('scrolling'); if (heroOn) pauseApp(false); }, 200);
+  }, { passive: true });
+  new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; pauseApp(!heroOn || scrolling); }).observe(frame || hero);
+  live?.querySelector('.ha-restart')?.addEventListener('click', () => {
+    live.querySelector('iframe')?.contentWindow?.postMessage('baqsha:restart', '*');
   });
 </script>

@@ -1,10 +1,21 @@
 ---
 import '../styles/global.css';
 import '../styles/glass.css';
-const { title = 'Ammar Badie — UI/UX Designer & Front-End Developer', description = 'Portfolio of Ammar Badie, UI/UX designer and front-end developer designing and building websites and product interfaces since 2015.' } = Astro.props;
+import '../styles/rtl.css';
+import { langOf, twins } from '../i18n';
+const lang = langOf(Astro.url), ar = lang === 'ar';
+const {
+  title = ar ? 'عمار بديع | مصمم UI UX ومطوّر واجهات' : 'Ammar Badie — UI/UX Designer & Front-End Developer',
+  description = ar
+    ? 'معرض أعمال عمار بديع، مصمم UI UX ومطوّر واجهات يصمم ويبني المواقع والتطبيقات منذ 2018.'
+    : 'Portfolio of Ammar Badie, UI/UX designer and front-end developer designing and building websites and product interfaces since 2018.',
+} = Astro.props;
+const tw = twins(Astro.url);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const og = abs(ar ? '/images/og-ar.jpg' : '/images/og.jpg');
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,20 +23,49 @@ const { title = 'Ammar Badie — UI/UX Designer & Front-End Developer', descript
     <meta name="claude:search" content="A dark one-page portfolio for a UI/UX designer and front-end developer, styled with iOS-like Liquid Glass. A fixed glass navbar and glass buttons bend whatever passes beneath them. Sections: a rolling 3D wall hero, a project carousel whose sides are magnified through a glass lens, an editorial about section with count-up numbers and a services list, client logos sliding under a glass capsule, and a contact panel." />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0b0d" />
+    <!-- the picture and text shown when the link is shared (WhatsApp, LinkedIn, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={ar ? 'عمار بديع' : 'Ammar Badie'} />
+    <meta property="og:locale" content={ar ? 'ar_SA' : 'en_US'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(tw[lang])} />
+    <link rel="canonical" href={abs(tw[lang])} />
+    <link rel="alternate" hreflang="en" href={abs(tw.en)} />
+    <link rel="alternate" hreflang="ar" href={abs(tw.ar)} />
+    <link rel="alternate" hreflang="x-default" href={abs(tw.en)} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og} />
     <script is:inline>document.documentElement.classList.add('rv-on')</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+    {ar ? (
+      <Fragment>
+        <link rel="preload" href="/fonts/zain-mob.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/alyamama-ar.woff2" as="font" type="font/woff2" crossorigin />
+      </Fragment>
+    ) : (
+      <Fragment>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+      </Fragment>
+    )}
   </head>
   <body>
     <slot />
     <script>
       import { initLiquidGlass } from '../scripts/liquid-glass.js';
       initLiquidGlass();
-      // sections: things marked data-reveal fade up softly the first time they come into view
+      // once the page itself is ready, quietly fetch and decode the pictures further down,
+      // so nothing is still loading when you scroll to it
+      const warm = () => document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; i.decode?.().catch(() => {}); });
+      if (document.readyState === 'complete') setTimeout(warm, 200); else addEventListener('load', () => setTimeout(warm, 200));
+      // sections: things marked data-reveal fade up softly just before they come into view
       const rv = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
-      }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      }), { rootMargin: '0px 0px 12% 0px', threshold: 0 });
       document.querySelectorAll('[data-reveal]').forEach(el => rv.observe(el));
     </script>
   </body>

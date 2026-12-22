@@ -1,0 +1,351 @@
+---
+// One project. Built so a recruiter gets the story in 2–3 minutes:
+// at a glance → the problem → how I thought → what I designed and why → the result.
+// Every section only shows when the project has content for it.
+import { getCollection } from 'astro:content';
+import { langOf, link, localize, categories } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import GlassNav from '../../../components/GlassNav.astro';
+import Contact from '../../../components/Contact.astro';
+import Spotlight from '../../../components/Spotlight.astro';
+import WhatsAppFloat from '../../../components/WhatsAppFloat.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('projects', p => !p.data.draft);
+  return all.flatMap(p => [undefined, 'ar'].map(lang => ({ params: { lang, slug: p.id }, props: { p } })));
+}
+const { p } = Astro.props;
+const lang = langOf(Astro.url), ar = lang === 'ar';
+const d = localize(p.data, lang);
+const t = ar ? {
+  by: 'عمار بديع', role: 'الدور', platform: 'المنصة', year: 'السنة', tools: 'الأدوات', back: 'كل المشاريع', be: 'دراسة الحالة كاملة', proto: 'جرّب النموذج', live: 'زيارة الموقع', cover: 'الغلاف',
+  glance: 'نظرة سريعة', problem: 'المشكلة', did: 'ماذا قدّمت', result: 'النتيجة', how: 'كيف تعاملت معها', insight: 'أهم ملاحظة', designed: 'ماذا صمّمت، ولماذا', what: 'ماذا', why: 'لماذا', final: 'التصميم النهائي', enlarge: 'تكبير', image: 'صورة', screen: 'شاشة', more: 'عرض المزيد', gal: 'معرض الصور', close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية',
+} : {
+  by: 'Ammar Badie', role: 'Role', platform: 'Platform', year: 'Year', tools: 'Tools', back: 'All projects', be: 'Full Case Study', proto: 'Try the Prototype', live: 'Visit the Website', cover: 'cover',
+  glance: 'At a glance', problem: 'The problem', did: 'What I did', result: 'The result', how: 'How I approached it', insight: 'Key insight', designed: 'What I designed, and why', what: 'What', why: 'Why', final: 'Final design', enlarge: 'Enlarge', image: 'image', screen: 'screen', more: 'Load More', gal: 'Image gallery', close: 'Close', prev: 'Previous image', next: 'Next image',
+};
+// our own prototype knows which language to send people back to
+const proto = d.prototype && ar && d.prototype.startsWith('/') ? d.prototype + (d.prototype.includes('?') ? '&' : '?') + 'ar' : d.prototype;
+const facts = [
+  [t.role, d.role], [t.platform, d.platform], [t.year, d.year], [t.tools, d.tools.length ? d.tools.join(', ') : ''],
+].filter(([, v]) => v) as [string, string][];
+// numbered sections, counted from what this project actually has
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
+const hasCase = !!(d.problem || d.approach || d.decisions.length);
+const ext = (u?: string) => !!u && /^https?:/.test(u);
+---
+<Base title={`${d.title} ${ar ? '|' : '—'} ${t.by}`} description={d.summary}>
+  <GlassNav width="1000px" inner />
+  <WhatsAppFloat />
+  <main class="cs">
+    <!-- top: what it is, my role, and the way to the full case study -->
+    <section class="intro">
+      <Spotlight />
+      <div class="wrap">
+        <a class="back" href={link('/work', lang)}><svg class="dir" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{t.back}</a>
+        <p class="cat">{categories[d.category][lang]}</p>
+        <h1>{d.title}</h1>
+        <p class="sub">{d.summary}</p>
+        {(d.behance || d.live || d.prototype) && (
+          <div class="ctas">
+            {d.behance && (
+              <a class="btn-glass lg-light be" data-glass="button" href={d.behance} target="_blank" rel="noopener">
+                <img src="/images/behance.webp" alt="" width="22" height="22" />{t.be}
+              </a>
+            )}
+            {d.prototype && <a class="btn-glass" data-glass="button" href={proto} target={ext(proto) ? '_blank' : undefined} rel="noopener">{t.proto}</a>}
+            {d.live && <a class="btn-glass" data-glass="button" href={d.live} target="_blank" rel="noopener">{t.live} <span aria-hidden="true">{ar ? '↖' : '↗'}</span></a>}
+          </div>
+        )}
+        {facts.length > 0 && (
+          <dl class="facts">
+            {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        )}
+      </div>
+    </section>
+
+    <div class="wrap cover" data-reveal><img src={d.cover} alt={`${d.title} — ${t.cover}`} fetchpriority="high" /></div>
+
+    {d.glance && (
+      <section class="block" aria-label={t.glance}>
+        <div class="wrap">
+          <p class="eyebrow">{t.glance}</p>
+          <div class="glance">
+            <article data-reveal><span class="tag">{t.problem}</span><p>{d.glance.problem}</p></article>
+            <article data-reveal><span class="tag">{t.did}</span><p>{d.glance.solution}</p></article>
+            <article data-reveal><span class="tag">{t.result}</span><p>{d.glance.outcome}</p></article>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {d.problem && (
+      <section class="block">
+        <div class="wrap two">
+          <header><span class="no">{num()}</span><h2>{t.problem}</h2></header>
+          <div class="body" data-reveal>
+            <p class="big">{d.problem.text}</p>
+            {d.problem.pains.length > 0 && (
+              <ul class="pains">{d.problem.pains.map(x => <li>{x}</li>)}</ul>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {d.approach && (
+      <section class="block">
+        <div class="wrap two">
+          <header><span class="no">{num()}</span><h2>{t.how}</h2></header>
+          <div class="body">
+            <ol class="steps">
+              {d.approach.steps.map((s, i) => (
+                <li data-reveal style={`--d:${i * 70}ms`}><span class="k">{i + 1}</span><b>{s.title}</b><p>{s.text}</p></li>
+              ))}
+            </ol>
+            {d.approach.insight && (
+              <blockquote class="insight" data-glass="panel" data-reveal><span>{t.insight}</span>{d.approach.insight}</blockquote>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {d.decisions.length > 0 && (
+      <section class="block">
+        <div class="wrap">
+          <header class="head"><span class="no">{num()}</span><h2>{t.designed}</h2></header>
+          <div class="decisions">
+            {d.decisions.slice(0, 3).map((x, i) => (
+              <article class={`dec ${x.image ? '' : 'noimg'} ${i % 2 ? 'flip' : ''}`} data-reveal>
+                {x.image && <button class="shot" type="button" data-zoom={x.image} aria-label={`${t.enlarge}: ${x.title}`}><img src={x.image} alt={x.title} loading="lazy" decoding="async" /></button>}
+                <div class="txt">
+                  <h3>{x.title}</h3>
+                  <p class="what"><span>{t.what}</span>{x.what}</p>
+                  <p class="why"><span>{t.why}</span>{x.why}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {(d.result || d.metrics.length > 0 || d.gallery.length > 0) && (
+      <section class="block">
+        <div class="wrap">
+          <header class="head"><span class="no">{hasCase ? num() : ''}</span><h2>{hasCase ? t.result : t.final}</h2></header>
+          {d.result && <p class="big lead2" data-reveal>{d.result}</p>}
+          {d.metrics.length > 0 && (
+            <div class="metrics">{d.metrics.map(m => <div data-reveal><b>{m.value}</b><span>{m.label}</span></div>)}</div>
+          )}
+          {d.gallery.length > 0 && (
+            <div class="gallery">
+              {d.gallery.map((g, i) => (
+                <button class="shot" type="button" data-zoom={g} aria-label={`${t.enlarge} ${t.image} ${i + 1}`} hidden={i >= 4}>
+                  <img src={g} alt={`${d.title} — ${t.screen} ${i + 1}`} loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          )}
+          {d.gallery.length > 4 && <div class="more-row"><button class="btn-glass more" data-glass="button" type="button">{t.more}</button></div>}
+        </div>
+      </section>
+    )}
+
+    <Contact />
+  </main>
+
+  <!-- tap a screen to open it in a gallery: swipe or use the arrows to move between screens -->
+  <div class="lbx" hidden role="dialog" aria-modal="true" aria-label={t.gal}>
+    <div class="lbx-stage"><img alt="" /></div>
+    <button type="button" class="lbx-x" aria-label={t.close}><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button type="button" class="lbx-nav prev" aria-label={t.prev}><svg class="dir" width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="lbx-nav next" aria-label={t.next}><svg class="dir" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="lbx-count"></span>
+  </div>
+</Base>
+
+<style>
+  .cs { --soft: #a1a1aa; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+  .intro { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: clamp(120px, 14vw, 170px) 0 clamp(36px, 5vw, 56px); }
+  .back { display: flex; width: fit-content; align-items: center; gap: 8px; color: var(--soft); font-size: 14px; margin-bottom: 26px; transition: color .25s; }
+  .back:hover { color: #fff; }
+  .cat { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 16px; font-size: 14px; color: #a1a1aa; letter-spacing: .01em; }
+  .cat::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #a5b4fc; box-shadow: 0 0 10px #a5b4fc; }
+  .intro h1 { margin: 0; font-weight: 400; letter-spacing: -0.045em; line-height: 1; font-size: clamp(40px, 6vw, 72px); }
+  .sub { margin: 20px auto 0; max-width: 42ch; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.5; color: #d4d4d8; letter-spacing: -0.01em; }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+  .be img { width: 22px; height: 22px; border-radius: 6px; display: block; }
+  .ctas .btn-glass { height: 50px; padding: 0 22px; }
+  .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin: 40px auto 0; max-width: 900px; }
+  .facts div { text-align: center; }
+  .facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #71717a; font-family: var(--mono); }
+  .facts dd { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #e4e4e7; }
+
+  .cover img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: clamp(20px, 2.6vw, 32px); background: #141417; }
+
+  .block { padding: clamp(56px, 7vw, 96px) 0 0; }
+  .eyebrow { margin: 0 0 18px; font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #71717a; }
+  .glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .glance article { padding: 24px; border-radius: 24px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+  .glance p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #e4e4e7; }
+  .tag { display: inline-flex; height: 26px; padding: 0 10px; align-items: center; border-radius: 999px; font-size: 12.5px; background: rgba(255,255,255,.08); color: #d4d4d8; }
+  .glance article:last-child .tag { background: #fff; color: #0b0b0d; }
+
+  .two { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(24px, 5vw, 80px); }
+  .no { display: block; font: 400 13px/1 var(--mono); color: #71717a; margin-bottom: 12px; }
+  .block h2 { text-wrap: balance; margin: 0; font-weight: 400; letter-spacing: -0.035em; line-height: 1.1; font-size: clamp(25px, 2.7vw, 34px); }
+  .two header { position: sticky; top: 110px; align-self: start; }
+  .big { margin: 0; font-size: clamp(16px, 1.3vw, 17.5px); line-height: 1.6; color: #e4e4e7; }
+  .who { margin: 22px 0 0; color: var(--soft); line-height: 1.6; }
+  .who b { display: block; color: #fff; font-weight: 500; margin-bottom: 4px; }
+  .pains { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+  .pains li { position: relative; padding-block: 14px; padding-inline: 46px 16px; border-radius: 16px; background: rgba(255,255,255,.035); color: #d4d4d8; font-size: 15px; line-height: 1.5; }
+  .pains li::before { content: ''; position: absolute; inset-inline-start: 18px; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: #f87171; transform: translateY(-50%); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .steps li { padding: 16px 18px; border-radius: 20px; background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+  .steps .k { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.08); font-size: 13px; color: #d4d4d8; }
+  .steps b { display: block; margin-top: 12px; font-weight: 500; font-size: 15.5px; }
+  .steps p { margin: 4px 0 0; color: var(--soft); line-height: 1.5; font-size: 14px; }
+  .insight { margin: 14px 0 0; padding: 22px 24px; border-radius: 22px; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.5; letter-spacing: -0.01em; --lg-tint: rgba(139,123,255,.12); }
+  .insight span { display: block; margin-bottom: 8px; font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #b4a9ff; }
+
+  .head { margin-bottom: clamp(26px, 3vw, 40px); }
+  .decisions { display: grid; gap: clamp(18px, 2.4vw, 28px); }
+  .dec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding: clamp(14px, 1.6vw, 20px); border-radius: 30px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+  .dec.flip .shot { order: 2; }
+  .dec.noimg { grid-template-columns: 1fr; padding: 28px; }
+  .dec .shot { aspect-ratio: 4 / 3.4; border-radius: 20px; background: #16161a; }
+  .dec .shot img { width: auto; height: 92%; max-width: 92%; margin: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 18px 50px -20px rgba(0,0,0,.8); }
+  .dec h3 { margin: 0; font-weight: 500; font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -0.02em; line-height: 1.2; }
+  .dec p { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: #d4d4d8; }
+  .dec p span { display: block; margin-bottom: 4px; font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #71717a; }
+  .dec .why span { color: #b4a9ff; }
+
+  .shot { display: flex; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; }
+  .lead2 { max-width: 60ch; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 28px; }
+  .metrics div { padding: 22px; border-radius: 22px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+  .metrics b { display: block; font-weight: 400; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.04em; line-height: 1; }
+  .metrics span { display: block; margin-top: 10px; color: var(--soft); font-size: 14px; }
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; align-items: start; }
+  .gallery .shot { border-radius: 18px; background: #16161a; animation: gIn .5s ease both; }
+  .gallery .shot[hidden] { display: none; }
+  .gallery .shot img { width: 100%; height: auto; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .gallery .shot:hover img { transform: scale(1.02); }
+  @keyframes gIn { from { opacity: 0; transform: translateY(10px); } }
+  .more-row { display: flex; justify-content: center; margin-top: 22px; padding-bottom: clamp(40px, 6vw, 70px); }
+  .learned { margin: 28px 0 0; max-width: 70ch; padding: 20px 24px; border-radius: 20px; border: 1px dashed rgba(255,255,255,.14); color: #d4d4d8; line-height: 1.6; }
+  .learned span { display: block; margin-bottom: 6px; font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #71717a; }
+
+
+  .lbx { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(6,6,8,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: zin .3s ease; touch-action: pan-y; user-select: none; }
+  .lbx[hidden] { display: none; }
+  .lbx-stage { position: absolute; inset: 70px 90px 64px; display: grid; place-items: center; }
+  .lbx-stage img { max-width: calc(100vw - 180px); max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); width: auto; height: auto; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6); transition: opacity .22s ease, transform .3s cubic-bezier(.2,.8,.2,1); }
+  .lbx-stage img.fade { opacity: 0; transform: translateX(var(--dx, 0px)) scale(.98); }
+  .lbx-x, .lbx-nav { position: absolute; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; cursor: pointer; background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 .5px rgba(255,255,255,.16); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); transition: background .25s ease, transform .3s cubic-bezier(.2,.9,.3,1.3); }
+  .lbx-x:hover, .lbx-nav:hover { background: rgba(255,255,255,.2); }
+  .lbx-x { top: 18px; inset-inline-end: 18px; width: 46px; height: 46px; }
+  .lbx-nav { top: 50%; width: 52px; height: 52px; margin-top: -26px; }
+  .lbx-nav.prev { inset-inline-start: 22px; } .lbx-nav.next { inset-inline-end: 22px; }
+  .lbx-nav:active { transform: scale(.92); }
+  .lbx-nav[disabled] { opacity: .3; pointer-events: none; }
+  .lbx-count { direction: ltr; position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font: 400 13px/1 var(--mono); color: #d4d4d8; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.08); }
+  @media (max-width: 640px) {
+    .lbx-stage { inset: 72px 12px 84px; }
+    .lbx-stage img { max-width: calc(100vw - 24px); max-height: calc(100dvh - 160px); }
+    .lbx-nav { top: auto; bottom: 14px; margin: 0; width: 48px; height: 48px; }
+    .lbx-nav.prev { inset-inline-start: 16px; } .lbx-nav.next { inset-inline-end: 16px; }
+    .lbx-count { bottom: 30px; }
+  }
+  @keyframes zin { from { opacity: 0; } }
+
+  [data-reveal] { transition-delay: var(--d, 0ms); }
+
+  @media (max-width: 860px) {
+    .glance { grid-template-columns: 1fr; }
+    .two { grid-template-columns: 1fr; gap: 22px; }
+    .two header { position: static; }
+    .dec, .dec.flip { grid-template-columns: 1fr; }
+    .dec.flip .shot { order: 0; }
+    .dec .txt { padding: 0 6px 8px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 32px; border-top: 1px solid rgba(255,255,255,.08); }
+    .facts div { padding: 14px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .facts div:nth-child(odd) { border-inline-end: 1px solid rgba(255,255,255,.08); }
+    .facts div:last-child:nth-child(odd) { grid-column: span 2; border-inline-end: 0; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: 1fr; }
+    .ctas .btn-glass { flex: 1 1 100%; }
+  }
+</style>
+
+<script>
+  // gallery viewer: every screen on the page, in order
+  const box = document.querySelector('.lbx') as HTMLElement;
+  const big = box.querySelector('.lbx-stage img') as HTMLImageElement;
+  const prev = box.querySelector('.prev') as HTMLButtonElement;
+  const next = box.querySelector('.next') as HTMLButtonElement;
+  const count = box.querySelector('.lbx-count') as HTMLElement;
+  const shots = [...document.querySelectorAll<HTMLElement>('[data-zoom]')];
+  const srcs = shots.map(b => b.dataset.zoom!);
+  let at = 0;
+  // Arabic: the next image is on the left
+  const rtl = document.documentElement.dir === 'rtl', side = rtl ? -1 : 1;
+  const show = (i: number, dir = 0) => {
+    at = (i + srcs.length) % srcs.length;
+    const go = () => {
+      big.src = srcs[at];
+      count.textContent = `${at + 1} / ${srcs.length}`;
+      // the new screen slides in from the side it is coming from
+      big.style.transition = 'none';
+      big.style.setProperty('--dx', dir * side * 30 + 'px');
+      void big.offsetWidth;
+      big.style.transition = '';
+      big.classList.remove('fade');
+    };
+    if (dir) { big.style.setProperty('--dx', dir * side * -30 + 'px'); big.classList.add('fade'); setTimeout(go, 180); } else go();
+    // preload the neighbours so moving feels instant
+    [at + 1, at - 1].forEach(j => { const im = new Image(); im.src = srcs[(j + srcs.length) % srcs.length]; });
+  };
+  const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; };
+  shots.forEach((b, i) => b.addEventListener('click', () => {
+    box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    prev.hidden = next.hidden = count.hidden = srcs.length < 2;
+    show(i);
+  }));
+  prev.addEventListener('click', e => { e.stopPropagation(); show(at - 1, -1); });
+  next.addEventListener('click', e => { e.stopPropagation(); show(at + 1, 1); });
+  box.querySelector('.lbx-x')!.addEventListener('click', close);
+  // a tap on the dark area (not on the image) closes
+  box.addEventListener('click', e => { if (e.target === box || (e.target as HTMLElement).classList.contains('lbx-stage')) close(); });
+  // swipe left / right on phones
+  let sx = 0, sy = 0;
+  box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) && srcs.length > 1) { const s = dx * side < 0 ? 1 : -1; show(at + s, s); }
+  });
+  addEventListener('keydown', e => {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') && srcs.length > 1) show(at + 1, 1);
+    if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft') && srcs.length > 1) show(at - 1, -1);
+  });
+  // gallery: show four more screens each time
+  const more = document.querySelector('.more') as HTMLButtonElement | null;
+  more?.addEventListener('click', () => {
+    const rest = [...document.querySelectorAll<HTMLElement>('.gallery .shot[hidden]')];
+    rest.slice(0, 4).forEach(el => { el.hidden = false; });
+    if (rest.length <= 4) more.parentElement!.remove();
+  });
+</script>

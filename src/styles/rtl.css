@@ -1,0 +1,60 @@
+/* Arabic pages (/ar). Direction itself comes from dir="rtl" + logical properties in the
+   components; this file holds the Arabic fonts, sizes and the few things that must be mirrored.
+   Big headings: ZAIN mob (one weight, no digits or Latin letters: those fall back to Alyamama).
+   Everything else: Alyamama. */
+@font-face { font-family: 'Zain Mob'; src: url('/fonts/zain-mob.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Alyamama'; src: url('/fonts/alyamama-ar.woff2') format('woff2'); font-weight: 300 900; font-display: swap; size-adjust: 110%; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Alyamama'; src: url('/fonts/alyamama-latin.woff2') format('woff2'); font-weight: 300 900; font-display: swap; size-adjust: 110%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+FEFF, U+FFFD; }
+
+html[dir='rtl'] {
+  --sans: 'Alyamama', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --mono: 'Alyamama', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --head: 'Zain Mob', 'Alyamama', 'Segoe UI', Tahoma, sans-serif;
+  font-synthesis: none;
+}
+/* letter spacing breaks joined Arabic letters */
+html[dir='rtl'] *, html[dir='rtl'] *::before, html[dir='rtl'] *::after { letter-spacing: 0 !important; }
+html[dir='rtl'] body { line-height: 1.75; }
+
+/* ---- big headings ---- */
+html[dir='rtl'] :is(h1, h2, .statement, .contact .title) { font-family: var(--head); font-weight: 700 !important; line-height: 1.35 !important; word-spacing: .12em; text-wrap: balance; }
+html[dir='rtl'] :is(h3, .steps b, .card .row b) { font-family: var(--sans); font-weight: 700 !important; line-height: 1.5 !important; }
+
+/* arrows that point along the reading direction */
+html[dir='rtl'] svg.dir { transform: scaleX(-1); }
+
+/* ---- hero: the note by the phone is mirrored ---- */
+@font-face { font-family: 'Ruqaa'; src: url('/fonts/ruqaa.woff2') format('woff2'); font-weight: 400; font-display: swap; }   /* handwriting, the Arabic match for Caveat */
+html[dir='rtl'] .hero .note { font: 400 30px/1.12 'Ruqaa', var(--sans); transform: rotate(6deg); }
+html[dir='rtl'] .hero .note .arrow { transform: scaleX(-1); }
+html[dir='rtl'] .hero .status .l1 { font-size: 15px; margin-right: 0; }
+html[dir='rtl'] .hero .status .l2 { font-size: 14px; margin-right: 0; }
+
+/* the phone is drawn at full size and scaled from its top-left corner */
+html[dir='rtl'] .ha-phone { direction: ltr; }
+html[dir='rtl'] .nums b { font-weight: 400; }
+
+html[dir='rtl'] .ab .item:hover h3 { transform: translateX(-14px); }
+
+/* logos slide the other way */
+html[dir='rtl'] .belt .track { animation-direction: reverse; }
+/* the chat bubble pops out of its corner by the button */
+html[dir='rtl'] .wa .msg { transform-origin: 100% 100%; }
+html[dir='rtl'] .wa:not(.talk) .msg { transform: translate3d(10px, 6px, 0) scale(.6); }
+/* the hamza and marks rise above the letters: the sign's right edge lines up with the first letter (alef) and its hamza sits inside the glass, on every screen */
+html[dir='rtl'] .hero .hang { --h1: clamp(50px, 6.9vw, 108px); margin-bottom: -14px; left: 9px; top: calc(var(--h1) * .05); }
+@media (min-width: 641px) and (max-width: 900px) { html[dir='rtl'] .hero .hang { display: block; width: fit-content; left: 3px; top: 8px; } }
+html[dir='rtl'] .hero h1 { line-height: 1.3 !important; }
+html[dir='rtl'] .btn-glass { white-space: nowrap; }
+@media (max-width: 900px) {
+  html[dir='rtl'] .hero .note { font-size: 26px; top: -80px; transform: translateX(-34%) rotate(4deg); }
+  html[dir='rtl'] .hero .note .arrow { transform: scaleX(-1) rotate(8deg); }
+}
+@media (max-width: 640px) {
+  html[dir='rtl'] .contact .title { font-size: clamp(25px, 7.4vw, 34px); }
+  html[dir='rtl'] .hero .hang { --h1: clamp(42px, 14.5vw, 66px); margin-bottom: -12px; left: 3px; top: calc(var(--h1) * .2); }
+}
+/* name and role in the navbar: Arabic letters need more room between the two lines */
+html[dir='rtl'] .gnav .who { gap: 5px; line-height: 1.2; }
+/* "open" arrows point up-left; the separate scale property leaves the hover motion exactly as in English, mirrored */
+html[dir='rtl'] :is(.stage .pbtn i, .card .go, .ab .item .arr) { scale: -1 1; }

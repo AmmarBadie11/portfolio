@@ -1,9 +1,10 @@
 ---
 // Clients — their logos slide past a glass capsule that bends them
 // (one row; on phones the glass runs the full width of the screen).
+import { langOf } from '../i18n';
+const ar = langOf(Astro.url) === 'ar';
 const logos = [
   { file: 'wsm', name: 'Wsm Real Estate Development' },
-  { file: 'nshr', name: 'NSHR Real Estate' },
   { file: 'hll', name: 'Hllal' },
   { file: 'raseem', name: 'Raseem' },
   { file: 'makasib', name: 'Makasib Al-Nokhba Real Estate' },
@@ -12,12 +13,12 @@ const logos = [
   { file: 'wqw', name: 'Bard & Wook' },
 ];
 ---
-<section class="section logos" id="clients" aria-label="Clients">
+<section class="section logos" id="clients" aria-label={ar ? 'العملاء' : 'Clients'}>
   <div class="wrap" data-reveal>
-    <span class="kicker" data-glass="pill">Clients</span>
-    <h2>Trusted by real estate<br />developers &amp; brands</h2>
+    <span class="kicker" data-glass="pill">{ar ? 'العملاء' : 'Clients'}</span>
+    <h2>{ar ? 'علامات تجارية عملت معها' : 'Trusted by brands'}</h2>
   </div>
-  <div class="belt" aria-hidden="true">
+  <div class="belt" dir="ltr" aria-hidden="true">
     <div class="row"><div class="track">
       {[...logos, ...logos, ...logos].map(l => <img src={`/images/logos/${l.file}.webp`} alt="" loading="lazy" decoding="async" />)}
     </div></div>

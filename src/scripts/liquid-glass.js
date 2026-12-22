@@ -140,7 +140,12 @@ export function glassify(node) {
   // (in the hero only the moving glass keeps the live effect: the ring; the
   // buttons and the status pill sit on the plain dark middle, where it adds nothing;
   // the clients' glass keeps it too, so the logos bend as they pass)
-  if (coarse && (!node.closest('.gnav-wrap, .hero, .wa, .logos') || node.matches('.hero [data-glass="button"], .hero [data-glass="pill"]'))) {
+  // solid white buttons: the white covers the glass completely, so no bending is computed
+  // (it was invisible work, redone on every scroll frame)
+  if (node.classList.contains('lg-light')) { node.classList.add('lg'); node.__glass = { solid: true }; return; }
+  // the hero's buttons sit on the plain dark middle, where bending shows nothing: light glass everywhere
+  if (node.matches('.hero [data-glass="button"], .hero [data-glass="pill"]') ||
+      (coarse && !node.closest('.gnav-wrap, .hero, .wa, .logos, .contact, .hov, .tabs'))) {
     node.classList.add('lg', 'lg-lite');
     node.__glass = { lite: true };
     return;
@@ -153,7 +158,7 @@ export function glassify(node) {
     blur: node.dataset.glassBlur != null ? +node.dataset.glassBlur : preset.blur,
     chroma: node.dataset.glassChroma != null ? +node.dataset.glassChroma : preset.chroma,
     dir: node.dataset.glassDir != null ? +node.dataset.glassDir : (preset.dir ?? -1),
-    single: coarse,
+    single: true,   // one bend per glass (no rainbow split): a third of the work on every frame
   };
   const refract = canRefract;
   node.classList.add('lg', refract ? 'lg-refract' : 'lg-frost');
