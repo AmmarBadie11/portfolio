@@ -3,13 +3,16 @@
 // behind it: the edges bend the background like a thick lens (with a little
 // rainbow split), the middle stays clear and lightly frosted.
 // Real refraction needs SVG filters inside backdrop-filter, which Chrome/Edge
-// support. Safari and Firefox get a frosted glass with the same rim and light.
+// support. iPhone / Safari / Firefox: the contact card and the clients' capsule bend a painted copy
+// of what is behind them (glass-canvas.js); everything else gets a clear, bright-rimmed glass.
 //
 // Options per element (data attributes):
 //   data-glass="nav" | "button" | "lens" | "pill"   preset
 //   data-glass-bezel   width of the bending rim in px
 //   data-glass-depth   how strongly the rim bends the background (px)
 //   data-glass-blur    frost amount
+
+import { bend, contactScene, logosScene } from './glass-canvas.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 // bezel / depth are shares of the element's height (like the iPhone: the
@@ -164,6 +167,17 @@ export function glassify(node) {
   node.classList.add('lg', refract ? 'lg-refract' : 'lg-frost');
   const state = { filter: null, w: 0, h: 0 };
   node.__glass = state;
+
+  if (!refract) {
+    const scene = node.matches('.contact .card') ? contactScene(node) : node.matches('.logos .capsule') ? logosScene(node) : null;
+    const layer = c => { const i = document.createElement('span'); i.className = c; i.setAttribute('aria-hidden', 'true'); return i; };
+    // the light goes on top; under it either the bent picture, or two see-through layers:
+    // a clear middle, and a rim that blurs and brightens what passes under it
+    const shine = layer('lg-shine');
+    node.prepend(shine);
+    if (scene && bend(node, o, scene)) node.classList.add('lg-bent');
+    else if (!node.matches('.sheet')) { node.prepend(layer('lg-mid'), layer('lg-rim')); node.classList.add('lg-layers'); }
+  }
 
   if (refract) {
     const id = 'lg-' + (++count);
