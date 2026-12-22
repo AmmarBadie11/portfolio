@@ -1362,8 +1362,8 @@ span.num.num.num { display: inline-block; margin: 0; padding: 0; height: auto; b
   24% { transform: none; animation-timing-function: cubic-bezier(.4,0,.6,1); }
   28% { transform: scale(.82); animation-timing-function: ease-out; }
   32% { transform: scale(.82); animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
-  41%, 60% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5,0,.75,0); }
-  74%, 100% { opacity: 0; transform: translate(-24px, 54px) rotate(-8deg); }
+  38%, 40% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4,0,.7,.4); }
+  51%, 100% { opacity: 0; transform: translate(-24px, 54px) rotate(-8deg); }
 }
 @keyframes tapBtn {
   0%, 25% { transform: none; background-color: var(--red); }
