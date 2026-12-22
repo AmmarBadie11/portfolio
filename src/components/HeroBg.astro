@@ -1,0 +1,50 @@
+---
+// The hero's backdrop: spotlight from the top, drifting grid and film grain (home hero and 404 page).
+---
+<div class="hero-bg" aria-hidden="true"><span class="grid"><i></i></span><span class="beam"></span><span class="beam b2"></span><span class="grain"></span></div>
+
+<style>
+  /* background: a soft spotlight falling from the top, with film grain */
+  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .beam {
+    position: absolute; left: 50%; top: -14%; width: min(2000px, 170vw); height: 125%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse 40% 75% at 50% 0, rgba(214, 220, 255, .17), rgba(214, 220, 255, .06) 50%, transparent 78%);
+  }
+  /* a narrower, brighter core inside the wide light */
+  .beam.b2 {
+    width: min(900px, 80vw); height: 100%; top: -10%;
+    background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(240, 242, 255, .34), rgba(240, 242, 255, .1) 48%, transparent 76%);
+  }
+  /* grain: a small ready-made tile of light specks (no blend mode, no live noise filter:
+     those made the browser redraw the whole hero on every scroll frame) */
+  .grain { position: absolute; inset: 0; opacity: .07; background: url('/images/grain.webp') 0 0 / 200px 200px; }
+  /* while the page is scrolling, the moving grid waits, so scrolling stays smooth */
+  :global(.hero.scrolling) .grid i { animation-play-state: paused; }
+  /* the light fades out before the next section */
+  .hero-bg::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(transparent, var(--bg, #0b0b0d)); }
+  @media (max-width: 640px) {
+    .beam { width: 220vw; height: 70%; top: -10%; }
+    .beam.b2 { width: 120vw; height: 50%; }
+  }
+  /* a grid of thin lines (like the clients section) drifting slowly.
+     The fade (mask) sits on a still frame and only the lines inside it move,
+     so the fade never jumps and the moving layer stays small. */
+  .grid {
+    position: absolute; left: 12%; top: 0; width: 76%; height: 82%; overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 42%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 42%, #000 25%, transparent 100%);
+  }
+  .grid i {
+    position: absolute; left: -44px; top: -44px; right: 0; bottom: 0;
+    background:
+      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 44px 44px;
+    animation: grid-drift 7s linear infinite;
+  }
+  @keyframes grid-drift { to { transform: translate3d(44px, 44px, 0); } }
+  @media (prefers-reduced-motion: reduce) { .grid i { animation: none; } }
+  @media (max-width: 640px) {
+    .grid { left: 0; width: 100%; height: 62%; -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 45%, #000 25%, transparent 100%); mask-image: radial-gradient(ellipse 60% 50% at 50% 45%, #000 25%, transparent 100%); }
+  }
+</style>

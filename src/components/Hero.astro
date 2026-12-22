@@ -2,7 +2,8 @@
 import site from '../data/site.json';
 // Hero: the intro next to a phone running the Buqsha app (side by side on
 // computers, stacked on phones).
-import { langOf, link } from '../i18n';
+import HeroBg from './HeroBg.astro';
+import { langOf } from '../i18n';
 const lang = langOf(Astro.url), ar = lang === 'ar';
 const cv = (ar && (site as any).cv_ar) || site.cv;
 const t = ar ? {
@@ -18,30 +19,19 @@ const t = ar ? {
   work: 'View my work', cv: 'Download CV', aria: 'Introduction', app: 'Buqsha app, live demo', frame: 'Buqsha meal subscription app, interactive demo',
   note: ['I designed & built this.', 'Go on, tap it!'], capName: 'Buqsha', cap: ', a meal subscription app. Designed in Figma, built in code. Go ahead, tap around.', again: 'Start again',
 };
-// the "page not found" page is this same hero with its own words
-const { lost = false } = Astro.props;
-if (lost) Object.assign(t, ar ? {
-  title: ['عذرًا، 404', 'هذه الصفحة غير موجودة'], mobileTitle: ['عذرًا، 404', 'هذه الصفحة', 'غير موجودة'], since: '', aria: 'الصفحة غير موجودة',
-  intro: 'ربما تغيّر الرابط أو فيه خطأ بسيط. ارجع إلى الرئيسية، أو تصفّح أعمالي.',
-  note: ['بما أنك هنا', 'اطلب غداءك!'],
-} : {
-  title: ['Oops, 404.', 'This page isn’t here.'], mobileTitle: ['Oops, 404.', 'This page', 'isn’t here.'], since: '', aria: 'Page not found',
-  intro: 'The link may have changed, or the address has a small typo. Head back home, or have a look at my work.',
-  note: ['Since you’re here,', 'order some lunch!'],
-});
 const {
   name = t.name,
   title = t.title,
   mobileTitle = t.mobileTitle,   // phones: 3 short lines
   since = t.since,
   intro = t.intro,
-  primary = lost ? { label: ar ? 'العودة للرئيسية' : 'Back to home', href: link('/', lang) } : { label: t.work, href: '#work' },
-  secondary = lost ? { label: t.work, href: link('/work', lang) } : { label: t.cv, href: cv || '#contact' },
+  primary = { label: t.work, href: '#work' },
+  secondary = { label: t.cv, href: cv || '#contact' },
   photo = null,
 } = Astro.props;
 ---
 <section class="hero" id="hero" aria-label={t.aria}>
-  <div class="hero-bg" aria-hidden="true"><span class="grid"><i></i></span><span class="beam"></span><span class="beam b2"></span><span class="grain"></span></div>
+  <HeroBg />
   <div class="hero-in">
     <div class="intro">
       <!-- a glass sign hanging from a nail on two elastic cords: it sways by itself and can be
@@ -49,9 +39,7 @@ const {
       <div class="hang">
         <svg class="cords" aria-hidden="true"><path d="" /><path d="" /></svg>
         <span class="nail" aria-hidden="true"></span>
-        <p class="status" data-glass="nav" data-glass-bezel="0.5" data-glass-depth="1" data-glass-single>{lost ? (ar
-          ? <Fragment><span class="l1"><span class="tube">لا <span class="bad">ش</span>يء</span></span><span class="l2"><span class="tube t2">هنا <span class="bad b2">الآن</span></span></span></Fragment>
-          : <Fragment><span class="l1"><span class="tube">Not<span class="bad">h</span>ing</span></span><span class="l2"><span class="tube t2">to s<span class="bad b2">e</span>e</span></span></Fragment>) : ar
+        <p class="status" data-glass="nav" data-glass-bezel="0.5" data-glass-depth="1" data-glass-single>{ar
           ? <Fragment><span class="l1"><span class="tube">متا<span class="bad">ح</span> حاليًا</span></span><span class="l2"><span class="tube t2">للعمل <span class="bad b2">معك</span></span></span></Fragment>
           : <Fragment><span class="l1"><span class="tube">Avai<span class="bad">l</span>able</span></span><span class="l2"><span class="tube t2">for wo<span class="bad b2">r</span>k</span></span></Fragment>}</p>
       </div>
@@ -59,11 +47,11 @@ const {
       <p class="intro-text">{intro}</p>
       <div class="cta">
         <a class="btn primary lg-light" data-glass="button" href={primary.href}>{primary.label}</a>
-        <a class="btn ghost" data-glass="button" href={secondary.href} {...(cv && !lost ? { download: 'Ammar-Badie-CV.pdf', target: '_blank' } : {})}>{secondary.label}
-          {!lost && <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+        <a class="btn ghost" data-glass="button" href={secondary.href} {...(cv ? { download: 'Ammar-Badie-CV.pdf', target: '_blank' } : {})}>{secondary.label}
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-      {since && <p class="since">{since}</p>}
+      <p class="since">{since}</p>
     </div>
 
     <!-- live demo: the Buqsha app, designed in Figma and built in code, running inside a phone -->
@@ -97,46 +85,6 @@ const {
 
 <style>
   .hero { position: relative; isolation: isolate; min-height: 100svh; display: grid; align-items: center; overflow: clip; }
-  /* background: a soft spotlight falling from the top, with film grain */
-  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .beam {
-    position: absolute; left: 50%; top: -14%; width: min(2000px, 170vw); height: 125%;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse 40% 75% at 50% 0, rgba(214, 220, 255, .17), rgba(214, 220, 255, .06) 50%, transparent 78%);
-  }
-  /* a narrower, brighter core inside the wide light */
-  .beam.b2 {
-    width: min(900px, 80vw); height: 100%; top: -10%;
-    background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(240, 242, 255, .34), rgba(240, 242, 255, .1) 48%, transparent 76%);
-  }
-  /* grain: a small ready-made tile of light specks (no blend mode, no live noise filter:
-     those made the browser redraw the whole hero on every scroll frame) */
-  .grain { position: absolute; inset: 0; opacity: .07; background: url('/images/grain.webp') 0 0 / 200px 200px; }
-  /* while the page is scrolling, the moving grid waits, so scrolling stays smooth */
-  .hero.scrolling .grid i { animation-play-state: paused; }
-  /* the light fades out before the next section */
-  .hero-bg::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(transparent, var(--bg, #0b0b0d)); }
-  @media (max-width: 640px) {
-    .beam { width: 220vw; height: 70%; top: -10%; }
-    .beam.b2 { width: 120vw; height: 50%; }
-  }
-  /* a grid of thin lines (like the clients section) drifting slowly.
-     The fade (mask) sits on a still frame and only the lines inside it move,
-     so the fade never jumps and the moving layer stays small. */
-  .grid {
-    position: absolute; left: 12%; top: 0; width: 76%; height: 82%; overflow: hidden;
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 42%, #000 25%, transparent 100%);
-    mask-image: radial-gradient(ellipse 50% 50% at 50% 42%, #000 25%, transparent 100%);
-  }
-  .grid i {
-    position: absolute; left: -44px; top: -44px; right: 0; bottom: 0;
-    background:
-      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 44px 44px,
-      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px) 0 0 / 44px 44px;
-    animation: grid-drift 7s linear infinite;
-  }
-  @keyframes grid-drift { to { transform: translate3d(44px, 44px, 0); } }
-  @media (prefers-reduced-motion: reduce) { .grid i { animation: none; } }
 
   /* computers: text on the left, the phone on the right */
   .hero-in {
@@ -267,7 +215,6 @@ const {
     .intro-text { margin-top: 16px; max-width: 310px; font-size: 14.5px; line-height: 1.6; text-wrap: balance; }
     .cta { flex-wrap: nowrap; justify-content: center; margin-top: 24px; }
     .btn { height: 44px; justify-content: center; padding: 0 18px; font-size: 14px; white-space: nowrap; }
-    .grid { left: 0; width: 100%; height: 62%; -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 45%, #000 25%, transparent 100%); mask-image: radial-gradient(ellipse 60% 50% at 50% 45%, #000 25%, transparent 100%); }
     .since { margin-top: 16px; }
     .hero-app { --s: .74; }
   }

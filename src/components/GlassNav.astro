@@ -3,7 +3,7 @@
 // and magnifies it, like iOS tab bars.
 // top / topMobile: where the bar sits (some hero layouts tuck it under a strip of images)
 // inner: true on pages other than the home page (links then lead back to the home sections)
-const { top = '16px', topMobile = '12px', width = '700px', inner = false } = Astro.props;
+const { top = '16px', topMobile = '12px', width = '700px', inner = false, contact = '#contact' } = Astro.props;
 import { langOf, link, twins } from '../i18n';
 const lang = langOf(Astro.url), ar = lang === 'ar';
 const home = inner ? link('/', lang) : '';
@@ -18,8 +18,8 @@ const links = [
   { label: t.about, href: home + '#about' },
   { label: t.services, href: home + '#services' },
 ];
-// every page ends with the contact section, so this always stays on the same page
-const cta = { label: t.cta, href: '#contact' };
+// pages end with the contact section, so this stays on the same page (the 404 page has none and gives its own link)
+const cta = { label: t.cta, href: contact };
 ---
 <header class="gnav-wrap" style={`--nav-top:${top};--nav-top-m:${topMobile};--nav-w:${width}`}>
   <nav class="gnav" data-glass="nav" aria-label={t.main}>

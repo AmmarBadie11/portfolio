@@ -1,20 +1,31 @@
 ---
-// Page not found: the home page's hero with its own words, then the contact section.
+// Page not found: just the hero's backdrop and light, a big 404, one line and the way back.
 // Cloudflare shows it for any wrong address (wrangler.jsonc); addresses under /ar get the Arabic one.
 export { langPaths as getStaticPaths } from '../../i18n';
-import { langOf } from '../../i18n';
+import { langOf, link } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import GlassNav from '../../components/GlassNav.astro';
-import Hero from '../../components/Hero.astro';
-import Contact from '../../components/Contact.astro';
-import WhatsAppFloat from '../../components/WhatsAppFloat.astro';
-const ar = langOf(Astro.url) === 'ar';
+import HeroBg from '../../components/HeroBg.astro';
+const lang = langOf(Astro.url), ar = lang === 'ar';
+const t = ar
+  ? { title: 'الصفحة غير موجودة | عمار بديع', line: 'الصفحة غير موجودة', home: 'العودة للرئيسية' }
+  : { title: 'Page not found — Ammar Badie', line: 'Page not found', home: 'Back to home' };
 ---
-<Base title={ar ? 'الصفحة غير موجودة | عمار بديع' : 'Page not found — Ammar Badie'} noindex>
-  <GlassNav width="1000px" inner />
-  <WhatsAppFloat />
+<Base title={t.title} noindex>
+  <GlassNav width="1000px" inner contact={link('/#contact', lang)} />
   <main>
-    <Hero lost />
-    <Contact />
+    <section class="nf">
+      <HeroBg />
+      <h1><span class="num">404</span><span class="line">{t.line}</span></h1>
+      <a class="btn-glass lg-light" data-glass="button" href={link('/', lang)}>{t.home}</a>
+    </section>
   </main>
 </Base>
+
+<style>
+  .nf { position: relative; isolation: isolate; min-height: 100svh; padding: 110px 20px 70px; overflow: clip; display: grid; align-content: center; justify-items: center; text-align: center; }
+  h1 { margin: 0; display: grid; gap: clamp(10px, 1.6vw, 20px); font-weight: 500; color: #f4f4f5; }
+  .num { font: 650 clamp(130px, 25vw, 300px)/1 var(--sans); letter-spacing: -.05em; background: linear-gradient(180deg, #fff 25%, rgba(255, 255, 255, .28)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .line { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.4; letter-spacing: -.02em; }
+  .btn-glass { margin-top: clamp(28px, 3.4vw, 42px); }
+</style>
