@@ -74,6 +74,7 @@ collections:
       - { name: cover_home, label: Tall cover for the home page, widget: image, required: false, hint: "1160×2000. Empty = the middle of the cover image is used" }
       - { name: year, label: Year, widget: string, required: false }
       - { name: order, label: Order, widget: number, default: 99, value_type: int, hint: "Smaller numbers show first" }
+      - { name: badge, label: "Featured label (شارة مميز)", widget: boolean, default: false, required: false, hint: "Shows a violet Featured label on this project's card on the home page" }
       - { name: draft, label: Hidden (draft), widget: boolean, default: false }
       - { name: role, label: My role, widget: string, required: false }
       - { name: role_ar, label: "دوري (عربي)", widget: string, required: false }

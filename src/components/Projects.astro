@@ -6,8 +6,8 @@ import { langOf, link, localize, categories } from '../i18n';
 import home from '../data/home.json';
 const lang = langOf(Astro.url), ar = lang === 'ar';
 const t = ar
-  ? { sec: 'مشاريع مختارة', h: ['مشاريع صمّمتها', 'وبنيتها'], more: 'المزيد من دراسات الحالة قريبًا.', all: 'كل المشاريع', stage: 'المشاريع، تنقّل بينها بمفاتيح الأسهم', view: 'عرض المشروع', prev: 'المشروع السابق', next: 'المشروع التالي', dots: 'اختر مشروعًا', list: 'قائمة المشاريع' }
-  : { sec: 'Selected work', h: ['Projects I designed', 'and built'], more: 'More case studies are on the way.', all: 'View all projects', stage: 'Projects, use the arrow keys to move', view: 'View project', prev: 'Previous project', next: 'Next project', dots: 'Choose a project', list: 'Project list' };
+  ? { sec: 'مشاريع مختارة', h: ['مشاريع صمّمتها', 'وبنيتها'], more: 'المزيد من دراسات الحالة قريبًا.', badge: 'مميز', all: 'كل المشاريع', stage: 'المشاريع، تنقّل بينها بمفاتيح الأسهم', view: 'عرض المشروع', prev: 'المشروع السابق', next: 'المشروع التالي', dots: 'اختر مشروعًا', list: 'قائمة المشاريع' }
+  : { sec: 'Selected work', h: ['Projects I designed', 'and built'], more: 'More case studies are on the way.', badge: 'Featured', all: 'View all projects', stage: 'Projects, use the arrow keys to move', view: 'View project', prev: 'Previous project', next: 'Next project', dots: 'Choose a project', list: 'Project list' };
 // which projects show here, and in what order, is chosen in the dashboard ("Home page projects"):
 // one list for computers and tablets, one for phones (empty phone list = the same as computers;
 // empty computer list = every project)
@@ -15,7 +15,7 @@ const all = (await getCollection('projects', p => !p.data.draft)).sort((a, b) =>
 const chosen = (ids: any) => [...new Set((ids || []).filter(Boolean) as string[])].map(id => all.find(p => p.id === id)).filter(Boolean) as typeof all;
 const wide = chosen(home.computer).length ? chosen(home.computer) : all;
 const small = chosen(home.phone).length ? chosen(home.phone) : wide;
-const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover }));
+const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover, badge: p.data.badge ? t.badge : '' }));
 ---
 <section class="section projects light" id="work" aria-label={t.sec} data-nav-light data-view={t.view} data-list={JSON.stringify(cards(wide))} data-phone={small === wide ? undefined : JSON.stringify(cards(small))}>
   <div class="head wrap" data-reveal>
@@ -135,10 +135,10 @@ const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).tit
   if (rtl) list = [list[0], ...list.slice(1).reverse()].filter(Boolean);
   const items = list.map((p: any) => {
     const image = new Image(); image.decoding = 'async'; image.src = p.cover;
-    return { title: p.title, tag: p.tag, href: p.href, image };
+    return { title: p.title, tag: p.tag, href: p.href, badge: p.badge, image };
   });
   sec.querySelector('.visually-hidden')!.append(...items.map(it => {
-    const li = document.createElement('li'); li.textContent = `${it.title} — ${it.tag}`; return li;
+    const li = document.createElement('li'); li.textContent = `${it.title} — ${it.tag}${it.badge ? ' — ' + it.badge : ''}`; return li;
   }));
   // phones: dots instead of arrows
   const dotsBox = sec.querySelector('.dots') as HTMLElement;

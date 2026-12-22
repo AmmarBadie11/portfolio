@@ -166,6 +166,25 @@ export function createLensCarousel(opts) {
   // carousel only changes a number the GPU uses to slide it. (Redrawing and
   // re-uploading every frame used to steal frames from the hero above.)
   let fsLabel = 10;
+  // the "Featured" label in the card's top corner: violet, so it stands out over any picture
+  function badge(text, x, top) {
+    const fs = Math.max(11.5, Math.min(16, cardW * 0.05)), h = fs * 2.3, star = fs * 0.56, m = Math.max(12, cardW * 0.055);
+    g.save();
+    g.font = `${rtl ? 700 : 600} ${fs * (rtl ? 1.06 : 1)}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const tw = g.measureText(text).width, w = tw + star * 2 + fs * 2.05, bx = rtl ? x + cardW - m - w : x + m, by = top + m;
+    const v = g.createLinearGradient(bx, by, bx + w, by + h); v.addColorStop(0, '#8f7dff'); v.addColorStop(1, '#5f3df5');
+    g.shadowColor = 'rgba(30, 10, 90, .4)'; g.shadowBlur = fs * 1.3; g.shadowOffsetY = fs * 0.35;
+    rr(bx, by, w, h, h / 2); g.fillStyle = v; g.fill();
+    g.shadowColor = 'transparent'; g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.4)'; rr(bx + .5, by + .5, w - 1, h - 1, h / 2); g.stroke();
+    // star, then the word (star on the reading side)
+    const sx = rtl ? bx + w - fs * 0.8 - star : bx + fs * 0.8 + star, sy = by + h / 2;
+    g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? star * 0.48 : star; g[i ? 'lineTo' : 'moveTo'](sx + r * Math.cos(a), sy + r * Math.sin(a)); }
+    g.closePath(); g.fillStyle = '#fff'; g.fill();
+    g.direction = rtl ? 'rtl' : 'ltr';
+    g.fillText(text, rtl ? bx + fs * 0.8 : sx + star + fs * 0.42, sy + fs * (rtl ? 0.02 : 0.06));
+    g.restore();
+  }
   function buildStrip() {
     const step = cardW + gap, top = cy - cardH / 2;
     fsLabel = Math.max(W >= 700 ? 10.5 : 9, cardW * 0.036);
@@ -182,6 +201,7 @@ export function createLensCarousel(opts) {
       g.save(); rr(x, top, cardW, cardH, Math.max(12, cardW * 0.085)); g.clip();
       if (it.image && (it.image.complete !== false)) drawCover(it.image, x, top, cardW, cardH);
       g.restore();
+      if (it.badge) badge(it.badge, x, top);
       // small number above (like "DAY 1"), name below
       // the type of work above each card (e.g. "UI UX Design"), clear and readable
       g.direction = rtl ? 'rtl' : 'ltr';
