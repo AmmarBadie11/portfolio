@@ -9,7 +9,7 @@ hero: /images/projects/dosomething-project-first.webp
 cover_home: /images/projects/dosomething-cover-home.webp
 year: '2021'
 order: 4
-featured: true
+badge: false
 draft: false
 role: UI UX Designer
 role_ar: مصمم UI UX
@@ -18,7 +18,7 @@ platform_ar: موقع ويب عربي
 duration: ''
 duration_ar: ''
 tools: []
-behance: ''
+behance: https://www.behance.net/gallery/260341859/Do-Something-Jeddah-City-Guide-UI-UX-Case-Study
 live: ''
 prototype: ''
 glance:
@@ -74,4 +74,5 @@ gallery:
   - /images/projects/dosomething-page-weekend.webp
 learned: ''
 learned_ar: ''
+featured: true
 ---
