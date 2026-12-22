@@ -1,0 +1,20 @@
+---
+// Page not found: the home page's hero with its own words, then the contact section.
+// Cloudflare shows it for any wrong address (wrangler.jsonc); addresses under /ar get the Arabic one.
+export { langPaths as getStaticPaths } from '../../i18n';
+import { langOf } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import GlassNav from '../../components/GlassNav.astro';
+import Hero from '../../components/Hero.astro';
+import Contact from '../../components/Contact.astro';
+import WhatsAppFloat from '../../components/WhatsAppFloat.astro';
+const ar = langOf(Astro.url) === 'ar';
+---
+<Base title={ar ? 'الصفحة غير موجودة | عمار بديع' : 'Page not found — Ammar Badie'} noindex>
+  <GlassNav width="1000px" inner />
+  <WhatsAppFloat />
+  <main>
+    <Hero lost />
+    <Contact />
+  </main>
+</Base>

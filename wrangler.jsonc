@@ -2,5 +2,5 @@
   // Cloudflare settings: a ready-built static site, no server code
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }

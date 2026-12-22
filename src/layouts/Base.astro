@@ -9,6 +9,7 @@ const {
   description = ar
     ? 'معرض أعمال عمار بديع، مصمم UI UX ومطوّر واجهات يصمم ويبني المواقع والتطبيقات منذ 2018.'
     : 'Portfolio of Ammar Badie, UI/UX designer and front-end developer designing and building websites and product interfaces since 2018.',
+  noindex = false,   // the "page not found" page stays out of search results
 } = Astro.props;
 const tw = twins(Astro.url);
 const abs = (p: string) => new URL(p, Astro.site).href;
@@ -32,10 +33,14 @@ const og = abs(ar ? '/images/og-ar.jpg' : '/images/og.jpg');
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={abs(tw[lang])} />
-    <link rel="canonical" href={abs(tw[lang])} />
-    <link rel="alternate" hreflang="en" href={abs(tw.en)} />
-    <link rel="alternate" hreflang="ar" href={abs(tw.ar)} />
-    <link rel="alternate" hreflang="x-default" href={abs(tw.en)} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={abs(tw[lang])} />
+        <link rel="alternate" hreflang="en" href={abs(tw.en)} />
+        <link rel="alternate" hreflang="ar" href={abs(tw.ar)} />
+        <link rel="alternate" hreflang="x-default" href={abs(tw.en)} />
+      </Fragment>
+    )}
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

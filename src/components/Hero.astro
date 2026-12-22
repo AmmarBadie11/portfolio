@@ -18,14 +18,25 @@ const t = ar ? {
   work: 'View my work', cv: 'Download CV', aria: 'Introduction', app: 'Buqsha app, live demo', frame: 'Buqsha meal subscription app, interactive demo',
   note: ['I designed & built this.', 'Go on, tap it!'], capName: 'Buqsha', cap: ', a meal subscription app. Designed in Figma, built in code. Go ahead, tap around.', again: 'Start again',
 };
+// the "page not found" page is this same hero with its own words
+const { lost = false } = Astro.props;
+if (lost) Object.assign(t, ar ? {
+  title: ['عذرًا، 404', 'هذه الصفحة غير موجودة'], mobileTitle: ['عذرًا، 404', 'هذه الصفحة', 'غير موجودة'], since: '', aria: 'الصفحة غير موجودة',
+  intro: 'ربما تغيّر الرابط أو فيه خطأ بسيط. ارجع إلى الرئيسية، أو تصفّح أعمالي.',
+  note: ['بما أنك هنا', 'اطلب غداءك!'],
+} : {
+  title: ['Oops, 404.', 'This page isn’t here.'], mobileTitle: ['Oops, 404.', 'This page', 'isn’t here.'], since: '', aria: 'Page not found',
+  intro: 'The link may have changed, or the address has a small typo. Head back home, or have a look at my work.',
+  note: ['Since you’re here,', 'order some lunch!'],
+});
 const {
   name = t.name,
   title = t.title,
   mobileTitle = t.mobileTitle,   // phones: 3 short lines
   since = t.since,
   intro = t.intro,
-  primary = { label: t.work, href: '#work' },
-  secondary = { label: t.cv, href: cv || '#contact' },
+  primary = lost ? { label: ar ? 'العودة للرئيسية' : 'Back to home', href: link('/', lang) } : { label: t.work, href: '#work' },
+  secondary = lost ? { label: t.work, href: link('/work', lang) } : { label: t.cv, href: cv || '#contact' },
   photo = null,
 } = Astro.props;
 ---
@@ -38,7 +49,9 @@ const {
       <div class="hang">
         <svg class="cords" aria-hidden="true"><path d="" /><path d="" /></svg>
         <span class="nail" aria-hidden="true"></span>
-        <p class="status" data-glass="nav" data-glass-bezel="0.5" data-glass-depth="1" data-glass-single>{ar
+        <p class="status" data-glass="nav" data-glass-bezel="0.5" data-glass-depth="1" data-glass-single>{lost ? (ar
+          ? <Fragment><span class="l1"><span class="tube">لا <span class="bad">ش</span>يء</span></span><span class="l2"><span class="tube t2">هنا <span class="bad b2">الآن</span></span></span></Fragment>
+          : <Fragment><span class="l1"><span class="tube">Not<span class="bad">h</span>ing</span></span><span class="l2"><span class="tube t2">to s<span class="bad b2">e</span>e</span></span></Fragment>) : ar
           ? <Fragment><span class="l1"><span class="tube">متا<span class="bad">ح</span> حاليًا</span></span><span class="l2"><span class="tube t2">للعمل <span class="bad b2">معك</span></span></span></Fragment>
           : <Fragment><span class="l1"><span class="tube">Avai<span class="bad">l</span>able</span></span><span class="l2"><span class="tube t2">for wo<span class="bad b2">r</span>k</span></span></Fragment>}</p>
       </div>
@@ -46,11 +59,11 @@ const {
       <p class="intro-text">{intro}</p>
       <div class="cta">
         <a class="btn primary lg-light" data-glass="button" href={primary.href}>{primary.label}</a>
-        <a class="btn ghost" data-glass="button" href={secondary.href} {...(cv ? { download: 'Ammar-Badie-CV.pdf', target: '_blank' } : {})}>{secondary.label}
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <a class="btn ghost" data-glass="button" href={secondary.href} {...(cv && !lost ? { download: 'Ammar-Badie-CV.pdf', target: '_blank' } : {})}>{secondary.label}
+          {!lost && <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>}
         </a>
       </div>
-      <p class="since">{since}</p>
+      {since && <p class="since">{since}</p>}
     </div>
 
     <!-- live demo: the Buqsha app, designed in Figma and built in code, running inside a phone -->
