@@ -48,7 +48,7 @@ collections:
       - { name: summary, label: One-line summary, widget: text, hint: "One short sentence under the title" }
       - { name: summary_ar, label: "وصف في سطر (عربي)", widget: text, required: false }
       - { name: category, label: Type, widget: select, options: ["UI UX Design", "Web Design"] }
-      - { name: cover, label: Cover image, widget: image, hint: "WebP, about 1600×1200" }
+      - { name: cover, label: Cover image, widget: image, hint: "1600×1200 (4:3), shown in full on the project page and the projects page. The home page card is tall and shows the middle of the picture, so keep the important part in the centre" }
       - { name: year, label: Year, widget: string, required: false }
       - { name: order, label: Order, widget: number, default: 99, value_type: int, hint: "Smaller numbers show first" }
       - { name: featured, label: Show on the home page, widget: boolean, default: true }
