@@ -42,7 +42,7 @@ export function bend(node, o, pick, over) {
   const skin = document.createElement('span');                  // the glass's own tint and light, laid over the picture
   cv.className = 'lg-canvas'; skin.className = 'lg-skin'; cv.setAttribute('aria-hidden', 'true'); skin.setAttribute('aria-hidden', 'true');
   node.prepend(cv, skin);
-  const menu = node.matches('.sheet'), fixed = node.matches('.gnav, .wa'), logos = node.matches('.capsule');
+  const menu = node.matches('.sheet, .hov .pbtn'), fixed = node.matches('.gnav, .wa'), logos = node.matches('.capsule');
   // big clear glass: only the bending rim is painted; the middle is really see-through, so it can never lag
   const hollow = logos || node.matches('.contact .card');
   if (hollow) node.classList.add('lg-hollow');
