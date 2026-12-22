@@ -1,4 +1,17 @@
 {
-  "computer": ["buqsha", "mersah", "car-marketplace", "falak", "property-app", "construction-website", "roza", "dare"],
+  "computer": [
+    "buqsha",
+    "mersah",
+    "bssatha",
+    "car-marketplace",
+    "do-something",
+    "falak",
+    "nshr-real-estate",
+    "property-app",
+    "arob",
+    "construction-website",
+    "roza",
+    "dare"
+  ],
   "phone": []
 }
