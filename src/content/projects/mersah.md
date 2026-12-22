@@ -2,7 +2,7 @@
 title: Mersah
 title_ar: مرساة
 summary: An Arabic platform that helps business owners understand bank financing before they sign.
-summary_ar: منصة معرفية واستشارية تساعد أصحاب المشاريع على فهم التمويل المصرفي قبل التوقيع عليه.
+summary_ar: منصة تساعد أصحاب المشاريع على فهم التمويل المصرفي قبل توقيعه.
 category: UI UX Design
 cover: /images/projects/mersah-cover-projects.webp
 hero: /images/projects/mersah-project-first.webp
@@ -52,10 +52,14 @@ approach:
       title_ar: الهيكلة
       text: The sitemap, the visitor path and the order of the home page.
       text_ar: خريطة الموقع ومسار الزائر وترتيب الصفحة الرئيسية.
-    - title: Design
-      title_ar: التصميم
-      text: The visual identity, the components and 12 pages from one design system.
-      text_ar: الهوية البصرية والمكوّنات و12 صفحة من نظام تصميم واحد.
+    - title: Design system
+      title_ar: نظام التصميم
+      text: The visual identity, colors, text styles and shared components.
+      text_ar: الهوية البصرية والألوان وأنماط النصوص والمكوّنات.
+    - title: Page design
+      title_ar: تصميم الصفحات
+      text: 12 Arabic pages, all built from the same system.
+      text_ar: 12 صفحة عربية، كلها مبنية من نفس النظام.
   insight: Knowledge before selling. Teach the visitor first, and the booking comes after.
   insight_ar: المعرفة قبل البيع. علّم الزائر أولًا، والحجز يأتي بعدها.
 decisions:
