@@ -4,7 +4,7 @@ title_ar: بقشة
 summary: A lunch subscription app that brings a healthy meal to your office every workday.
 summary_ar: تطبيق اشتراك غداء يوصّل وجبة صحية إلى مكتبك كل يوم عمل.
 category: UI UX Design
-cover: /images/work/w7.webp
+cover: /images/projects/buqsha-cover.webp
 year: '2026'
 order: 1
 featured: true
@@ -70,21 +70,21 @@ decisions:
     what_ar: لكل يوم وجبة محدّدة، وقائمة تبديل تعرض البدائل بسعراتها.
     why: It removes the daily decision but keeps control.
     why_ar: يلغي القرار اليومي ويُبقي التحكم بيد المستخدم.
-    image: /images/projects/buqsha/meal-2.webp
+    image: /images/projects/buqsha-meal-mockup.webp
   - title: Pause a day, keep your meals
     title_ar: أوقف يومًا واحتفظ بوجباتك
     what: Tap a coming day to pause it, and the end date moves forward by itself.
     what_ar: اضغط على يوم قادم لإيقافه، ويتمدّد تاريخ انتهاء الاشتراك تلقائيًا.
     why: Paying for meals you can't eat is the main reason people cancel.
     why_ar: الدفع مقابل وجبات لا تأكلها من أهم أسباب إلغاء الاشتراك.
-    image: /images/projects/buqsha/sub-2.webp
+    image: /images/projects/buqsha-plans-mockup.webp
   - title: Know when lunch arrives
     title_ar: اعرف متى يصل غداؤك
     what: A delivery window on the home screen, then live tracking with clear steps.
     what_ar: موعد التوصيل في الشاشة الرئيسية، ثم تتبع مباشر بمراحل واضحة.
     why: At the office, certainty matters more than speed.
     why_ar: في المكتب، وضوح الموعد أهم من السرعة.
-    image: /images/projects/buqsha/track.webp
+    image: /images/projects/buqsha-tracking-mockup.webp
 metrics:
   - value: '50'
     label: Screens designed
