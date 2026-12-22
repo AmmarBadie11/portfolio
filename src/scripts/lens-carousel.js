@@ -13,7 +13,7 @@ export function createLensCarousel(opts) {
 
   const src = document.createElement('canvas');
   const g = src.getContext('2d');
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: !/(Chrome|Chromium)\/\d+/.test(navigator.userAgent) });
   if (!gl) return null;
 
   const vs = `attribute vec2 p; varying vec2 vUv;
@@ -220,6 +220,7 @@ export function createLensCarousel(opts) {
     gl.uniform1f(u.A, 0.45);
     gl.uniform1f(u.Ch, 0.0);   // no rainbow split on the project cards
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    canvas.__v = (canvas.__v || 0) + 1;   // tells the painted glass (iPhone) that the picture changed
     notify();
   }
   // tells the page where the cards are now (for the button shown over a card)

@@ -35,33 +35,12 @@
 }
 .lg:hover::after { opacity: 1; }
 
-/* iPhone, Safari and Firefox (no live bending there): real-looking glass from layers.
-   Values are written out in full: Safari does not read variables inside -webkit-backdrop-filter. */
-.lg-frost { -webkit-backdrop-filter: blur(6px) saturate(180%) brightness(1.12); backdrop-filter: blur(6px) saturate(180%) brightness(1.12); }
-.lg-frost.lg-layers, .lg-frost.lg-bent { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.lg-canvas, .lg-mid, .lg-rim, .lg-shine { position: absolute !important; inset: 0; z-index: -1; width: 100%; height: 100%; margin: 0 !important; padding: 0 !important; border-radius: inherit; pointer-events: none; display: block; }
-.lg-mid { -webkit-backdrop-filter: blur(3px) saturate(170%) brightness(1.1); backdrop-filter: blur(3px) saturate(170%) brightness(1.1); }
-.lg-rim {
-  -webkit-backdrop-filter: blur(9px) saturate(220%) brightness(1.55); backdrop-filter: blur(9px) saturate(220%) brightness(1.55);
-  --e: 11px;
-  -webkit-mask: linear-gradient(#000, transparent var(--e), transparent calc(100% - var(--e)), #000), linear-gradient(90deg, #000, transparent var(--e), transparent calc(100% - var(--e)), #000);
-          mask: linear-gradient(#000, transparent var(--e), transparent calc(100% - var(--e)), #000), linear-gradient(90deg, #000, transparent var(--e), transparent calc(100% - var(--e)), #000);
-}
-/* small glass: a thinner rim, so it stays off the text */
-.status > .lg-rim, .pbtn > .lg-rim, .kicker > .lg-rim { --e: 6px; }
-/* the moving lens lies over a word: no blur there, only light */
-:is(.lens, .pill-on) > .lg-mid { -webkit-backdrop-filter: brightness(1.12) saturate(150%); backdrop-filter: brightness(1.12) saturate(150%); }
-:is(.lens, .pill-on) > .lg-rim { display: none; }
-/* the light itself: a bright crescent on top, a softer one below, a faint inner glow all round.
-   This is what makes the glass visible over plain black, where there is nothing to bend. */
-.lg-shine {
-  background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.03) 38%, rgba(255,255,255,0) 60%, rgba(255,255,255,.07));
-  box-shadow: inset 0 1.5px 1px -0.5px rgba(255,255,255,.75), inset 0 -1.5px 1px -0.5px rgba(255,255,255,.4), inset 1px 0 1px -0.5px rgba(255,255,255,.28), inset -1px 0 1px -0.5px rgba(255,255,255,.28), inset 0 0 12px rgba(255,255,255,.1);
-}
-.gnav-wrap.light .lg-shine, .projects .lg-shine, .wa.light .lg-shine { background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.1) 45%, rgba(255,255,255,.3)); box-shadow: inset 0 1.5px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.6), inset 0 0 0 .5px rgba(0,0,0,.09), inset 0 0 12px rgba(255,255,255,.5); }
-.projects .hov .lg-shine { background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.04) 45%, rgba(255,255,255,.1)); box-shadow: inset 0 1.5px 1px -0.5px rgba(255,255,255,.75), inset 0 -1.5px 1px -0.5px rgba(255,255,255,.4), inset 0 0 12px rgba(255,255,255,.12); }
-/* menu open: the bar gives its glass to the panel */
-.gnav-wrap.menu-on .gnav > :is(.lg-mid, .lg-rim, .lg-shine) { display: none; }
+/* iPhone, Safari and Firefox: the bent picture of the page (canvas) lies at the bottom; above it the
+   glass's own tint, light and shadow, taken from the element itself, so it looks the same as in Chrome */
+.lg-canvas, .lg-skin { position: absolute !important; inset: 0; width: 100%; height: 100%; margin: 0 !important; padding: 0 !important; border-radius: inherit; pointer-events: none; display: block; }
+.lg-canvas { z-index: -3; }
+.lg-skin { z-index: -2; background: inherit; box-shadow: inherit; }
+.gnav-wrap.menu-on .gnav > :is(.lg-canvas, .lg-skin) { display: none; }
 
 /* phones, below the fold: same look, no live backdrop filter */
 .lg-lite { background: var(--lg-tint-lite, rgba(255, 255, 255, 0.07)); }

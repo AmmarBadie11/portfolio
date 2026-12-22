@@ -3,8 +3,8 @@
 // behind it: the edges bend the background like a thick lens (with a little
 // rainbow split), the middle stays clear and lightly frosted.
 // Real refraction needs SVG filters inside backdrop-filter, which Chrome/Edge
-// support. iPhone / Safari / Firefox: the contact card and the clients' capsule bend a painted copy
-// of what is behind them (glass-canvas.js); everything else gets a clear, bright-rimmed glass.
+// support. iPhone / Safari / Firefox cannot do that, so there the piece of page under the glass is
+// painted and bent by glass-canvas.js, with the same maths: the look is the same.
 //
 // Options per element (data attributes):
 //   data-glass="nav" | "button" | "lens" | "pill"   preset
@@ -12,7 +12,7 @@
 //   data-glass-depth   how strongly the rim bends the background (px)
 //   data-glass-blur    frost amount
 
-import { bend, contactScene, logosScene } from './glass-canvas.js';
+import { bend, under } from './glass-canvas.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 // bezel / depth are shares of the element's height (like the iPhone: the
@@ -164,19 +164,14 @@ export function glassify(node) {
     single: true,   // one bend per glass (no rainbow split): a third of the work on every frame
   };
   const refract = canRefract;
-  node.classList.add('lg', refract ? 'lg-refract' : 'lg-frost');
+  node.classList.add('lg', refract ? 'lg-refract' : 'lg-painted');
   const state = { filter: null, w: 0, h: 0 };
   node.__glass = state;
 
   if (!refract) {
-    const scene = node.matches('.contact .card') ? contactScene(node) : node.matches('.logos .capsule') ? logosScene(node) : null;
-    const layer = c => { const i = document.createElement('span'); i.className = c; i.setAttribute('aria-hidden', 'true'); return i; };
-    // the light goes on top; under it either the bent picture, or two see-through layers:
-    // a clear middle, and a rim that blurs and brightens what passes under it
-    const shine = layer('lg-shine');
-    node.prepend(shine);
-    if (scene && bend(node, o, scene)) node.classList.add('lg-bent');
-    else if (!node.matches('.sheet')) { node.prepend(layer('lg-mid'), layer('lg-rim')); node.classList.add('lg-layers'); }
+    const u = under(node);
+    // after the page has settled, so the first reading is right
+    if (u) requestAnimationFrame(() => { if (bend(node, o, u.pick, u.over)) node.classList.add('lg-bent'); });
   }
 
   if (refract) {
