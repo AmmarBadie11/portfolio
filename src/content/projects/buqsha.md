@@ -9,6 +9,7 @@ hero: /images/projects/buqsha-project-first.webp
 cover_home: /images/projects/buqsha-cover-home.webp
 year: '2026'
 order: 1
+badge: true
 draft: false
 role: Product designer & front-end developer
 role_ar: مصمم المنتج ومطوّر الواجهات
