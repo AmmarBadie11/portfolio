@@ -77,7 +77,7 @@ decisions:
     what_ar: اضغط على يوم قادم لإيقافه، ويتمدّد تاريخ انتهاء الاشتراك تلقائيًا.
     why: Paying for meals you can't eat is the main reason people cancel.
     why_ar: الدفع مقابل وجبات لا تأكلها من أهم أسباب إلغاء الاشتراك.
-    image: /images/projects/buqsha-plans-mockup.webp
+    image: /images/projects/buqsha-pause-mockup.webp
   - title: Know when lunch arrives
     title_ar: اعرف متى يصل غداؤك
     what: A delivery window on the home screen, then live tracking with clear steps.
