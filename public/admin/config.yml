@@ -61,8 +61,8 @@ collections:
       - { name: duration_ar, label: "المدة (عربي)", widget: string, required: false }
       - { name: tools, label: Tools, widget: list, required: false }
       - { name: behance, label: Behance case study link, widget: string, required: false, hint: "The Behance button shows only when this is filled" }
-      - { name: live, label: Live website link, widget: string, required: false }
-      - { name: prototype, label: Prototype link, widget: string, required: false }
+      - { name: live, label: Live website link, widget: string, required: false, hint: "Web Design projects: shows the Visit the Site button, in place of the prototype button. Example: https://nshr-re.com" }
+      - { name: prototype, label: Prototype link, widget: string, required: false, hint: "Shows the Try the Prototype button (hidden on Web Design projects that have a live website link)" }
       - name: glance
         label: At a glance
         widget: object

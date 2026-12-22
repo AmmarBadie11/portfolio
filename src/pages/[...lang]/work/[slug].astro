@@ -21,9 +21,13 @@ const t = ar ? {
   by: 'عمار بديع', role: 'الدور', platform: 'المنصة', year: 'السنة', tools: 'الأدوات', back: 'كل المشاريع', be: 'دراسة الحالة كاملة', proto: 'جرّب النموذج', live: 'زيارة الموقع', cover: 'الغلاف',
   glance: 'نظرة سريعة', problem: 'المشكلة', did: 'ماذا قدّمت', result: 'النتيجة', how: 'كيف تعاملت معها', insight: 'أهم ملاحظة', designed: 'ماذا صمّمت، ولماذا', what: 'ماذا', why: 'لماذا', final: 'التصميم النهائي', enlarge: 'تكبير', image: 'صورة', screen: 'شاشة', more: 'عرض المزيد', gal: 'معرض الصور', close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية',
 } : {
-  by: 'Ammar Badie', role: 'Role', platform: 'Platform', year: 'Year', tools: 'Tools', back: 'All projects', be: 'Full Case Study', proto: 'Try the Prototype', live: 'Visit the Website', cover: 'cover',
+  by: 'Ammar Badie', role: 'Role', platform: 'Platform', year: 'Year', tools: 'Tools', back: 'All projects', be: 'Full Case Study', proto: 'Try the Prototype', live: 'Visit the Site', cover: 'cover',
   glance: 'At a glance', problem: 'The problem', did: 'What I did', result: 'The result', how: 'How I approached it', insight: 'Key insight', designed: 'What I designed, and why', what: 'What', why: 'Why', final: 'Final design', enlarge: 'Enlarge', image: 'image', screen: 'screen', more: 'Load More', gal: 'Image gallery', close: 'Close', prev: 'Previous image', next: 'Next image',
 };
+// the live site's address works with or without https:// in front
+const live = d.live?.trim() ? (/^https?:\/\//i.test(d.live.trim()) ? d.live.trim() : 'https://' + d.live.trim()) : '';
+// web design work with a live site: "Visit the Site" takes the place of "Try the Prototype"
+const showProto = !!d.prototype && !(d.category === 'Web Design' && live);
 // our own prototype knows which language to send people back to
 const proto = d.prototype && ar && d.prototype.startsWith('/') ? d.prototype + (d.prototype.includes('?') ? '&' : '?') + 'ar' : d.prototype;
 const facts = [
@@ -47,15 +51,15 @@ const ext = (u?: string) => !!u && /^https?:/.test(u);
         <p class="cat">{categories[d.category][lang]}</p>
         <h1>{d.title}</h1>
         <p class="sub">{d.summary}</p>
-        {(d.behance || d.live || d.prototype) && (
+        {(d.behance || live || showProto) && (
           <div class="ctas">
             {d.behance && (
               <a class="btn-glass lg-light be" data-glass="button" href={d.behance} target="_blank" rel="noopener">
                 <img src="/images/behance.webp" alt="" width="22" height="22" />{t.be}
               </a>
             )}
-            {d.prototype && <a class="btn-glass" data-glass="button" href={proto} target={ext(proto) ? '_blank' : undefined} rel="noopener">{t.proto}</a>}
-            {d.live && <a class="btn-glass" data-glass="button" href={d.live} target="_blank" rel="noopener">{t.live} <span aria-hidden="true">{ar ? '↖' : '↗'}</span></a>}
+            {showProto && <a class="btn-glass" data-glass="button" href={proto} target={ext(proto) ? '_blank' : undefined} rel="noopener">{t.proto}</a>}
+            {live && <a class="btn-glass" data-glass="button" href={live} target="_blank" rel="noopener">{t.live} <span aria-hidden="true">{ar ? '↖' : '↗'}</span></a>}
           </div>
         )}
         {facts.length > 0 && (
