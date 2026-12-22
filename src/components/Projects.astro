@@ -182,7 +182,7 @@ const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).tit
     if (!geo) return;
     const k = touch ? (geo.settled ? mod(Math.round(geo.pos) + (rtl && geo.flat === 2 ? 1 : 0)) : -1)
       : (mouse && !geo.dragging ? cardAt(mouse.x, mouse.y) : -1);
-    let me = spots.find(s => s.k === k);
+    let me = k < 0 ? undefined : spots.find(s => s.k === k);
     if (k >= 0 && !me) {                                         // a card without a button yet: take the one idle the longest
       me = spots.filter(s => !s.hov.classList.contains('on')).sort((a, b) => a.off - b.off)[0] || spots.sort((a, b) => a.off - b.off)[0];
       const it = items[k] as any;
