@@ -117,7 +117,7 @@ collections:
           - { name: what_ar, label: "ماذا صمّمت (عربي)", widget: text, required: false }
           - { name: why, label: Why, widget: text }
           - { name: why_ar, label: "لماذا (عربي)", widget: text, required: false }
-          - { name: image, label: Screen, widget: image, required: false }
+          - { name: image, label: Screen, widget: image, required: false, hint: "1200×1020, fills the frame. A bare tall phone screen also works and is shown whole" }
       - name: metrics
         label: Result numbers
         widget: list

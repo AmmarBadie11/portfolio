@@ -1,4 +1,6 @@
 ---
+import { readFile } from 'node:fs/promises';
+import { imageMetadata } from 'astro/assets/utils';
 // One project. Built so a recruiter gets the story in 2–3 minutes:
 // at a glance → the problem → how I thought → what I designed and why → the result.
 // Every section only shows when the project has content for it.
@@ -24,6 +26,12 @@ const t = ar ? {
   by: 'Ammar Badie', role: 'Role', platform: 'Platform', year: 'Year', tools: 'Tools', back: 'All projects', be: 'Full Case Study', proto: 'Try the Prototype', live: 'Visit the Site', cover: 'cover',
   glance: 'At a glance', problem: 'The problem', did: 'What I did', result: 'The result', how: 'How I approached it', insight: 'Key insight', designed: 'What I designed, and why', what: 'What', why: 'Why', final: 'Final design', enlarge: 'Enlarge', image: 'image', screen: 'screen', more: 'Load More', gal: 'Image gallery', close: 'Close', prev: 'Previous image', next: 'Next image',
 };
+// "What I designed" pictures: a ready 1200x1020 picture fills the frame edge to edge;
+// a bare tall phone screen keeps some room around it
+const fills = async (src?: string) => {
+  try { const m = await imageMetadata(await readFile('public' + src), src!); return m.width / m.height > 1; } catch { return false; }
+};
+const full = await Promise.all((d.decisions || []).map((x: any) => fills(x.image)));
 // the live site's address works with or without https:// in front
 const live = d.live?.trim() ? (/^https?:\/\//i.test(d.live.trim()) ? d.live.trim() : 'https://' + d.live.trim()) : '';
 // web design work with a live site: "Visit the Site" takes the place of "Try the Prototype"
@@ -124,7 +132,7 @@ const ext = (u?: string) => !!u && /^https?:/.test(u);
           <div class="decisions">
             {d.decisions.slice(0, 3).map((x, i) => (
               <article class={`dec ${x.image ? '' : 'noimg'} ${i % 2 ? 'flip' : ''}`} data-reveal>
-                {x.image && <button class="shot" type="button" data-zoom={x.image} aria-label={`${t.enlarge}: ${x.title}`}><img src={x.image} alt={x.title} loading="lazy" decoding="async" /></button>}
+                {x.image && <button class:list={["shot", { full: full[i] }]} type="button" data-zoom={x.image} aria-label={`${t.enlarge}: ${x.title}`}><img src={x.image} alt={x.title} loading="lazy" decoding="async" /></button>}
                 <div class="txt">
                   <h3>{x.title}</h3>
                   <p class="what"><span>{t.what}</span>{x.what}</p>
@@ -227,7 +235,8 @@ const ext = (u?: string) => !!u && /^https?:/.test(u);
   .dec.flip .shot { order: 2; }
   .dec.noimg { grid-template-columns: 1fr; padding: 28px; }
   .dec .shot { aspect-ratio: 4 / 3.4; border-radius: 20px; background: #16161a; }
-  .dec .shot img { width: auto; height: 92%; max-width: 92%; margin: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 18px 50px -20px rgba(0,0,0,.8); }
+  .dec .shot.full img { width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 0; box-shadow: none; }
+  .dec .shot:not(.full) img { width: auto; height: 92%; max-width: 92%; margin: auto; object-fit: contain; border-radius: 16px; box-shadow: 0 18px 50px -20px rgba(0,0,0,.8); }
   .dec h3 { margin: 0; font-weight: 500; font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -0.02em; line-height: 1.2; }
   .dec p { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: #d4d4d8; }
   .dec p span { display: block; margin-bottom: 4px; font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #71717a; }
