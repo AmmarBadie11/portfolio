@@ -97,8 +97,8 @@ metrics:
   - value: '1'
     label: Coded prototype
     label_ar: نموذج مبني بالكود
-result: ''
-result_ar: ''
+result: A complete app, from choosing a plan to lunch arriving, designed in Figma and built as a working prototype you can try yourself.
+result_ar: تطبيق متكامل من اختيار الباقة إلى وصول الغداء، مصمّم في Figma ومبني كنموذج تفاعلي تقدر تجرّبه بنفسك.
 gallery:
   - /images/projects/buqsha/onb1.webp
   - /images/projects/buqsha/browse.webp
