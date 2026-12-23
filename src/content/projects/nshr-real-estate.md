@@ -9,7 +9,7 @@ cover: /images/projects/nshr-cover-projects-marble.webp
 hero: /images/projects/nshr-project-first.webp
 cover_home: /images/projects/nshr-cover-home-marble.webp
 year: '2025'
-order: 8
+order: 9
 badge: false
 draft: false
 role: Website designer & developer
@@ -69,10 +69,14 @@ metrics: []
 result: A website that lets the buyer browse projects, compare the details and then get in touch with a clear idea.
 result_ar: موقع يتصفّح فيه المشتري المشاريع ويقارن التفاصيل، ثم يتواصل وهو يعرف ماذا يريد.
 gallery:
-  - /images/projects/nshr-page-home.webp
-  - /images/projects/nshr-page-projects.webp
-  - /images/projects/nshr-page-project.webp
-  - /images/projects/nshr-page-about.webp
+  - /images/projects/nshr-gal-1.webp
+  - /images/projects/nshr-gal-2.webp
+  - /images/projects/nshr-gal-3.webp
+  - /images/projects/nshr-gal-4.webp
+  - /images/projects/nshr-gal-5.webp
+  - /images/projects/nshr-gal-6.webp
+  - /images/projects/nshr-gal-7.webp
+  - /images/projects/nshr-gal-8.webp
 learned: ''
 learned_ar: ''
 featured: true
