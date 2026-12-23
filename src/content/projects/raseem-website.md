@@ -5,11 +5,11 @@ summary: Website for a Saudi real estate developer with more than 15 years of ex
 summary_ar: موقع لشركة تطوير عقاري سعودية بخبرة تتجاوز 15 سنة.
 category:
   - Web Design
-cover: /images/projects/raseem-cover-projects.webp
+cover: /images/projects/raseem-cover-projects-v2.webp
 hero: /images/projects/raseem-project-first.webp
 cover_home: ''
 year: ''
-order: 9
+order: 11
 badge: false
 draft: false
 role: Website designer & developer
@@ -69,7 +69,7 @@ decisions:
     what_ar: صفحة مشاريع فيها فلاتر للنوع والحالة والمدينة.
     why: Buyers reach what suits them faster.
     why_ar: المشتري يصل لما يناسبه أسرع.
-    image: /images/projects/raseem-d0.webp
+    image: /images/projects/raseem-d0-v2.webp
   - title: Floor plans you can click
     title_ar: مخططات قابلة للضغط
     what: Each building plan shows numbered units that open their details.
@@ -83,15 +83,20 @@ decisions:
     what_ar: نموذج تواصل وحجز قصير بجانب صورة داخلية حقيقية.
     why: The request reaches the team ready to follow up.
     why_ar: الطلب يصل للفريق جاهزًا للمتابعة.
-    image: /images/projects/raseem-d2.webp
+    image: /images/projects/raseem-d2-v2.webp
 metrics: []
 result: Raseem moved from sending plans by hand to a website where every project, plan and booking request lives in one place.
 result_ar: انتقلت رسيم من إرسال المخططات يدويًا إلى موقع يجمع كل مشروع ومخطط وطلب حجز في مكان واحد.
 gallery:
-  - /images/projects/raseem-page-1.webp
-  - /images/projects/raseem-page-2.webp
-  - /images/projects/raseem-page-3.webp
-  - /images/projects/raseem-page-4.webp
+  - /images/projects/raseem-gal-1.webp
+  - /images/projects/raseem-gal-2.webp
+  - /images/projects/raseem-gal-3.webp
+  - /images/projects/raseem-gal-4.webp
+  - /images/projects/raseem-gal-5.webp
+  - /images/projects/raseem-gal-6.webp
+  - /images/projects/raseem-gal-7.webp
+  - /images/projects/raseem-gal-8.webp
+  - /images/projects/raseem-gal-9.webp
 learned: ''
 learned_ar: ''
 ---
