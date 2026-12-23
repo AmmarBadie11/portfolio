@@ -1,6 +1,6 @@
 ---
-title: Idris Academy
-title_ar: أكاديمية ادرس
+title: Idris Academy | Landing Page
+title_ar: أكاديمية ادرس | صفحة هبوط
 summary: A landing page for a program that follows up the English school curriculum with children.
 summary_ar: صفحة هبوط لبرنامج يتابع منهج الإنجليزي المدرسي مع الأطفال.
 category:
@@ -9,7 +9,7 @@ cover: /images/projects/idris-academy-cover-projects.webp
 hero: /images/projects/idris-academy-project-first.webp
 cover_home: /images/projects/idris-academy-cover-home.webp
 year: '2026'
-order: 7
+order: 4
 badge: false
 draft: false
 role: Website designer & developer
