@@ -5,11 +5,11 @@ summary: Website for a medical call center and digital services company in Saudi
 summary_ar: موقع لشركة مراكز اتصال طبية وخدمات رقمية في السعودية.
 category:
   - Web Design
-cover: /images/projects/4d-cover-projects.webp
-hero: /images/projects/4d-project-first.webp
+cover: /images/projects/4d-cover-projects-v3.webp
+hero: /images/projects/4d-project-first-v2.webp
 cover_home: ''
 year: ''
-order: 15
+order: 17
 badge: false
 draft: false
 role: Website designer & developer
@@ -76,7 +76,7 @@ decisions:
     what_ar: الأرقام وشعارات الشركاء في بداية الرئيسية.
     why: Large clients look for proof before they call.
     why_ar: العملاء الكبار يبحثون عن الدليل قبل التواصل.
-    image: /images/projects/4d-d1.webp
+    image: /images/projects/4d-d1-v2.webp
   - title: Careers on the site
     title_ar: التوظيف من الموقع
     what: A complete application form with CV upload.
@@ -88,10 +88,14 @@ metrics: []
 result: 4D now receives orders through its website, spends less time on routine questions and looks more formal to its clients.
 result_ar: صارت 4D تستقبل الطلبات عبر موقعها، وتقضي وقتًا أقل في الأسئلة المتكررة، وتبدو أكثر رسمية أمام عملائها.
 gallery:
-  - /images/projects/4d-page-1.webp
-  - /images/projects/4d-page-2.webp
-  - /images/projects/4d-page-3.webp
-  - /images/projects/4d-page-4.webp
+  - /images/projects/4d-gal-1.webp
+  - /images/projects/4d-gal-2.webp
+  - /images/projects/4d-gal-3.webp
+  - /images/projects/4d-gal-4.webp
+  - /images/projects/4d-gal-5.webp
+  - /images/projects/4d-gal-6.webp
+  - /images/projects/4d-gal-7.webp
+  - /images/projects/4d-gal-8.webp
 learned: ''
 learned_ar: ''
 ---
