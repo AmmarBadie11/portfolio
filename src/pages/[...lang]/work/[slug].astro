@@ -6,6 +6,7 @@ import { imageMetadata } from 'astro/assets/utils';
 // Every section only shows when the project has content for it.
 import { getCollection } from 'astro:content';
 import { langOf, link, localize, typeLabel } from '../../../i18n';
+import { forComputer, forPhone } from '../../../mosaic';
 import Base from '../../../layouts/Base.astro';
 import GlassNav from '../../../components/GlassNav.astro';
 import Contact from '../../../components/Contact.astro';
@@ -21,16 +22,26 @@ const lang = langOf(Astro.url), ar = lang === 'ar';
 const d = localize(p.data, lang);
 const t = ar ? {
   by: 'عمار بديع', role: 'الدور', platform: 'المنصة', year: 'السنة', tools: 'الأدوات', back: 'كل المشاريع', be: 'دراسة الحالة كاملة', proto: 'جرّب النموذج', live: 'زيارة الموقع', cover: 'الغلاف',
-  glance: 'نظرة سريعة', problem: 'المشكلة', did: 'ماذا قدّمت', result: 'النتيجة', how: 'كيف تعاملت معها', insight: 'أهم ملاحظة', designed: 'ماذا صمّمت، ولماذا', what: 'ماذا', why: 'لماذا', final: 'التصميم النهائي', enlarge: 'تكبير', image: 'صورة', screen: 'شاشة', more: 'عرض المزيد', gal: 'معرض الصور', close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية',
+  glance: 'نظرة سريعة', problem: 'المشكلة', did: 'ماذا قدّمت', result: 'النتيجة', how: 'كيف تعاملت معها', insight: 'أهم ملاحظة', designed: 'ماذا صمّمت، ولماذا', what: 'ماذا', why: 'لماذا', final: 'التصميم النهائي', enlarge: 'تكبير', image: 'صورة', screen: 'شاشة', gal: 'معرض الصور', close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية',
 } : {
   by: 'Ammar Badie', role: 'Role', platform: 'Platform', year: 'Year', tools: 'Tools', back: 'All projects', be: 'Full Case Study', proto: 'Try the Prototype', live: 'Visit the Site', cover: 'cover',
-  glance: 'At a glance', problem: 'The problem', did: 'What I did', result: 'The result', how: 'How I approached it', insight: 'Key insight', designed: 'What I designed, and why', what: 'What', why: 'Why', final: 'Final design', enlarge: 'Enlarge', image: 'image', screen: 'screen', more: 'Load More', gal: 'Image gallery', close: 'Close', prev: 'Previous image', next: 'Next image',
+  glance: 'At a glance', problem: 'The problem', did: 'What I did', result: 'The result', how: 'How I approached it', insight: 'Key insight', designed: 'What I designed, and why', what: 'What', why: 'Why', final: 'Final design', enlarge: 'Enlarge', image: 'image', screen: 'screen', gal: 'Image gallery', close: 'Close', prev: 'Previous image', next: 'Next image',
 };
 // "What I designed" pictures: a ready 1200x1020 picture fills the frame edge to edge;
 // a bare tall phone screen keeps some room around it
 const fills = async (src?: string) => {
   try { const m = await imageMetadata(await readFile('public' + src), src!); return m.width / m.height > 1; } catch { return false; }
 };
+// final screens: worked out here, once for computers and once for phones, so nothing shifts while loading
+const tall = await Promise.all(d.gallery.map(async (g: string) => {
+  try { const m = await imageMetadata(await readFile('public' + g), g); return m.height / m.width; } catch { return 1.25; }
+}));
+const big = tall.length ? forComputer(tall, ar) : null;
+const small = tall.length ? forPhone(tall, ar) : null;
+const pc = (v: number) => +(v * 100).toFixed(3) + '%';
+const spot = (i: number) => [['', big!], ['m', small!]].map(([k, m]: any) => {
+  const b = m.boxes[i]; return `--${k}x:${pc(b.x)};--${k}y:${pc(b.y / m.height)};--${k}w:${pc(b.w)};--${k}h:${pc(b.h / m.height)}`;
+}).join(';');
 const full = await Promise.all((d.decisions || []).map((x: any) => fills(x.image)));
 // the live site's address works with or without https:// in front
 const live = d.live?.trim() ? (/^https?:\/\//i.test(d.live.trim()) ? d.live.trim() : 'https://' + d.live.trim()) : '';
@@ -154,15 +165,14 @@ const ext = (u?: string) => !!u && /^https?:/.test(u);
             <div class="metrics">{d.metrics.map(m => <div data-reveal><b>{m.value}</b><span>{m.label}</span></div>)}</div>
           )}
           {d.gallery.length > 0 && (
-            <div class="gallery">
+            <div class="gallery" style={`--r:${(1 / big!.height).toFixed(4)};--mr:${(1 / small!.height).toFixed(4)}`}>
               {d.gallery.map((g, i) => (
-                <button class="shot" type="button" data-zoom={g} aria-label={`${t.enlarge} ${t.image} ${i + 1}`} hidden={i >= 4}>
+                <button class="shot" type="button" data-zoom={g} aria-label={`${t.enlarge} ${t.image} ${i + 1}`} style={spot(i)}>
                   <img src={g} alt={`${d.title} — ${t.screen} ${i + 1}`} loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
           )}
-          {d.gallery.length > 4 && <div class="more-row"><button class="btn-glass more" data-glass="button" type="button">{t.more}</button></div>}
         </div>
       </section>
     )}
@@ -262,13 +272,11 @@ const ext = (u?: string) => !!u && /^https?:/.test(u);
   .metrics div { padding: 22px; border-radius: 22px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
   .metrics b { display: block; font-weight: 400; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.04em; line-height: 1; }
   .metrics span { display: block; margin-top: 10px; color: var(--soft); font-size: 14px; }
-  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; align-items: start; }
-  .gallery .shot { border-radius: 18px; background: #16161a; animation: gIn .5s ease both; }
-  .gallery .shot[hidden] { display: none; }
-  .gallery .shot img { width: 100%; height: auto; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  /* final screens: every place comes from src/mosaic.ts */
+  .gallery { position: relative; margin: 28px 0 clamp(40px, 6vw, 70px); aspect-ratio: var(--r); }
+  .gallery .shot { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); border-radius: 18px; background: #16161a; }
+  .gallery .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
   .gallery .shot:hover img { transform: scale(1.02); }
-  @keyframes gIn { from { opacity: 0; transform: translateY(10px); } }
-  .more-row { display: flex; justify-content: center; margin-top: 22px; padding-bottom: clamp(40px, 6vw, 70px); }
   .learned { margin: 28px 0 0; max-width: 70ch; padding: 20px 24px; border-radius: 20px; border: 1px dashed rgba(255,255,255,.14); color: #d4d4d8; line-height: 1.6; }
   .learned span { display: block; margin-bottom: 6px; font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #71717a; }
 
@@ -304,7 +312,8 @@ const ext = (u?: string) => !!u && /^https?:/.test(u);
     .dec, .dec.flip { grid-template-columns: 1fr; }
     .dec.flip .shot { order: 0; }
     .dec .txt { padding: 0 6px 8px; }
-    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .gallery { aspect-ratio: var(--mr); }
+    .gallery .shot { left: var(--mx); top: var(--my); width: var(--mw); height: var(--mh); border-radius: 13px; }
   }
   @media (max-width: 640px) {
     .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 32px; border-top: 1px solid rgba(255,255,255,.08); }
@@ -370,12 +379,5 @@ const ext = (u?: string) => !!u && /^https?:/.test(u);
     if (e.key === 'Escape') close();
     if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') && srcs.length > 1) show(at + 1, 1);
     if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft') && srcs.length > 1) show(at - 1, -1);
-  });
-  // gallery: show four more screens each time
-  const more = document.querySelector('.more') as HTMLButtonElement | null;
-  more?.addEventListener('click', () => {
-    const rest = [...document.querySelectorAll<HTMLElement>('.gallery .shot[hidden]')];
-    rest.slice(0, 4).forEach(el => { el.hidden = false; });
-    if (rest.length <= 4) more.parentElement!.remove();
   });
 </script>
