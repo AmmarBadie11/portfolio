@@ -76,7 +76,7 @@ decisions:
     what_ar: معرض لإعلانات وبوسترات مصممة بالأدوات التي تُدرّس في الدورة.
     why: Seeing the result makes the promise believable.
     why_ar: رؤية النتيجة تجعل الوعد قابلًا للتصديق.
-    image: /images/projects/4d-d2.webp
+    image: /images/projects/bssatha-ai-d1.webp
   - title: Enroll and get gifts
     title_ar: اشترك واحصل على هدايا
     what: A final offer with three free e-books and the course price.
