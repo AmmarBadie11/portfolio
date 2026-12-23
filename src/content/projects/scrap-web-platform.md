@@ -6,10 +6,10 @@ summary_ar: منصة إعلانات لبيع وشراء مواد إعادة ال
 category:
   - Web Design
 cover: /images/projects/scrap-cover-projects.webp
-hero: /images/projects/scrap-project-first.webp
+hero: /images/projects/scrap-project-first-v2.webp
 cover_home: /images/projects/scrap-cover-home.webp
 year: ''
-order: 10
+order: 12
 badge: false
 draft: false
 role: Website designer & developer
@@ -76,7 +76,7 @@ decisions:
     what_ar: صور وتفاصيل وموقع، وبطاقة البائع مع الاتصال والمحادثة والواتساب.
     why: Everything a buyer needs to decide is on one screen.
     why_ar: كل ما يحتاجه المشتري للقرار في شاشة واحدة.
-    image: /images/projects/scrap-d1.webp
+    image: /images/projects/scrap-d1-v2.webp
   - title: Chat inside the platform
     title_ar: محادثة داخل المنصة
     what: Buyers and sellers talk directly on the site.
@@ -88,10 +88,15 @@ metrics: []
 result: Scrap moved from scattered posts to its own marketplace, with ads, chat and commission all handled on the platform.
 result_ar: انتقلت سكراب من منشورات متفرقة إلى سوقها الخاص، بالإعلانات والمحادثة والعمولة داخل المنصة.
 gallery:
-  - /images/projects/scrap-page-1.webp
-  - /images/projects/scrap-page-2.webp
-  - /images/projects/scrap-page-3.webp
-  - /images/projects/scrap-page-4.webp
+  - /images/projects/scrap-gal-1.webp
+  - /images/projects/scrap-gal-2.webp
+  - /images/projects/scrap-gal-3.webp
+  - /images/projects/scrap-gal-4.webp
+  - /images/projects/scrap-gal-5.webp
+  - /images/projects/scrap-gal-6.webp
+  - /images/projects/scrap-gal-7.webp
+  - /images/projects/scrap-gal-8.webp
+  - /images/projects/scrap-gal-9.webp
 learned: ''
 learned_ar: ''
 ---
