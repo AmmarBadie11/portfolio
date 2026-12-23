@@ -9,7 +9,7 @@ cover: /images/projects/walahub-cover-projects.webp
 hero: /images/projects/walahub-project-first.webp
 cover_home: /images/projects/walahub-cover-home.webp
 year: ''
-order: 23
+order: 25
 badge: false
 draft: false
 role: Website developer
@@ -70,7 +70,7 @@ decisions:
     what_ar: أقسام بأعدادها فوق قائمة المزودين.
     why: Visitors narrow down before they read.
     why_ar: الزائر يضيّق البحث قبل أن يقرأ.
-    image: /images/projects/walahub-d0.webp
+    image: /images/projects/walahub-d0-v2.webp
   - title: A page for every provider
     title_ar: صفحة لكل مزود
     what: Each provider has a page with services, contact details and a request button.
@@ -84,15 +84,16 @@ decisions:
     what_ar: صفحة أسئلة شائعة تشرح كيف يعمل ولاء هب.
     why: A new directory needs to explain itself.
     why_ar: الدليل الجديد يحتاج أن يشرح نفسه.
-    image: /images/projects/walahub-d2.webp
+    image: /images/projects/walahub-d2-v2.webp
 metrics: []
 result: Walaa Hub went from static designs to a live directory with a listing system and a dashboard the team can manage on its own.
 result_ar: انتقل ولاء هب من تصاميم ثابتة إلى دليل حي بنظام قوائم ولوحة تحكم يديرها الفريق بنفسه.
 gallery:
-  - /images/projects/walahub-page-1.webp
-  - /images/projects/walahub-page-2.webp
-  - /images/projects/walahub-page-3.webp
-  - /images/projects/walahub-page-4.webp
+  - /images/projects/walahub-gal-1.webp
+  - /images/projects/walahub-gal-2.webp
+  - /images/projects/walahub-gal-3.webp
+  - /images/projects/walahub-gal-4.webp
+  - /images/projects/walahub-gal-5.webp
 learned: ''
 learned_ar: ''
 ---
