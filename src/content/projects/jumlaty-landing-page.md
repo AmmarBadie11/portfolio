@@ -9,7 +9,7 @@ cover: /images/projects/jumlaty-cover-projects.webp
 hero: /images/projects/jumlaty-project-first.webp
 cover_home: /images/projects/jumlaty-cover-home.webp
 year: ''
-order: 13
+order: 15
 badge: false
 draft: false
 role: Website designer & developer
@@ -69,7 +69,7 @@ decisions:
     what_ar: صندوق جملتي في المنتصف، والمزايا الأساسية حوله.
     why: People understand the product by seeing it.
     why_ar: الناس يفهمون المنتج حين يرونه.
-    image: /images/projects/jumlaty-d0.webp
+    image: /images/projects/jumlaty-d0-v2.webp
   - title: An easy interface, shown
     title_ar: واجهة سهلة معروضة
     what: App screens next to short text about how easy shopping is.
@@ -83,15 +83,15 @@ decisions:
     what_ar: أضف للسلة، أكد الطلب، استلمه عند بابك.
     why: A short path makes the first order feel easy.
     why_ar: الطريق القصير يجعل الطلب الأول سهلًا.
-    image: /images/projects/jumlaty-d2.webp
+    image: /images/projects/jumlaty-d2-v2.webp
 metrics: []
 result: Jumlaty now has a landing page that explains the app in seconds and sends visitors straight to the App Store or Google Play.
 result_ar: صار لجملتي صفحة هبوط تشرح التطبيق في ثوانٍ وترسل الزائر مباشرة إلى متجر أبل أو قوقل بلاي.
 gallery:
-  - /images/projects/jumlaty-page-1.webp
-  - /images/projects/jumlaty-page-2.webp
-  - /images/projects/jumlaty-page-3.webp
-  - /images/projects/jumlaty-page-4.webp
+  - /images/projects/jumlaty-gal-1.webp
+  - /images/projects/jumlaty-gal-2.webp
+  - /images/projects/jumlaty-gal-3.webp
+  - /images/projects/jumlaty-gal-4.webp
 learned: ''
 learned_ar: ''
 ---
