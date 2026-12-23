@@ -5,11 +5,11 @@ summary: Website for a real estate developer, with a dynamic page for every proj
 summary_ar: موقع لشركة تطوير عقاري، بصفحة ديناميكية لكل مشروع.
 category:
   - Web Design
-cover: /images/projects/hllal-cover-projects-2.webp
-hero: /images/projects/hllal-project-first.webp
+cover: /images/projects/hllal-cover-projects-v3.webp
+hero: /images/projects/hllal-project-first-v2.webp
 cover_home: /images/projects/hllal-cover-home.webp
 year: ''
-order: 7
+order: 8
 badge: false
 draft: false
 role: Website designer & developer
@@ -76,7 +76,7 @@ decisions:
     what_ar: قسم في صفحة المشروع يوضح كيف تُدار الشقة من الجوال.
     why: A feature is easier to value when people can see it.
     why_ar: الميزة تُقدَّر أكثر حين يراها الناس.
-    image: /images/projects/hllal-d1.webp
+    image: /images/projects/hllal-d1-v2.webp
   - title: Location on the map
     title_ar: الموقع على الخريطة
     what: Every project page ends with its location and nearby landmarks.
@@ -88,10 +88,15 @@ metrics: []
 result: Hllal now has a professional home for its projects, and customers reach out after they already understand the details.
 result_ar: صار لهلل مكان احترافي لمشاريعها، والعميل يتواصل بعد أن يفهم التفاصيل.
 gallery:
-  - /images/projects/hllal-page-1.webp
-  - /images/projects/hllal-page-2.webp
-  - /images/projects/hllal-page-3.webp
-  - /images/projects/hllal-page-4.webp
+  - /images/projects/hllal-gal-1.webp
+  - /images/projects/hllal-gal-2.webp
+  - /images/projects/hllal-gal-3.webp
+  - /images/projects/hllal-gal-4.webp
+  - /images/projects/hllal-gal-5.webp
+  - /images/projects/hllal-gal-6.webp
+  - /images/projects/hllal-gal-7.webp
+  - /images/projects/hllal-gal-8.webp
+  - /images/projects/hllal-gal-9.webp
 learned: ''
 learned_ar: ''
 ---
