@@ -5,11 +5,11 @@ summary: Website design for a contracting company, focused on its projects and s
 summary_ar: تصميم موقع لشركة مقاولات، يركز على مشاريعها وخدماتها.
 category:
   - UI UX Design
-cover: /images/projects/amlak-cover-projects.webp
-hero: /images/projects/amlak-project-first.webp
+cover: /images/projects/amlak-cover-projects-v2.webp
+hero: /images/projects/amlak-project-first-v2.webp
 cover_home: ''
 year: ''
-order: 14
+order: 16
 badge: false
 draft: false
 role: UI UX Designer
@@ -76,7 +76,7 @@ decisions:
     what_ar: صفحة مشاريع فيها تبويبات للهندسة المعمارية والبناء والتصميم الداخلي.
     why: Clients look for work similar to their own project.
     why_ar: العميل يبحث عن أعمال تشبه مشروعه.
-    image: /images/projects/amlak-d1.webp
+    image: /images/projects/amlak-d1-v2.webp
   - title: A blog that builds trust
     title_ar: مدونة تبني الثقة
     what: Articles with practical tips on building and finishing.
@@ -88,10 +88,18 @@ metrics: []
 result: The design gives Amlak Al-Sharq a professional showcase for its projects and a clear way for clients to request a quote.
 result_ar: يمنح التصميم أملاك الشرق واجهة احترافية لمشاريعها وطريقة واضحة لطلب عرض السعر.
 gallery:
-  - /images/projects/amlak-page-1.webp
-  - /images/projects/amlak-page-2.webp
-  - /images/projects/amlak-page-3.webp
-  - /images/projects/amlak-page-4.webp
+  - /images/projects/amlak-gal-1.webp
+  - /images/projects/amlak-gal-2.webp
+  - /images/projects/amlak-gal-3.webp
+  - /images/projects/amlak-gal-4.webp
+  - /images/projects/amlak-gal-5.webp
+  - /images/projects/amlak-gal-6.webp
+  - /images/projects/amlak-gal-7.webp
+  - /images/projects/amlak-gal-8.webp
+  - /images/projects/amlak-gal-9.webp
+  - /images/projects/amlak-gal-10.webp
+  - /images/projects/amlak-gal-11.webp
+  - /images/projects/amlak-gal-12.webp
 learned: ''
 learned_ar: ''
 ---
