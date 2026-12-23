@@ -5,11 +5,11 @@ summary: An online guide that keeps every coverage of places in Madinah in one p
 summary_ar: دليل إلكتروني يجمع كل تغطيات أماكن المدينة المنورة في مكان واحد.
 category:
   - Web Design
-cover: /images/projects/madina-cover-projects-2.webp
-hero: /images/projects/madina-project-first.webp
+cover: /images/projects/madina-cover-projects-v3.webp
+hero: /images/projects/madina-project-first-v2.webp
 cover_home: /images/projects/madina-cover-home.webp
 year: ''
-order: 22
+order: 24
 badge: false
 draft: false
 role: Website designer & developer
@@ -76,7 +76,7 @@ decisions:
     what_ar: لكل تغطية صفحتها بالصور وتفاصيل المكان.
     why: A permanent page keeps the coverage useful for years.
     why_ar: الصفحة الدائمة تبقي التغطية مفيدة لسنوات.
-    image: /images/projects/madina-d1.webp
+    image: /images/projects/madina-d1-v2.webp
   - title: Services for businesses
     title_ar: خدمات للمنشآت
     what: A short section on marketing services for shops in Madinah.
@@ -88,10 +88,15 @@ metrics: []
 result: Every coverage now lives on the site permanently, and anyone can reach it at any time through search and filters.
 result_ar: صارت كل تغطية محفوظة في الموقع بشكل دائم، ويمكن لأي شخص الوصول إليها في أي وقت عبر البحث والفلاتر.
 gallery:
-  - /images/projects/madina-page-1.webp
-  - /images/projects/madina-page-2.webp
-  - /images/projects/madina-page-3.webp
-  - /images/projects/madina-page-4.webp
+  - /images/projects/madina-gal-1.webp
+  - /images/projects/madina-gal-2.webp
+  - /images/projects/madina-gal-3.webp
+  - /images/projects/madina-gal-4.webp
+  - /images/projects/madina-gal-5.webp
+  - /images/projects/madina-gal-6.webp
+  - /images/projects/madina-gal-7.webp
+  - /images/projects/madina-gal-8.webp
+  - /images/projects/madina-gal-9.webp
 learned: ''
 learned_ar: ''
 ---
