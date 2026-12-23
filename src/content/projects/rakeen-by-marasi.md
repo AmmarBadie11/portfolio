@@ -5,11 +5,11 @@ summary: A redesigned landing page for a residential project in Jeddah, built ar
 summary_ar: إعادة تصميم صفحة هبوط لمشروع سكني في جدة، محورها حجز الوحدة.
 category:
   - Web Design
-cover: /images/projects/rakeen-marasi-cover-projects.webp
+cover: /images/projects/rakeen-cover-projects-v2.webp
 hero: /images/projects/rakeen-marasi-project-first.webp
 cover_home: /images/projects/rakeen-marasi-cover-home.webp
 year: '2026'
-order: 3
+order: 2
 badge: false
 draft: false
 role: Website designer & developer
@@ -91,10 +91,12 @@ metrics: []
 result: 'The page now tells the story of the project in order: the building, the units, the location, then booking. A buyer can go from the first look to a booking request without leaving it.'
 result_ar: 'صارت الصفحة تحكي قصة المشروع بالترتيب: المبنى، ثم الوحدات، ثم الموقع، ثم الحجز. وينتقل المشتري من أول نظرة إلى طلب الحجز دون أن يغادرها.'
 gallery:
-  - /images/projects/rakeen-marasi-page-home.webp
-  - /images/projects/rakeen-marasi-page-features.webp
-  - /images/projects/rakeen-marasi-page-gallery.webp
-  - /images/projects/rakeen-marasi-page-units.webp
+  - /images/projects/rakeen-gal-1.webp
+  - /images/projects/rakeen-gal-2.webp
+  - /images/projects/rakeen-gal-3.webp
+  - /images/projects/rakeen-gal-4.webp
+  - /images/projects/rakeen-gal-5.webp
+  - /images/projects/rakeen-gal-6.webp
 learned: ''
 learned_ar: ''
 ---
