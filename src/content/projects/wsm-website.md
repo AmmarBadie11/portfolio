@@ -5,7 +5,7 @@ summary: Website for a real estate investment and development company, with a pa
 summary_ar: موقع لشركة استثمار وتطوير عقاري، بصفحة لكل مشروع ووحدة.
 category:
   - Web Design
-cover: /images/projects/wsm-cover-projects.webp
+cover: /images/projects/wsm-cover-projects-2.webp
 hero: /images/projects/wsm-project-first.webp
 cover_home: /images/projects/wsm-cover-home.webp
 year: ''
