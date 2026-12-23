@@ -5,11 +5,11 @@ summary: A landing page for a program that follows up the English school curricu
 summary_ar: صفحة هبوط لبرنامج يتابع منهج الإنجليزي المدرسي مع الأطفال.
 category:
   - Web Design
-cover: /images/projects/idris-academy-cover-projects.webp
+cover: /images/projects/idris-cover-projects-v2.webp
 hero: /images/projects/idris-academy-project-first.webp
 cover_home: /images/projects/idris-academy-cover-home.webp
 year: '2026'
-order: 4
+order: 3
 badge: false
 draft: false
 role: Website designer & developer
@@ -91,10 +91,10 @@ metrics: []
 result: 'The academy moved from having no website to having a complete page that explains the program and leads to one step: try the first class for free on WhatsApp.'
 result_ar: 'انتقلت الأكاديمية من عدم وجود موقع إلى صفحة كاملة تشرح البرنامج، وتقود إلى خطوة واحدة: تجربة أول حصة مجانًا عبر الواتساب.'
 gallery:
-  - /images/projects/idris-academy-page-home.webp
-  - /images/projects/idris-academy-page-program.webp
-  - /images/projects/idris-academy-page-pricing.webp
-  - /images/projects/idris-academy-page-questions.webp
+  - /images/projects/idris-gal-1.webp
+  - /images/projects/idris-gal-2.webp
+  - /images/projects/idris-gal-3.webp
+  - /images/projects/idris-gal-4.webp
 learned: ''
 learned_ar: ''
 ---
