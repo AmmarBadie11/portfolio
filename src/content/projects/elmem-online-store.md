@@ -9,7 +9,7 @@ cover: /images/projects/elmem-cover-projects.webp
 hero: /images/projects/elmem-project-first.webp
 cover_home: /images/projects/elmem-cover-home.webp
 year: ''
-order: 25
+order: 27
 badge: false
 draft: false
 role: Store designer & developer
@@ -71,7 +71,7 @@ decisions:
     what_ar: 'أربع بطاقات للفوائد: الطاقة، وحرق الدهون، وسد الشهية، وصحة القلب.'
     why: People buy the result they want, not the bottle.
     why_ar: الناس يشترون النتيجة التي يريدونها، لا العبوة.
-    image: /images/projects/elmem-d0.webp
+    image: /images/projects/elmem-d0-v2.webp
   - title: Products with clear prices
     title_ar: منتجات بأسعار واضحة
     what: Each product has its photo, name, price and an add to cart button.
@@ -85,15 +85,15 @@ decisions:
     what_ar: قسم عن الترخيص والجودة ونتائج العملاء.
     why: Health products need proof before purchase.
     why_ar: المنتجات الصحية تحتاج دليلًا قبل الشراء.
-    image: /images/projects/elmem-d2.webp
+    image: /images/projects/elmem-d2-v2.webp
 metrics: []
 result: Elmem now has a professional store where customers browse, read about the products and pay securely.
 result_ar: صار للميم متجر احترافي يتصفح فيه العملاء ويقرؤون عن المنتجات ويدفعون بأمان.
 gallery:
-  - /images/projects/elmem-page-1.webp
-  - /images/projects/elmem-page-2.webp
-  - /images/projects/elmem-page-3.webp
-  - /images/projects/elmem-page-4.webp
+  - /images/projects/elmem-gal-1.webp
+  - /images/projects/elmem-gal-2.webp
+  - /images/projects/elmem-gal-3.webp
+  - /images/projects/elmem-gal-4.webp
 learned: ''
 learned_ar: ''
 ---
