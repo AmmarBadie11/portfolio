@@ -5,7 +5,7 @@ summary: Website for a business development and consulting company.
 summary_ar: موقع لشركة حلول تطوير الأعمال والاستشارات.
 category:
   - Web Design
-cover: /images/projects/dare-cover-projects.webp
+cover: /images/projects/dare-cover-projects-2.webp
 hero: /images/projects/dare-project-first.webp
 cover_home: /images/projects/dare-cover-home.webp
 year: ''
