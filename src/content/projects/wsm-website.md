@@ -9,7 +9,7 @@ cover: /images/projects/wsm-cover-projects-2.webp
 hero: /images/projects/wsm-project-first.webp
 cover_home: /images/projects/wsm-cover-home.webp
 year: ''
-order: 6
+order: 7
 badge: false
 draft: false
 role: Website designer & developer
@@ -69,7 +69,7 @@ decisions:
     what_ar: بطاقات للمشاريع فيها الموقع والحالة وسعر البداية، وتقود إلى صفحة كاملة لكل مشروع.
     why: The buyer chooses a project first, then looks at the numbers.
     why_ar: المشتري يختار المشروع أولًا، ثم ينظر إلى الأرقام.
-    image: /images/projects/wsm-d0.webp
+    image: /images/projects/wsm-d0-v2.webp
   - title: Every detail of the project
     title_ar: كل تفاصيل المشروع
     what: The project page gathers the area, price range, features and guarantees in one view.
@@ -83,15 +83,18 @@ decisions:
     what_ar: لكل دور بطاقة فيها المخطط والغرف والمساحة والسعر وزر الحجز.
     why: Comparing units is easier when they sit side by side.
     why_ar: المقارنة بين الوحدات أسهل حين تكون جنبًا إلى جنب.
-    image: /images/projects/wsm-d2.webp
+    image: /images/projects/wsm-d2-v2.webp
 metrics: []
 result: Wsm now presents each project and unit in full, and receives booking and interest requests through the site.
 result_ar: صارت وسم تعرض كل مشروع ووحدة بشكل كامل، وتستقبل طلبات الحجز وتسجيل الاهتمام من خلال الموقع.
 gallery:
-  - /images/projects/wsm-page-1.webp
-  - /images/projects/wsm-page-2.webp
-  - /images/projects/wsm-page-3.webp
-  - /images/projects/wsm-page-4.webp
+  - /images/projects/wsm-gal-1.webp
+  - /images/projects/wsm-gal-2.webp
+  - /images/projects/wsm-gal-3.webp
+  - /images/projects/wsm-gal-4.webp
+  - /images/projects/wsm-gal-5.webp
+  - /images/projects/wsm-gal-6.webp
+  - /images/projects/wsm-gal-7.webp
 learned: ''
 learned_ar: ''
 ---
