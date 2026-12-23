@@ -9,7 +9,7 @@ cover: /images/projects/chinese-cover-projects.webp
 hero: /images/projects/chinese-project-first.webp
 cover_home: /images/projects/chinese-cover-home.webp
 year: ''
-order: 19
+order: 21
 badge: false
 draft: false
 role: Website designer & developer
@@ -69,7 +69,7 @@ decisions:
     what_ar: أربعة مستويات للدورات في بطاقات مع السعر وزر التسجيل.
     why: Students start by asking which level fits them.
     why_ar: 'الطالب يبدأ بسؤال: أي مستوى يناسبني؟'
-    image: /images/projects/chinese-d0.webp
+    image: /images/projects/chinese-d0-v2.webp
   - title: Everything about the course
     title_ar: كل شيء عن الدورة
     what: A course page with a video, what it includes, who it is for and the requirements.
@@ -83,15 +83,19 @@ decisions:
     what_ar: وحدات الدورة مرتبة مع دروسها.
     why: Seeing the full path makes the commitment easier.
     why_ar: رؤية الطريق كاملًا تجعل الالتزام أسهل.
-    image: /images/projects/chinese-d2.webp
+    image: /images/projects/chinese-d2-v2.webp
 metrics: []
 result: Mjeed now runs his courses on his own platform, where students subscribe, learn and solve exercises without manual follow-up.
 result_ar: صار مجيد يدير دوراته من منصته الخاصة، حيث يشترك الطلاب ويتعلمون ويحلون التمارين بدون متابعة يدوية.
 gallery:
-  - /images/projects/chinese-page-1.webp
-  - /images/projects/chinese-page-2.webp
-  - /images/projects/chinese-page-3.webp
-  - /images/projects/chinese-page-4.webp
+  - /images/projects/chinese-gal-1.webp
+  - /images/projects/chinese-gal-2.webp
+  - /images/projects/chinese-gal-3.webp
+  - /images/projects/chinese-gal-4.webp
+  - /images/projects/chinese-gal-5.webp
+  - /images/projects/chinese-gal-6.webp
+  - /images/projects/chinese-gal-7.webp
+  - /images/projects/chinese-gal-8.webp
 learned: ''
 learned_ar: ''
 ---
