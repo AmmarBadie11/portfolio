@@ -5,11 +5,11 @@ summary: Website with a subscription system for a daily fresh-meal delivery serv
 summary_ar: موقع بنظام اشتراكات لخدمة توصيل وجبات طازجة يوميًا.
 category:
   - Web Design
-cover: /images/projects/buqsha-web-cover-projects.webp
-hero: /images/projects/buqsha-web-project-first.webp
+cover: /images/projects/buqsha-web-cover-projects-v3.webp
+hero: /images/projects/buqsha-web-project-first-v2.webp
 cover_home: ''
 year: ''
-order: 20
+order: 22
 badge: false
 draft: false
 role: Website designer & developer
@@ -76,7 +76,7 @@ decisions:
     what_ar: صفحة مستقلة لوجبات الموظفين بباقات خاصة.
     why: Companies buy differently from individuals.
     why_ar: الشركات تشتري بطريقة مختلفة عن الأفراد.
-    image: /images/projects/buqsha-web-d1.webp
+    image: /images/projects/buqsha-web-d1-v2.webp
   - title: The weekly menu
     title_ar: منيو الأسبوع
     what: Each week and day shows its meals with photos.
@@ -88,10 +88,16 @@ metrics: []
 result: Buqsha moved from images and messages to a website that manages packages, subscriptions and the menu in one place.
 result_ar: انتقلت بقشة من الصور والرسائل إلى موقع يدير الباقات والاشتراكات والمنيو في مكان واحد.
 gallery:
-  - /images/projects/buqsha-web-page-1.webp
-  - /images/projects/buqsha-web-page-2.webp
-  - /images/projects/buqsha-web-page-3.webp
-  - /images/projects/buqsha-web-page-4.webp
+  - /images/projects/buqsha-web-gal-1.webp
+  - /images/projects/buqsha-web-gal-2.webp
+  - /images/projects/buqsha-web-gal-3.webp
+  - /images/projects/buqsha-web-gal-4.webp
+  - /images/projects/buqsha-web-gal-5.webp
+  - /images/projects/buqsha-web-gal-6.webp
+  - /images/projects/buqsha-web-gal-7.webp
+  - /images/projects/buqsha-web-gal-8.webp
+  - /images/projects/buqsha-web-gal-9.webp
+  - /images/projects/buqsha-web-gal-10.webp
 learned: ''
 learned_ar: ''
 ---
