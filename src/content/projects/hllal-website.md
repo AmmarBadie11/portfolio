@@ -5,7 +5,7 @@ summary: Website for a real estate developer, with a dynamic page for every proj
 summary_ar: موقع لشركة تطوير عقاري، بصفحة ديناميكية لكل مشروع.
 category:
   - Web Design
-cover: /images/projects/hllal-cover-projects.webp
+cover: /images/projects/hllal-cover-projects-2.webp
 hero: /images/projects/hllal-project-first.webp
 cover_home: /images/projects/hllal-cover-home.webp
 year: ''
