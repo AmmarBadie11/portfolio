@@ -1,6 +1,6 @@
 ---
-title: Nshr Real Estate
-title_ar: نشر العقارية
+title: Nshr Real Estate | Website
+title_ar: نشر العقارية | موقع إلكتروني
 summary: Website for a Saudi real estate marketing company, from its projects to each unit.
 summary_ar: موقع لشركة تسويق عقاري سعودية، من المشاريع حتى تفاصيل الوحدات.
 category:
@@ -9,7 +9,7 @@ cover: /images/projects/nshr-cover-projects-marble.webp
 hero: /images/projects/nshr-project-first.webp
 cover_home: /images/projects/nshr-cover-home-marble.webp
 year: '2025'
-order: 5
+order: 8
 badge: false
 draft: false
 role: Website designer & developer
