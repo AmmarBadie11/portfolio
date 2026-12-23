@@ -13,7 +13,7 @@ const {
 } = Astro.props;
 const tw = twins(Astro.url);
 const abs = (p: string) => new URL(p, Astro.site).href;
-const og = abs(ar ? '/images/share-ar.jpg' : '/images/share.jpg');
+const og = abs('/images/share.jpg');   // one share image for both languages
 // home pages only: tells search engines who this site belongs to (not shown on the page)
 const who = tw.en === '/' && !noindex && JSON.stringify({
   '@context': 'https://schema.org',
