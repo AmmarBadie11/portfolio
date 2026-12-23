@@ -9,7 +9,7 @@ cover: /images/projects/bssatha-cover-projects.webp
 hero: /images/projects/bssatha-project-first.webp
 cover_home: /images/projects/bssatha-cover-home.webp
 year: '2024'
-order: 17
+order: 19
 badge: false
 draft: false
 role: UI UX Designer
@@ -69,10 +69,12 @@ metrics: []
 result: A cheerful page that takes the visitor from hesitation to choosing a course, with one clear button repeated along the way.
 result_ar: صفحة مرحة تنقل الزائر من التردد إلى اختيار دورته، بزر واحد واضح يتكرر على طول الطريق.
 gallery:
-  - /images/projects/bssatha-page-home.webp
-  - /images/projects/bssatha-page-journey.webp
-  - /images/projects/bssatha-page-steps.webp
-  - /images/projects/bssatha-page-courses.webp
+  - /images/projects/bssatha-gal-1.webp
+  - /images/projects/bssatha-gal-2.webp
+  - /images/projects/bssatha-gal-3.webp
+  - /images/projects/bssatha-gal-4.webp
+  - /images/projects/bssatha-gal-5.webp
+  - /images/projects/bssatha-gal-6.webp
 learned: ''
 learned_ar: ''
 featured: true
