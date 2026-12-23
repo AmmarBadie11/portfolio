@@ -78,7 +78,7 @@ decisions:
     what_ar: صورة كبيرة للمنتج، والسعر، والألوان، وزر الإضافة للسلة.
     why: Fewer distractions mean faster checkout.
     why_ar: تشتيت أقل يعني شراء أسرع.
-    image: /images/projects/walahub-d2.webp
+    image: /images/projects/bepro-d1.webp
   - title: Products in a tidy grid
     title_ar: منتجات في شبكة مرتبة
     what: Listings with sorting, filters and quick add buttons.
