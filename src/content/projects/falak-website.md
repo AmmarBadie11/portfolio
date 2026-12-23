@@ -9,7 +9,7 @@ cover: /images/projects/falak-cover-projects.webp
 hero: /images/projects/falak-project-first.webp
 cover_home: /images/projects/falak-cover-home.webp
 year: ''
-order: 11
+order: 13
 badge: false
 draft: false
 role: Website designer & developer
@@ -69,7 +69,7 @@ decisions:
     what_ar: ثلاث باقات مع ما تشمله كل واحدة وسعرها.
     why: Clients pick faster when they can compare.
     why_ar: العميل يختار أسرع حين يقارن.
-    image: /images/projects/falak-d0.webp
+    image: /images/projects/falak-d0-v2.webp
   - title: Work you can filter
     title_ar: أعمال قابلة للفلترة
     what: A works page with tabs for each type of design.
@@ -83,15 +83,21 @@ decisions:
     what_ar: صفحات منتجات لخدمات جاهزة مع التقييمات وزر الشراء.
     why: Some clients want a quick service, not a long package.
     why_ar: بعض العملاء يريدون خدمة سريعة، لا باقة طويلة.
-    image: /images/projects/falak-d2.webp
+    image: /images/projects/falak-d2-v2.webp
 metrics: []
 result: Falak now has its own branded platform that presents its services and packages and takes quote requests directly.
 result_ar: صار لفلك منصة بهويتها تعرض خدماتها وباقاتها وتستقبل طلبات عروض الأسعار مباشرة.
 gallery:
-  - /images/projects/falak-page-1.webp
-  - /images/projects/falak-page-2.webp
-  - /images/projects/falak-page-3.webp
-  - /images/projects/falak-page-4.webp
+  - /images/projects/falak-gal-1.webp
+  - /images/projects/falak-gal-2.webp
+  - /images/projects/falak-gal-3.webp
+  - /images/projects/falak-gal-4.webp
+  - /images/projects/falak-gal-5.webp
+  - /images/projects/falak-gal-6.webp
+  - /images/projects/falak-gal-7.webp
+  - /images/projects/falak-gal-8.webp
+  - /images/projects/falak-gal-9.webp
+  - /images/projects/falak-gal-10.webp
 learned: ''
 learned_ar: ''
 ---
