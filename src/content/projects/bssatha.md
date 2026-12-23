@@ -1,6 +1,6 @@
 ---
-title: Bssatha
-title_ar: بسطها
+title: Bssatha | Landing Page
+title_ar: بسطها | صفحة هبوط
 summary: Landing page for a platform that teaches design without the complexity.
 summary_ar: صفحة هبوط لمنصة تعلّم التصميم بدون تعقيد.
 category:
@@ -9,8 +9,8 @@ cover: /images/projects/bssatha-cover-projects.webp
 hero: /images/projects/bssatha-project-first.webp
 cover_home: /images/projects/bssatha-cover-home.webp
 year: '2024'
-order: 3
-featured: true
+order: 17
+badge: false
 draft: false
 role: UI UX Designer
 role_ar: مصمم UI UX
@@ -75,4 +75,5 @@ gallery:
   - /images/projects/bssatha-page-courses.webp
 learned: ''
 learned_ar: ''
+featured: true
 ---
