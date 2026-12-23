@@ -4,7 +4,7 @@ title_ar: سلام المتطورة لبرك السباحة
 summary: A redesigned landing page for a pool company, made to receive visitors coming from Google ads.
 summary_ar: إعادة تصميم صفحة هبوط لشركة مسابح، مهيأة لاستقبال زوار إعلانات قوقل.
 category: Web Design
-cover: /images/projects/salam-pools-cover-projects.webp
+cover: /images/projects/salam-pools-cover-projects-2.webp
 hero: /images/projects/salam-pools-project-first.webp
 cover_home: /images/projects/salam-pools-cover-home.webp
 year: '2026'
