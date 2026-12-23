@@ -9,7 +9,7 @@ cover: /images/projects/bssatha-ai-cover-projects.webp
 hero: /images/projects/bssatha-ai-project-first.webp
 cover_home: ''
 year: ''
-order: 16
+order: 18
 badge: false
 draft: false
 role: Website designer & developer
@@ -69,7 +69,7 @@ decisions:
     what_ar: محاور الدورة في بطاقات، لكل واحدة شرح قصير.
     why: Students buy a skill, so the skill comes first.
     why_ar: الطالب يشتري مهارة، فالمهارة تأتي أولًا.
-    image: /images/projects/bssatha-ai-d0.webp
+    image: /images/projects/bssatha-ai-d0-v2.webp
   - title: Examples made with AI
     title_ar: أمثلة مصممة بالذكاء الاصطناعي
     what: A gallery of ads and posters designed with the tools taught in the course.
@@ -83,15 +83,18 @@ decisions:
     what_ar: عرض أخير مع ثلاثة كتيبات مجانية وسعر الدورة.
     why: A small bonus helps the hesitant visitor decide.
     why_ar: هدية صغيرة تساعد الزائر المتردد على القرار.
-    image: /images/projects/bssatha-ai-d2.webp
+    image: /images/projects/bssatha-ai-d2-v2.webp
 metrics: []
 result: The AI course now has its own landing page that markets it clearly and leads visitors to enroll.
 result_ar: صار لدورة الذكاء الاصطناعي صفحة هبوط خاصة تسوّقها بوضوح وتقود الزائر إلى التسجيل.
 gallery:
-  - /images/projects/bssatha-ai-page-1.webp
-  - /images/projects/bssatha-ai-page-2.webp
-  - /images/projects/bssatha-ai-page-3.webp
-  - /images/projects/bssatha-ai-page-4.webp
+  - /images/projects/bssatha-ai-gal-1.webp
+  - /images/projects/bssatha-ai-gal-2.webp
+  - /images/projects/bssatha-ai-gal-3.webp
+  - /images/projects/bssatha-ai-gal-4.webp
+  - /images/projects/bssatha-ai-gal-5.webp
+  - /images/projects/bssatha-ai-gal-6.webp
+  - /images/projects/bssatha-ai-gal-7.webp
 learned: ''
 learned_ar: ''
 ---
