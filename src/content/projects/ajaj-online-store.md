@@ -5,11 +5,11 @@ summary: Zid store design for a gift and motivational products brand.
 summary_ar: تصميم متجر في زد لعلامة هدايا ومنتجات تحفيزية.
 category:
   - Web Design
-cover: /images/projects/ajaj-cover-projects.webp
-hero: /images/projects/ajaj-project-first.webp
-cover_home: /images/projects/ajaj-cover-home.webp
+cover: /images/projects/ajaj-cover-projects-v2.webp
+hero: /images/projects/ajaj-project-first-v2.webp
+cover_home: ''
 year: ''
-order: 26
+order: 28
 badge: false
 draft: false
 role: Store designer & developer
@@ -78,7 +78,7 @@ decisions:
     what_ar: قسم بارز لصناديق الهدايا الجاهزة للإرسال.
     why: Many buyers want a gift that is ready now.
     why_ar: كثير من المشترين يريدون هدية جاهزة الآن.
-    image: /images/projects/ajaj-d1.webp
+    image: /images/projects/ajaj-d1-v2.webp
   - title: The brand story
     title_ar: قصة العلامة
     what: An about section with customer reviews before the footer.
@@ -90,10 +90,9 @@ metrics: []
 result: Ajaj now has a store that reflects its brand and makes choosing a gift easy and pleasant.
 result_ar: صار لأجاج متجر يعكس علامتها ويجعل اختيار الهدية سهلًا وممتعًا.
 gallery:
-  - /images/projects/ajaj-page-1.webp
-  - /images/projects/ajaj-page-2.webp
-  - /images/projects/ajaj-page-3.webp
-  - /images/projects/ajaj-page-4.webp
+  - /images/projects/ajaj-gal-1.webp
+  - /images/projects/ajaj-gal-2.webp
+  - /images/projects/ajaj-gal-3.webp
 learned: ''
 learned_ar: ''
 ---
