@@ -1,6 +1,6 @@
 ---
-title: Mersah
-title_ar: مرساة
+title: Mersah | Web Platform
+title_ar: مرساة | منصة ويب
 summary: An Arabic platform that helps business owners understand bank financing before they sign.
 summary_ar: منصة تساعد أصحاب المشاريع على فهم التمويل المصرفي قبل توقيعه.
 category:
@@ -9,7 +9,8 @@ cover: /images/projects/mersah-cover-projects.webp
 hero: /images/projects/mersah-project-first.webp
 cover_home: /images/projects/mersah-cover-home.webp
 year: '2022'
-order: 2
+order: 27
+badge: false
 draft: false
 role: UI UX Designer
 role_ar: مصمم UI UX
