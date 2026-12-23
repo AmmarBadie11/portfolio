@@ -83,7 +83,7 @@ decisions:
     what_ar: صفحات منتجات لخدمات جاهزة مع التقييمات وزر الشراء.
     why: Some clients want a quick service, not a long package.
     why_ar: بعض العملاء يريدون خدمة سريعة، لا باقة طويلة.
-    image: /images/projects/falak-d2-v2.webp
+    image: /images/projects/falak-d2-v3.webp
 metrics: []
 result: Falak now has its own branded platform that presents its services and packages and takes quote requests directly.
 result_ar: صار لفلك منصة بهويتها تعرض خدماتها وباقاتها وتستقبل طلبات عروض الأسعار مباشرة.
