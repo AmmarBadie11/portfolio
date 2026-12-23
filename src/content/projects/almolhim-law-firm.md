@@ -9,7 +9,7 @@ cover: /images/projects/almolhim-law-firm-cover-projects.webp
 hero: /images/projects/almolhim-law-firm-project-first.webp
 cover_home: /images/projects/almolhim-law-firm-cover-home.webp
 year: '2026'
-order: 1
+order: 10
 badge: false
 draft: false
 role: Website designer & developer
@@ -91,10 +91,9 @@ metrics: []
 result: 'The page now carries the weight of a law firm: a calm identity, services in order, and a short request at the end. The visitor understands where he stands before he gets in touch.'
 result_ar: 'صارت الصفحة بمكانة شركة محاماة: هوية هادئة، وخدمات مرتبة، وطلب قصير في النهاية. ويفهم الزائر أين يقف قبل أن يتواصل.'
 gallery:
-  - /images/projects/almolhim-law-firm-page-home.webp
-  - /images/projects/almolhim-law-firm-page-services.webp
-  - /images/projects/almolhim-law-firm-page-business.webp
-  - /images/projects/almolhim-law-firm-page-contact.webp
+  - /images/projects/almolhim-gal-1.webp
+  - /images/projects/almolhim-gal-2.webp
+  - /images/projects/almolhim-gal-3.webp
 learned: ''
 learned_ar: ''
 ---
