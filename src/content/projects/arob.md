@@ -7,9 +7,9 @@ category: Web Design
 cover: /images/projects/arob-cover-projects.webp
 hero: /images/projects/arob-project-first.webp
 cover_home: /images/projects/arob-cover-home.webp
-year: ''
+year: '2022'
 order: 6
-featured: false
+badge: false
 draft: false
 role: Website designer & developer
 role_ar: مصمم ومطوّر الموقع
@@ -74,4 +74,5 @@ gallery:
   - /images/projects/arob-page-plans.webp
 learned: ''
 learned_ar: ''
+featured: false
 ---
