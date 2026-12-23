@@ -9,7 +9,7 @@ cover: /images/projects/mersah-cover-projects.webp
 hero: /images/projects/mersah-project-first.webp
 cover_home: /images/projects/mersah-cover-home.webp
 year: '2022'
-order: 27
+order: 5
 badge: false
 draft: false
 role: UI UX Designer
@@ -98,11 +98,18 @@ metrics:
 result: One official home for all of Mersah’s services, and a clear path that takes the visitor from the first question to the first session.
 result_ar: حضور رسمي واحد يجمع كل خدمات مرساة، ومسار واضح يأخذ الزائر من أول سؤال إلى أول جلسة.
 gallery:
-  - /images/projects/mersah-page-home.webp
-  - /images/projects/mersah-page-about.webp
-  - /images/projects/mersah-page-blog.webp
-  - /images/projects/mersah-page-stories.webp
-  - /images/projects/mersah-page-contact.webp
+  - /images/projects/mersah-gal-1.webp
+  - /images/projects/mersah-gal-2.webp
+  - /images/projects/mersah-gal-3.webp
+  - /images/projects/mersah-gal-4.webp
+  - /images/projects/mersah-gal-5.webp
+  - /images/projects/mersah-gal-6.webp
+  - /images/projects/mersah-gal-7.webp
+  - /images/projects/mersah-gal-8.webp
+  - /images/projects/mersah-gal-9.webp
+  - /images/projects/mersah-gal-10.webp
+  - /images/projects/mersah-gal-11.webp
+  - /images/projects/mersah-gal-12.webp
 learned: When the content is hard, the designer’s first job is to organise it, not decorate it.
 learned_ar: لما يكون المحتوى صعبًا، أول شغل المصمم أنه يرتّبه، لا أن يزيّنه.
 ---
