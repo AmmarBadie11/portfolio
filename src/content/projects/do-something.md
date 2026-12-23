@@ -9,7 +9,7 @@ cover: /images/projects/dosomething-cover-projects.webp
 hero: /images/projects/dosomething-project-first.webp
 cover_home: /images/projects/dosomething-cover-home.webp
 year: '2021'
-order: 28
+order: 6
 badge: false
 draft: false
 role: UI UX Designer
@@ -69,10 +69,11 @@ metrics: []
 result: A city guide with a personality of its own, where the visitor starts with one word and ends with a place to go.
 result_ar: دليل مدينة له شخصيته الخاصة، يبدأ فيه الزائر بكلمة واحدة وينتهي بمكان يذهب إليه.
 gallery:
-  - /images/projects/dosomething-page-home.webp
-  - /images/projects/dosomething-page-do.webp
-  - /images/projects/dosomething-page-eat.webp
-  - /images/projects/dosomething-page-weekend.webp
+  - /images/projects/dosomething-gal-1.webp
+  - /images/projects/dosomething-gal-2.webp
+  - /images/projects/dosomething-gal-3.webp
+  - /images/projects/dosomething-gal-4.webp
+  - /images/projects/dosomething-gal-5.webp
 learned: ''
 learned_ar: ''
 featured: true
