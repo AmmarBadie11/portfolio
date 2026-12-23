@@ -5,11 +5,11 @@ summary: Website for a business development and consulting company.
 summary_ar: موقع لشركة حلول تطوير الأعمال والاستشارات.
 category:
   - Web Design
-cover: /images/projects/dare-cover-projects-2.webp
-hero: /images/projects/dare-project-first.webp
+cover: /images/projects/dare-cover-projects-v3.webp
+hero: /images/projects/dare-project-first-v2.webp
 cover_home: /images/projects/dare-cover-home.webp
 year: ''
-order: 12
+order: 14
 badge: false
 draft: false
 role: Website designer & developer
@@ -76,7 +76,7 @@ decisions:
     what_ar: لكل مسار استشاري قسم خاص مع زر الحجز.
     why: Consulting is the main service, so it gets its own page.
     why_ar: الاستشارات هي الخدمة الأساسية، فلها صفحتها.
-    image: /images/projects/dare-d1.webp
+    image: /images/projects/dare-d1-v2.webp
   - title: Success stories
     title_ar: قصص نجاح
     what: Case studies that show real projects and results.
@@ -88,10 +88,13 @@ metrics: []
 result: Dare now presents its services professionally and takes consultation bookings through its website.
 result_ar: صارت دير تعرض خدماتها باحترافية وتستقبل حجوزات الاستشارات عبر موقعها.
 gallery:
-  - /images/projects/dare-page-1.webp
-  - /images/projects/dare-page-2.webp
-  - /images/projects/dare-page-3.webp
-  - /images/projects/dare-page-4.webp
+  - /images/projects/dare-gal-1.webp
+  - /images/projects/dare-gal-2.webp
+  - /images/projects/dare-gal-3.webp
+  - /images/projects/dare-gal-4.webp
+  - /images/projects/dare-gal-5.webp
+  - /images/projects/dare-gal-6.webp
+  - /images/projects/dare-gal-7.webp
 learned: ''
 learned_ar: ''
 ---
