@@ -9,7 +9,7 @@ cover: /images/projects/buqsha-cover-projects.webp
 hero: /images/projects/buqsha-project-first.webp
 cover_home: /images/projects/buqsha-cover-home.webp
 year: '2026'
-order: 5
+order: 4
 badge: true
 draft: false
 role: Product designer & front-end developer
