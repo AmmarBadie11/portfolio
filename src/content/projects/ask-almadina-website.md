@@ -5,7 +5,7 @@ summary: An online guide that keeps every coverage of places in Madinah in one p
 summary_ar: دليل إلكتروني يجمع كل تغطيات أماكن المدينة المنورة في مكان واحد.
 category:
   - Web Design
-cover: /images/projects/madina-cover-projects.webp
+cover: /images/projects/madina-cover-projects-2.webp
 hero: /images/projects/madina-project-first.webp
 cover_home: /images/projects/madina-cover-home.webp
 year: ''
