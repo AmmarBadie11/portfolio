@@ -1,6 +1,6 @@
 ---
-title: Buqsha
-title_ar: بقشة
+title: Buqsha | Mobile App
+title_ar: بقشة | تطبيق جوال
 summary: A lunch subscription app that brings a healthy meal to your office every workday.
 summary_ar: تطبيق اشتراك غداء يوصّل وجبة صحية إلى مكتبك كل يوم عمل.
 category:
@@ -9,7 +9,7 @@ cover: /images/projects/buqsha-cover-projects.webp
 hero: /images/projects/buqsha-project-first.webp
 cover_home: /images/projects/buqsha-cover-home.webp
 year: '2026'
-order: 1
+order: 5
 badge: true
 draft: false
 role: Product designer & front-end developer
