@@ -9,7 +9,7 @@ cover: /images/projects/salam-pools-cover-projects-2.webp
 hero: /images/projects/salam-pools-project-first.webp
 cover_home: /images/projects/salam-pools-cover-home.webp
 year: '2026'
-order: 2
+order: 1
 badge: false
 draft: false
 role: Website designer & developer
@@ -91,10 +91,11 @@ metrics: []
 result: 'The page now matches the company’s experience: the work first, then the answers, then a quote request within reach. Every visitor who comes from an ad finds a clear next step.'
 result_ar: 'صارت الصفحة بمستوى خبرة الشركة: الأعمال أولًا، ثم الإجابات، ثم طلب عرض السعر في متناول اليد. وكل زائر يأتي من إعلان يجد خطوته التالية واضحة.'
 gallery:
-  - /images/projects/salam-pools-page-home.webp
-  - /images/projects/salam-pools-page-about.webp
-  - /images/projects/salam-pools-page-services.webp
-  - /images/projects/salam-pools-page-projects.webp
+  - /images/projects/salam-gal-1.webp
+  - /images/projects/salam-gal-2.webp
+  - /images/projects/salam-gal-3.webp
+  - /images/projects/salam-gal-4.webp
+  - /images/projects/salam-gal-5.webp
 learned: ''
 learned_ar: ''
 ---
