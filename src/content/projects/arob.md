@@ -10,7 +10,7 @@ cover: /images/projects/arob-cover-projects.webp
 hero: /images/projects/arob-project-first.webp
 cover_home: /images/projects/arob-cover-home.webp
 year: '2022'
-order: 18
+order: 20
 badge: false
 draft: false
 role: Website designer & developer
@@ -70,10 +70,11 @@ metrics: []
 result: One page that takes a founder from “which service do I need?” to requesting a visit.
 result_ar: صفحة واحدة تنقل رائد الأعمال من سؤال «أي خدمة أحتاج؟» إلى طلب الزيارة.
 gallery:
-  - /images/projects/arob-page-home.webp
-  - /images/projects/arob-page-community.webp
-  - /images/projects/arob-page-services.webp
-  - /images/projects/arob-page-plans.webp
+  - /images/projects/arob-gal-1.webp
+  - /images/projects/arob-gal-2.webp
+  - /images/projects/arob-gal-3.webp
+  - /images/projects/arob-gal-4.webp
+  - /images/projects/arob-gal-5.webp
 learned: ''
 learned_ar: ''
 featured: false
