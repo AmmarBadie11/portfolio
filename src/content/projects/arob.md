@@ -1,6 +1,6 @@
 ---
-title: Arob
-title_ar: أرب
+title: Arob | Landing Page
+title_ar: أرب | صفحة هبوط
 summary: Landing page for a Saudi company that helps founders start and grow.
 summary_ar: صفحة هبوط لشركة سعودية تساعد رواد الأعمال على التأسيس والنمو.
 category:
@@ -10,7 +10,7 @@ cover: /images/projects/arob-cover-projects.webp
 hero: /images/projects/arob-project-first.webp
 cover_home: /images/projects/arob-cover-home.webp
 year: '2022'
-order: 6
+order: 18
 badge: false
 draft: false
 role: Website designer & developer
