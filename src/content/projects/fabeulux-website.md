@@ -9,7 +9,7 @@ cover: /images/projects/fabeulux-cover-projects.webp
 hero: /images/projects/fabeulux-project-first.webp
 cover_home: ''
 year: ''
-order: 21
+order: 23
 badge: false
 draft: false
 role: Website designer & developer
@@ -69,7 +69,7 @@ decisions:
     what_ar: شريط بحث لمكان الاستلام والتواريخ، ثم قائمة سيارات بفلاتر.
     why: Renters start with their dates, not with a model.
     why_ar: المستأجر يبدأ بتواريخه، لا بالموديل.
-    image: /images/projects/fabeulux-d0.webp
+    image: /images/projects/fabeulux-d0-v2.webp
   - title: Car page with booking
     title_ar: صفحة السيارة مع الحجز
     what: Photos, specs and features next to the reservation form.
@@ -83,15 +83,20 @@ decisions:
     what_ar: 'ثلاث خطوات: اختر السيارة، أكمل الحجز، استعد للانطلاق.'
     why: A simple process removes doubt for first-time customers.
     why_ar: العملية البسيطة تزيل تردد العميل الجديد.
-    image: /images/projects/fabeulux-d2.webp
+    image: /images/projects/fabeulux-d2-v2.webp
 metrics: []
 result: Fabeulux now takes bookings and payments online, saving time and reducing customer inquiries.
 result_ar: صارت Fabeulux تستقبل الحجوزات والدفع إلكترونيًا، فوفرت الوقت وقللت الاستفسارات.
 gallery:
-  - /images/projects/fabeulux-page-1.webp
-  - /images/projects/fabeulux-page-2.webp
-  - /images/projects/fabeulux-page-3.webp
-  - /images/projects/fabeulux-page-4.webp
+  - /images/projects/fabeulux-gal-1.webp
+  - /images/projects/fabeulux-gal-2.webp
+  - /images/projects/fabeulux-gal-3.webp
+  - /images/projects/fabeulux-gal-4.webp
+  - /images/projects/fabeulux-gal-5.webp
+  - /images/projects/fabeulux-gal-6.webp
+  - /images/projects/fabeulux-gal-7.webp
+  - /images/projects/fabeulux-gal-8.webp
+  - /images/projects/fabeulux-gal-9.webp
 learned: ''
 learned_ar: ''
 ---
