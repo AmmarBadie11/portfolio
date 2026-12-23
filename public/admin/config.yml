@@ -68,7 +68,7 @@ collections:
       - { name: title_ar, label: "اسم المشروع (عربي)", widget: string, required: false }
       - { name: summary, label: One-line summary, widget: text, hint: "One short sentence under the title" }
       - { name: summary_ar, label: "وصف في سطر (عربي)", widget: text, required: false }
-      - { name: category, label: Type, widget: select, options: ["UI UX Design", "Web Design"] }
+      - { name: category, label: Type, widget: select, multiple: true, min: 1, options: ["UI UX Design", "Web Design"], hint: "Pick one or both. With both, the project shows under both tabs on the projects page" }
       - { name: cover, label: Cover image, widget: image, hint: "1600×1200. Shown on the projects page, and anywhere below that is left empty" }
       - { name: hero, label: First image on the project page, widget: image, required: false, hint: "2240×1260, shown in full. Empty = the cover image is used" }
       - { name: cover_home, label: Tall cover for the home page, widget: image, required: false, hint: "1160×2000. Empty = the middle of the cover image is used" }

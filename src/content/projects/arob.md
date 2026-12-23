@@ -3,7 +3,8 @@ title: Arob
 title_ar: أرب
 summary: Landing page for a Saudi company that helps founders start and grow.
 summary_ar: صفحة هبوط لشركة سعودية تساعد رواد الأعمال على التأسيس والنمو.
-category: Web Design
+category:
+  - Web Design
 cover: /images/projects/arob-cover-projects.webp
 hero: /images/projects/arob-project-first.webp
 cover_home: /images/projects/arob-cover-home.webp

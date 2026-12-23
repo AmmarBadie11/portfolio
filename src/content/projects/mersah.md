@@ -3,7 +3,8 @@ title: Mersah
 title_ar: مرساة
 summary: An Arabic platform that helps business owners understand bank financing before they sign.
 summary_ar: منصة تساعد أصحاب المشاريع على فهم التمويل المصرفي قبل توقيعه.
-category: UI UX Design
+category:
+  - UI UX Design
 cover: /images/projects/mersah-cover-projects.webp
 hero: /images/projects/mersah-project-first.webp
 cover_home: /images/projects/mersah-cover-home.webp

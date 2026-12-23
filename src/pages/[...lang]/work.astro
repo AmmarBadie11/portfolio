@@ -20,7 +20,7 @@ const tabs = [
   { key: 'UI UX Design', label: categories['UI UX Design'][lang] },
   { key: 'Web Design', label: categories['Web Design'][lang] },
 ];
-const count = (k: string) => projects.filter(p => p.data.category === k).length;
+const count = (k: string) => projects.filter(p => p.data.category.includes(k as any)).length;
 ---
 <Base title={t.title} description={t.desc}>
   <GlassNav width="1000px" inner />
@@ -45,7 +45,7 @@ const count = (k: string) => projects.filter(p => p.data.category === k).length;
 
         <ul class="grid">
           {projects.map((p, i) => (
-            <li class="item" data-k={p.data.category} hidden={p.data.category !== tabs[0].key}>
+            <li class="item" data-k={p.data.category.join('|')} hidden={!p.data.category.includes(tabs[0].key as any)}>
               <a class="card" href={link(`/work/${p.id}`, lang)}>
                 <span class="pic"><img src={p.data.cover} alt="" loading="eager" decoding="async" /></span>
                 <span class="meta">
@@ -55,7 +55,7 @@ const count = (k: string) => projects.filter(p => p.data.category === k).length;
                   </span>
                   <span class="sum">{p.data.summary}</span>
                   <span class="tags">
-                    <span>{categories[p.data.category][lang]}</span>
+                    {tabs.filter(t => p.data.category.includes(t.key as any)).map(t => <span>{t.label}</span>)}
                     {p.data.year && <span>{p.data.year}</span>}
                     {p.data.behance && <span class="cs">{t.cs}</span>}
                   </span>
@@ -149,7 +149,7 @@ const count = (k: string) => projects.filter(p => p.data.category === k).length;
     // fade the grid out, swap what is shown, fade the new set in
     items.forEach(it => it.classList.add('out'));
     setTimeout(() => {
-      items.forEach(it => { it.hidden = it.dataset.k !== k; });
+      items.forEach(it => { it.hidden = !it.dataset.k!.split('|').includes(k); });
       requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(it => { if (!it.hidden) it.classList.remove('out'); })));
     }, 260);
   };

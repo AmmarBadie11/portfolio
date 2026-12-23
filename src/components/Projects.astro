@@ -2,7 +2,7 @@
 // Selected work — white lens carousel (sides seen through a concave glass lens).
 // The cards come from the project files (the same ones the dashboard edits).
 import { getCollection } from 'astro:content';
-import { langOf, link, localize, categories } from '../i18n';
+import { langOf, link, localize, typeLabel } from '../i18n';
 import home from '../data/home.json';
 const lang = langOf(Astro.url), ar = lang === 'ar';
 const t = ar
@@ -15,7 +15,7 @@ const all = (await getCollection('projects', p => !p.data.draft)).sort((a, b) =>
 const chosen = (ids: any) => [...new Set((ids || []).filter(Boolean) as string[])].map(id => all.find(p => p.id === id)).filter(Boolean) as typeof all;
 const wide = chosen(home.computer).length ? chosen(home.computer) : all;
 const small = chosen(home.phone).length ? chosen(home.phone) : wide;
-const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).title, tag: categories[p.data.category][lang], href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover, badge: p.data.badge ? t.badge : '',
+const cards = (l: typeof all) => l.map(p => ({ title: localize(p.data, lang).title, tag: typeLabel(p.data.category, lang), href: link(`/work/${p.id}`, lang), cover: p.data.cover_home || p.data.cover, badge: p.data.badge ? t.badge : '',
   // the card's button names what is inside: a project with a Behance case study says so
   view: p.data.behance?.trim() ? t.study : t.view }));
 ---

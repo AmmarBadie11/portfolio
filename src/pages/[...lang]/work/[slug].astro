@@ -5,7 +5,7 @@ import { imageMetadata } from 'astro/assets/utils';
 // at a glance → the problem → how I thought → what I designed and why → the result.
 // Every section only shows when the project has content for it.
 import { getCollection } from 'astro:content';
-import { langOf, link, localize, categories } from '../../../i18n';
+import { langOf, link, localize, typeLabel } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import GlassNav from '../../../components/GlassNav.astro';
 import Contact from '../../../components/Contact.astro';
@@ -35,7 +35,7 @@ const full = await Promise.all((d.decisions || []).map((x: any) => fills(x.image
 // the live site's address works with or without https:// in front
 const live = d.live?.trim() ? (/^https?:\/\//i.test(d.live.trim()) ? d.live.trim() : 'https://' + d.live.trim()) : '';
 // web design work with a live site: "Visit the Site" takes the place of "Try the Prototype"
-const showProto = !!d.prototype && !(d.category === 'Web Design' && live);
+const showProto = !!d.prototype && !(d.category.includes('Web Design') && live);
 // our own prototype knows which language to send people back to
 const proto = d.prototype && ar && d.prototype.startsWith('/') ? d.prototype + (d.prototype.includes('?') ? '&' : '?') + 'ar' : d.prototype;
 const facts = [
@@ -56,7 +56,7 @@ const ext = (u?: string) => !!u && /^https?:/.test(u);
       <Spotlight />
       <div class="wrap">
         <a class="back" href={link('/work', lang)}><svg class="dir" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{t.back}</a>
-        <p class="cat">{categories[d.category][lang]}</p>
+        <p class="cat">{typeLabel(d.category, lang)}</p>
         <h1>{d.title}</h1>
         <p class="sub">{d.summary}</p>
         {(d.behance || live || showProto) && (

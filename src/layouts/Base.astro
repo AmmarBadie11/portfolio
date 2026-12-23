@@ -80,6 +80,7 @@ const who = tw.en === '/' && !noindex && JSON.stringify({
     <slot />
     <script>
       import { initLiquidGlass } from '../scripts/liquid-glass.js';
+      import '../scripts/soft-wheel.js';
       initLiquidGlass();
       // once the page itself is ready, quietly fetch and decode the pictures further down,
       // so nothing is still loading when you scroll to it

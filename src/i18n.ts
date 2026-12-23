@@ -30,3 +30,7 @@ export function localize(v: any, lang: Lang): any {
   }
   return out;
 }
+
+/** a project's type in words; both types become one short phrase */
+export const typeLabel = (cats: string[], lang: Lang) =>
+  cats.length > 1 ? (lang === 'ar' ? 'تصميم UI UX ومواقع' : 'UI UX & Web Design') : categories[cats[0]][lang];

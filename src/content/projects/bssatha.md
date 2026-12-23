@@ -3,7 +3,8 @@ title: Bssatha
 title_ar: بسطها
 summary: Landing page for a platform that teaches design without the complexity.
 summary_ar: صفحة هبوط لمنصة تعلّم التصميم بدون تعقيد.
-category: UI UX Design
+category:
+  - UI UX Design
 cover: /images/projects/bssatha-cover-projects.webp
 hero: /images/projects/bssatha-project-first.webp
 cover_home: /images/projects/bssatha-cover-home.webp

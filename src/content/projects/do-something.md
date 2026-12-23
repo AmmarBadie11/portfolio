@@ -3,7 +3,8 @@ title: Do Something
 title_ar: Do Something
 summary: A guide to places and events in Jeddah that helps you decide where to go.
 summary_ar: دليل أماكن وفعاليات جدة، يساعدك على اختيار وجهتك.
-category: UI UX Design
+category:
+  - UI UX Design
 cover: /images/projects/dosomething-cover-projects.webp
 hero: /images/projects/dosomething-project-first.webp
 cover_home: /images/projects/dosomething-cover-home.webp

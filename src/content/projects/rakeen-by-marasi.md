@@ -3,7 +3,8 @@ title: Rakeen by Marasi
 title_ar: ركين من مراسي
 summary: A redesigned landing page for a residential project in Jeddah, built around booking a unit.
 summary_ar: إعادة تصميم صفحة هبوط لمشروع سكني في جدة، محورها حجز الوحدة.
-category: Web Design
+category:
+  - Web Design
 cover: /images/projects/rakeen-marasi-cover-projects.webp
 hero: /images/projects/rakeen-marasi-project-first.webp
 cover_home: /images/projects/rakeen-marasi-cover-home.webp

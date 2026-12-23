@@ -3,7 +3,8 @@ title: Almolhim Law Firm
 title_ar: الملهم للمحاماة
 summary: A redesigned landing page for a Saudi law firm that advertises on Google.
 summary_ar: إعادة تصميم صفحة هبوط لشركة محاماة سعودية تعلن في قوقل.
-category: Web Design
+category:
+  - Web Design
 cover: /images/projects/almolhim-law-firm-cover-projects.webp
 hero: /images/projects/almolhim-law-firm-project-first.webp
 cover_home: /images/projects/almolhim-law-firm-cover-home.webp

@@ -27,7 +27,8 @@ const projects = defineCollection({
   schema: z.preprocess(clean, z.object({
     title: z.string(), title_ar: ar,
     summary: z.string(), summary_ar: ar,                                   // one line under the title
-    category: z.enum(['UI UX Design', 'Web Design']),
+    // one type or both (older entries hold a single word)
+    category: z.preprocess(v => (Array.isArray(v) ? v : [v]), z.array(z.enum(['UI UX Design', 'Web Design'])).min(1)),
     year: z.coerce.string().optional(),
     cover: z.string(),                                     // 1600x1200: the projects page, and the two below when they are empty
     hero: z.string().optional(),                           // 2240x1260: first picture on the project's own page

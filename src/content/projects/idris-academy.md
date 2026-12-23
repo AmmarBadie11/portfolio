@@ -3,7 +3,8 @@ title: Idris Academy
 title_ar: أكاديمية ادرس
 summary: A landing page for a program that follows up the English school curriculum with children.
 summary_ar: صفحة هبوط لبرنامج يتابع منهج الإنجليزي المدرسي مع الأطفال.
-category: Web Design
+category:
+  - Web Design
 cover: /images/projects/idris-academy-cover-projects.webp
 hero: /images/projects/idris-academy-project-first.webp
 cover_home: /images/projects/idris-academy-cover-home.webp

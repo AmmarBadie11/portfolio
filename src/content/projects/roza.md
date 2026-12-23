@@ -3,7 +3,8 @@ title: Roza
 title_ar: روزا
 summary: Online store for a flower shop.
 summary_ar: متجر إلكتروني لمحل زهور.
-category: Web Design
+category:
+  - Web Design
 cover: /images/work/w6.webp
 order: 7
 gallery: [/images/work/w6.webp]
