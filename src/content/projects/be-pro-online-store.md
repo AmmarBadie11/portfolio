@@ -6,10 +6,10 @@ summary_ar: متجر إلكتروني لمحل ألعاب فيديو في الب
 category:
   - Web Design
 cover: /images/projects/bepro-cover-projects.webp
-hero: /images/projects/bepro-project-first.webp
+hero: /images/projects/bepro-project-first-v2.webp
 cover_home: /images/projects/bepro-cover-home.webp
 year: ''
-order: 24
+order: 26
 badge: false
 draft: false
 role: Store designer & developer
@@ -78,7 +78,7 @@ decisions:
     what_ar: صورة كبيرة للمنتج، والسعر، والألوان، وزر الإضافة للسلة.
     why: Fewer distractions mean faster checkout.
     why_ar: تشتيت أقل يعني شراء أسرع.
-    image: /images/projects/bepro-d1.webp
+    image: /images/projects/bepro-d1-v2.webp
   - title: Products in a tidy grid
     title_ar: منتجات في شبكة مرتبة
     what: Listings with sorting, filters and quick add buttons.
@@ -90,10 +90,14 @@ metrics: []
 result: Be Pro now sells online around the clock and delivers to all regions.
 result_ar: صارت Be Pro تبيع إلكترونيًا على مدار الساعة وتوصل لكل المناطق.
 gallery:
-  - /images/projects/bepro-page-1.webp
-  - /images/projects/bepro-page-2.webp
-  - /images/projects/bepro-page-3.webp
-  - /images/projects/bepro-page-4.webp
+  - /images/projects/bepro-gal-1.webp
+  - /images/projects/bepro-gal-2.webp
+  - /images/projects/bepro-gal-3.webp
+  - /images/projects/bepro-gal-4.webp
+  - /images/projects/bepro-gal-5.webp
+  - /images/projects/bepro-gal-6.webp
+  - /images/projects/bepro-gal-7.webp
+  - /images/projects/bepro-gal-8.webp
 learned: ''
 learned_ar: ''
 ---
